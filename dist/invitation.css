@@ -46,7 +46,7 @@ h1, h2, p { margin: 0; }
   height: 76%;
 }
 .drape-left { left: 0; width: 31%; }
-.drape-right { right: 0; width: 34%; transform: scaleX(-1); }
+.drape-right { right: 0; width: 37%; height: auto; filter: none; }
 .cover-inner { display: grid; justify-items: center; }
 .names {
   font-size: 15.1cqw;
@@ -124,6 +124,9 @@ h1, h2, p { margin: 0; }
   align-items: center;
   flex-direction: column;
 }
+.floral-edge { position: absolute; display: block; height: auto; pointer-events: none; }
+.rose-edge { top: 0; left: 0; width: 43.75%; }
+.cosmos-edge { bottom: 0; right: 0; width: 64.84375%; }
 .salutation {
   font-size: clamp(2.1rem, 8.7cqw, 3.2rem);
   line-height: .99;
@@ -143,6 +146,7 @@ h1, h2, p { margin: 0; }
   border-left: 1px solid #857457;
 }
 .calendar {
+  transform: translate(-2cqw, -2.5cqw);
   border-collapse: collapse;
   table-layout: fixed;
   width: 73%;
