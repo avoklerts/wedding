@@ -4,6 +4,8 @@
   font-display: swap;
 }
 :root {
+  --cocoa: #785e50;
+  --cream-text: #fff7ec;
   --vanilla: #fff1d7;
   --chocolate: #493022;
   --silk-tone: grayscale(1) sepia(1) saturate(1.7) hue-rotate(339deg) brightness(.88);
@@ -14,8 +16,8 @@
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  color: var(--chocolate);
-  background: var(--vanilla);
+  color: var(--cream-text);
+  background: var(--cocoa);
   font: 1rem/1.35 Georgia, "Times New Roman", serif;
   text-align: center;
 }
@@ -24,9 +26,7 @@ main {
   width: min(100%, 430px);
   margin-inline: auto;
   overflow: clip;
-  background: radial-gradient(ellipse at 50% 24%, #fff7e7, transparent 62%),
-              linear-gradient(90deg, #f3e2c3, var(--vanilla) 20% 80%, #f3e2c3);
-  background-color: var(--vanilla);
+  background: var(--cocoa);
 }
 h1, h2, p { margin: 0; }
 .script {
@@ -190,8 +190,8 @@ h1, h2, p { margin: 0; }
   flex-direction: column;
   align-items: center;
 }
-.ornament { width: 96%; height: auto; }
-.manor { filter: sepia(1) saturate(1.8) hue-rotate(341deg) brightness(.38); }
+.ornament { width: 96%; height: auto; filter: brightness(1.9); }
+.manor { filter: brightness(0) invert(93%) sepia(16%) saturate(443%); }
 .ornament-bottom { transform: rotate(180deg); margin-top: 3rem; }
 .venue h2 { font-size: max(2rem, 10.4cqw); line-height: 1.2; }
 .manor { width: 100%; height: auto; margin: 11cqw 0 0; }
@@ -206,7 +206,7 @@ h1, h2, p { margin: 0; }
   padding: .65rem 1.7rem;
   color: var(--vanilla);
   background: var(--chocolate);
-  border: 1px solid var(--chocolate);
+  border: 1px solid #e1c4a4;
   border-radius: .36rem;
   font-size: .96rem;
   text-decoration: none;
@@ -214,7 +214,7 @@ h1, h2, p { margin: 0; }
   transition: background-color .18s ease;
 }
 .map-link:hover { background-color: #61412e; }
-.map-link:focus-visible { outline: 2px solid var(--chocolate); outline-offset: 5px; }
+.map-link:focus-visible { outline: 2px solid var(--vanilla); outline-offset: 5px; }
 @media (max-width: 359px) {
   .card-copy { inset-inline: 8%; top: 21%; }
   .card-copy p { margin-top: 6cqw; }
