@@ -10,10 +10,14 @@
 .wishes-hem::before {
   content: "";
   position: absolute;
-  inset: 62% -12% 9%;
+  top: 36%;
+  left: -5%;
+  width: 42cqw;
+  height: 78cqw;
   z-index: -1;
-  transform: rotate(-9deg);
-  background: url("assets/satin-weave.webp") center / 100% 100%;
+  transform-origin: top left;
+  transform: rotate(6deg) rotate(90deg) scaleY(-1);
+  background: url("assets/silk-left.webp") center / 100% 100% no-repeat;
   filter: var(--silk-tone);
 }
 .wishes-hem img { display: block; width: 100%; height: auto; }
