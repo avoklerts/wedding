@@ -9,6 +9,7 @@
 .day-plan {
   container-type: inline-size;
   overflow: clip;
+  padding-bottom: 32cqw;
   background: #3c2b21;
 }
 @media (430px < width <= 600px) {
@@ -25,18 +26,40 @@
   padding: 16cqw 0 20cqw;
   color: var(--ink);
 }
-.plan-doily {
+.plan-paper {
   position: absolute;
-  top: -5.6%;
-  bottom: -.6%;
+  inset-block: 0;
   left: 50%;
   width: clamp(120cqw, 73svh, 135cqw);
   z-index: -1;
-  transform: translateX(-50%) scaleY(-1);
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: linear-gradient(#eee4d8e6, #eee4d8e6), var(--stock);
+  box-shadow: 0 2px 3px #24170f33;
   pointer-events: none;
 }
-.plan-doily .card-paper { height: 100%; }
-.plan-doily .rose-edge { height: 36.4583%; }
+.plan-paper::before {
+  content: "";
+  position: absolute;
+  inset: 3cqw;
+  border: 1px solid #aa9784;
+  border-radius: 50%;
+}
+.plan-lace, .plan-flower { position: absolute; display: block; height: auto; pointer-events: none; }
+.plan-lace {
+  z-index: -2;
+  left: 40%;
+  bottom: 12cqw;
+  width: 100%;
+  transform: rotate(33deg);
+  transform-origin: left bottom;
+}
+.plan-flower {
+  left: -1.5%;
+  bottom: -15cqw;
+  width: 50%;
+  filter: drop-shadow(0 1px 2px #38281940);
+}
 .timeline {
   display: grid;
   gap: 0;
@@ -99,7 +122,7 @@
   position: relative;
   width: 81%;
   height: auto;
-  margin: -1.7cqw auto 10cqw;
+  margin: -32.3cqw auto 10cqw;
 }
 .dress-code p, .wishes-sheet p { max-width: 31ch; margin-inline: auto; }
 .dress-code p { width: 84%; margin-top: 3.8cqw; }
