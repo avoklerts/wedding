@@ -49,9 +49,9 @@ h1, h2, p { margin: 0; }
 .drape-right { right: 0; width: 34%; transform: scaleX(-1); }
 .cover-flowers {
   position: absolute;
-  top: -1%;
-  right: -2%;
-  width: 42%;
+  top: -2cqw;
+  right: -1.5%;
+  width: 32%;
   height: auto;
   pointer-events: none;
 }
@@ -116,8 +116,16 @@ h1, h2, p { margin: 0; }
   color: var(--ink);
 }
 .flowers { position: absolute; pointer-events: none; height: auto; }
-.flowers-top { top: 0; left: 0; width: 34.18%; }
-.flowers-bottom { bottom: 0; right: 0; width: 47.76%; }
+.flowers-top { top: 1.8%; left: 7%; width: 24%; transform: rotate(33deg); }
+.flowers-bottom { bottom: 4.5%; right: 7%; width: 30%; transform: scaleY(-1) rotate(8deg); }
+.pearls {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px #46301d50);
+}
+.pearls-cover { top: 1%; right: .5%; width: 24%; transform: rotate(-15deg); }
+.pearls-card { bottom: 4%; right: 15%; width: 23%; transform: rotate(35deg); }
 .card-copy {
   position: absolute;
   inset: 23% 10% auto;
@@ -190,7 +198,11 @@ h1, h2, p { margin: 0; }
 .ornament, .manor { filter: sepia(1) saturate(1.8) hue-rotate(341deg) brightness(.38); }
 .ornament-bottom { transform: rotate(180deg); margin-top: 3rem; }
 .venue h2 { font-size: max(2rem, 10.4cqw); line-height: 1.2; }
-.manor { width: 100%; height: auto; margin: 11cqw 0 7.5cqw; }
+.manor { position: relative; width: 100%; margin: 11cqw 0 7.5cqw; }
+.manor > img:first-child { display: block; width: 100%; height: auto; }
+.engraved-flower { position: absolute; bottom: 1%; width: 11%; height: auto; }
+.engraved-left { left: 31%; }
+.engraved-right { right: 31%; transform: scaleX(-1); }
 .venue address { font-size: max(1rem, 4cqw); font-style: normal; line-height: 1.35; }
 .venue address strong { font-size: .93em; }
 .map-link {
