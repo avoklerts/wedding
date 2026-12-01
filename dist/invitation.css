@@ -14,11 +14,14 @@
 body {
   margin: 0;
   color: var(--cream);
-  background: var(--chocolate);
+  background: #2e2119;
   font: 1rem/1.35 Georgia, "Times New Roman", serif;
   text-align: center;
 }
 main {
+  container-type: inline-size;
+  width: min(100%, 430px);
+  margin-inline: auto;
   overflow: clip;
   background: radial-gradient(ellipse at 48% 24%, #493426, transparent 62%),
               linear-gradient(90deg, #332519, #402e22 20% 80%, #332519);
@@ -31,22 +34,30 @@ h1, h2, p { margin: 0; }
 .cover {
   isolation: isolate;
   position: relative;
-  padding: clamp(4.5rem, 11svh, 8rem) 0 clamp(2.2rem, 4vw, 3.25rem);
+  padding: 34cqw 0 12cqw;
 }
 .drape {
   pointer-events: none;
   position: absolute;
   top: 0;
   z-index: -1;
-  height: 100%;
+  height: 76%;
 }
-.drape-left { left: 0; width: min(36%, 42rem); }
-.drape-right { right: 0; width: min(36%, 42rem); }
+.drape-left { left: 0; width: 31%; }
+.drape-right { right: 0; width: 34%; transform: scaleX(-1); }
+.cover-flowers {
+  position: absolute;
+  top: -1%;
+  right: -2%;
+  width: 42%;
+  height: auto;
+  pointer-events: none;
+}
 .cover-inner { display: grid; justify-items: center; }
 .names {
-  font-size: clamp(3.1rem, 12.6vw, 5.2rem);
+  font-size: 15.1cqw;
   line-height: .87;
-  margin-bottom: .28em;
+  margin-bottom: .32em;
   text-shadow: 0 2px 6px #20150d66;
 }
 .names span { display: block; }
@@ -54,7 +65,7 @@ h1, h2, p { margin: 0; }
 .names span:last-child { transform: translateX(.41em); }
 .portrait {
   position: relative;
-  width: min(65%, 17.5rem);
+  width: 65%;
   aspect-ratio: 192 / 283;
   filter: drop-shadow(0 .3rem .28rem #23180d60);
 }
@@ -69,12 +80,13 @@ h1, h2, p { margin: 0; }
 .portrait-frame, .card-paper { display: block; width: 100%; height: auto; }
 .portrait-frame { position: relative; }
 .wedding-date {
-  margin-top: clamp(1.4rem, 7vw, 2.8rem);
+  margin-top: 9cqw;
   font-family: "Great Vibes", Georgia, serif;
-  font-size: clamp(1.8rem, 6.7vw, 2.35rem);
+  font-size: 8.3cqw;
   line-height: 1;
 }
 .greeting {
+  padding-bottom: 5.5cqw;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
@@ -106,7 +118,7 @@ h1, h2, p { margin: 0; }
 .flowers-bottom { bottom: 0; right: 0; width: 47.76%; }
 .card-copy {
   position: absolute;
-  inset: 22% 10% auto;
+  inset: 23% 10% auto;
   display: flex;
   align-items: center;
   flex-direction: column;
@@ -132,7 +144,7 @@ h1, h2, p { margin: 0; }
 .calendar {
   border-collapse: collapse;
   table-layout: fixed;
-  width: 81%;
+  width: 73%;
   font-size: max(.88rem, 3.3cqw);
   font-variant-numeric: lining-nums tabular-nums;
 }
@@ -155,14 +167,15 @@ h1, h2, p { margin: 0; }
   font-size: .94em;
 }
 .heart::before {
-  content: "♥";
+  content: "";
   position: absolute;
   z-index: -1;
   left: 50%;
   top: 50%;
+  width: 2.05em;
+  height: 1.8em;
   transform: translate(-50%, -48%);
-  font: 2.65em/1 Georgia, serif;
-  color: var(--olive);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 32'%3E%3Cpath fill='%23545332' d='M18 31C15 28 1 19 1 10A9 9 0 0 1 18 5 9 9 0 0 1 35 10C35 19 21 29 18 31Z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .venue {
   position: relative;
@@ -173,9 +186,9 @@ h1, h2, p { margin: 0; }
 }
 .ornament { width: min(98%, 32rem); height: auto; opacity: .5; }
 .ornament-bottom { transform: rotate(180deg); margin-top: 3rem; }
-.venue h2 { font-size: clamp(2.4rem, 9.2vw, 3.7rem); line-height: 1.2; }
-.manor { width: min(100%, 34rem); height: auto; margin: clamp(2.2rem, 8vw, 3.25rem) 0 1.8rem; }
-.venue address { font-size: clamp(1rem, 4vw, 1.25rem); font-style: normal; line-height: 1.35; }
+.venue h2 { font-size: max(2rem, 10.4cqw); line-height: 1.2; }
+.manor { width: 100%; height: auto; margin: 11cqw 0 7.5cqw; }
+.venue address { font-size: max(1rem, 4cqw); font-style: normal; line-height: 1.35; }
 .venue address strong { font-size: .93em; }
 .map-link {
   display: inline-flex;
@@ -195,12 +208,6 @@ h1, h2, p { margin: 0; }
 }
 .map-link:hover { background-color: #fff6e8; }
 .map-link:focus-visible { outline: 2px solid var(--cream); outline-offset: 5px; }
-@media (max-width: 600px) {
-  .cover { padding-top: 33vw; padding-bottom: 12vw; }
-  .drape { height: 78%; }
-  .drape-left { width: 32%; }
-  .drape-right { width: 37%; }
-}
 @media (max-width: 359px) {
   .card-copy { inset-inline: 8%; top: 21%; }
   .card-copy p { margin-top: 6cqw; }
