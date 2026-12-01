@@ -33,17 +33,17 @@
   width: clamp(120cqw, 73svh, 135cqw);
   z-index: -1;
   transform: translateX(-50%);
-  border-radius: 50%;
-  background: linear-gradient(#eee4d8e6, #eee4d8e6), var(--stock);
-  box-shadow: 0 2px 3px #24170f33;
+  --surface: url("assets/pressed-cotton.webp");
+  background: var(--surface) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 1px 1px #24170f70) drop-shadow(3px 7px 5px #27190855);
   pointer-events: none;
 }
 .plan-paper::before {
   content: "";
   position: absolute;
-  inset: 3cqw;
-  border: 1px solid #aa9784;
-  border-radius: 50%;
+  inset: 0;
+  background: linear-gradient(136deg, #fff8e83b, transparent 46%, #71553a12 77%, #fff8e31f 91%, #765b413b);
+  mask: var(--surface) center / 100% 100% no-repeat;
 }
 .plan-lace, .plan-flower { position: absolute; display: block; height: auto; pointer-events: none; }
 .plan-lace {
