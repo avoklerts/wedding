@@ -1,7 +1,7 @@
 .celebration {
   --paper: #f0e2cc;
   --stock: var(--paper) url("assets/vanilla-stock.webp") center / 10rem auto repeat;
-  color: var(--cream-text);
+  color: var(--vanilla);
 }
 .celebration h2 { font-size: clamp(2.5rem, 11.4cqw, 3.25rem); line-height: 1.1; }
 .celebration p { font-size: max(1rem, 4.12cqw); line-height: 1.32; text-wrap: pretty; }
@@ -143,7 +143,7 @@
   background: var(--swatch) url("assets/satin-weave.webp") center / cover;
   background-blend-mode: soft-light;
 }
-.swatches li::after { content: ""; position: absolute; inset: 0; background: url("assets/swatch-frame.webp") center / 100% 100% no-repeat; }
+.swatches li::after { content: ""; position: absolute; inset: 0; background: url("assets/swatch-frame.webp") center / 100% 100% no-repeat; filter: url(#vanilla-relief); }
 .espresso { --swatch: #22191c; }
 .cocoa { --swatch: #724a38; }
 .taupe { --swatch: #ac9288; }
@@ -173,7 +173,7 @@
   z-index: -1;
   inset: 22% -10% -30%;
   transform: rotate(-12deg);
-  background: #70452e url("assets/satin-weave.webp") center / 100% 100%;
+  background: #30292a url("assets/satin-weave.webp") center / 100% 100%;
   background-blend-mode: soft-light;
 }
 .wishes-trim img { display: block; width: 100%; height: auto; }

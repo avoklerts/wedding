@@ -5,10 +5,9 @@
 }
 :root {
   --cocoa: #402e20;
-  --cream-text: #fff7ec;
   --vanilla: #fff1d7;
   --chocolate: #493022;
-  --silk-tone: grayscale(1) sepia(1) saturate(1.7) hue-rotate(339deg) brightness(.98);
+  --silk-tone: grayscale(1) sepia(.18) hue-rotate(325deg) brightness(.72) contrast(1.12);
   --ink: #413421;
   --olive: #545332;
   color-scheme: light;
@@ -16,7 +15,7 @@
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  color: var(--cream-text);
+  color: var(--vanilla);
   background: var(--cocoa);
   font: 1rem/1.35 Georgia, "Times New Roman", serif;
   text-align: center;
@@ -47,7 +46,18 @@ h1, h2, p { margin: 0; }
   height: 76%;
 }
 .drape-left { left: 0; width: 31%; }
-.drape-right { right: 0; width: 37%; height: auto; filter: brightness(1.06); }
+.drape-right { right: 0; width: 37%; height: auto; }
+.cover::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto auto;
+  width: 37%;
+  aspect-ratio: 550 / 2100;
+  background: url("assets/rose-in-satin.webp") top / 100% auto no-repeat;
+  mask-image: linear-gradient(black 11%, transparent 25%);
+  pointer-events: none;
+}
 .cover-inner { display: grid; justify-items: center; }
 .names {
   font-size: 15.1cqw;
@@ -72,7 +82,7 @@ h1, h2, p { margin: 0; }
   object-fit: cover;
 }
 .portrait-frame, .card-paper { display: block; width: 100%; height: auto; }
-.portrait-frame { position: absolute; inset: 0; height: 100%; filter: brightness(1.16); }
+.portrait-frame { position: absolute; inset: 0; height: 100%; filter: url(#vanilla-relief); }
 .wedding-date {
   margin-top: 9cqw;
   font-family: "Great Vibes", Georgia, serif;
@@ -190,7 +200,7 @@ h1, h2, p { margin: 0; }
   flex-direction: column;
   align-items: center;
 }
-.ornament { width: 96%; height: auto; filter: brightness(1.9); }
+.ornament { width: 96%; height: auto; filter: url(#vanilla-relief); }
 .manor { filter: brightness(0) invert(93%) sepia(16%) saturate(443%); }
 .ornament-bottom { transform: rotate(180deg); margin-top: 3rem; }
 .venue h2 { font-size: max(2rem, 10.4cqw); line-height: 1.2; }
@@ -206,7 +216,7 @@ h1, h2, p { margin: 0; }
   padding: .65rem 1.7rem;
   color: var(--vanilla);
   background: var(--chocolate);
-  border: 1px solid #e1c4a4;
+  border: 1px solid var(--vanilla);
   border-radius: .36rem;
   font-size: .96rem;
   text-decoration: none;
