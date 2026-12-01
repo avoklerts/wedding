@@ -117,13 +117,6 @@ h1, h2, p { margin: 0; }
   container-type: inline-size;
   color: var(--ink);
 }
-.pearls {
-  position: absolute;
-  height: auto;
-  pointer-events: none;
-  filter: drop-shadow(0 1px 1px #46301d50);
-}
-.pearls-card { bottom: 4.5%; right: 17%; width: 20%; transform: rotate(38deg); }
 .card-copy {
   position: absolute;
   inset: 23% 10% auto;
