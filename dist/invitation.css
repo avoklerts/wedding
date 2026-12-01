@@ -1,9 +1,22 @@
 @font-face {
+  font-family: "Spectral";
+  src: url("assets/spectral-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Spectral";
+  src: url("assets/spectral-semibold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
   font-family: "Great Vibes";
   src: url("assets/great-vibes.ttf") format("truetype");
   font-display: swap;
 }
 :root {
+  --body-font: "Spectral", Georgia, serif;
   --cocoa: #372013;
   --vanilla: #fff1d7;
   --chocolate: #493022;
@@ -17,7 +30,7 @@ body {
   margin: 0;
   color: var(--vanilla);
   background: var(--cocoa);
-  font: 1rem/1.35 Georgia, "Times New Roman", serif;
+  font: 1rem/1.45 var(--body-font);
   text-align: center;
 }
 main {

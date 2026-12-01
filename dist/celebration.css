@@ -5,6 +5,7 @@
 }
 .celebration h2 { font-size: clamp(2.5rem, 11.4cqw, 3.25rem); line-height: 1.1; }
 .celebration p { font-size: max(1rem, 4.12cqw); line-height: 1.32; text-wrap: pretty; }
+.wishes-sheet p, .guest-section > p, .dress-code p { font-size: max(1.0625rem, 4.12cqw); line-height: 1.45; }
 .day-plan {
   container-type: inline-size;
   overflow: clip;
