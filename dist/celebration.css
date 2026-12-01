@@ -1,8 +1,7 @@
 .celebration {
   --paper: #f0e2cc;
   --stock: var(--paper) url("assets/vanilla-stock.webp") center / 10rem auto repeat;
-  color: #f3e7d4;
-  background: radial-gradient(ellipse at 42% 42%, #4a3529 0, #3c2b21 58%, #302117 100%);
+  color: var(--ink);
 }
 .celebration h2 { font-size: clamp(2.5rem, 11.4cqw, 3.25rem); line-height: 1.1; }
 .celebration p { font-size: max(1rem, 4.12cqw); line-height: 1.32; text-wrap: pretty; }
@@ -10,7 +9,7 @@
   container-type: inline-size;
   overflow: clip;
   padding-bottom: 32cqw;
-  background: #3c2b21;
+  background-color: var(--vanilla);
 }
 @media (430px < width <= 600px) {
   main { overflow: visible; }
@@ -164,9 +163,9 @@
 .looks-track img { flex: 0 0 62cqw; width: 62cqw; height: auto; aspect-ratio: 2 / 3; object-fit: cover; scroll-snap-align: center; }
 .looks-nav:not([hidden]) { display: flex; justify-content: center; }
 .looks-nav button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; }
-.looks-nav button::before { content: ""; width: 6px; height: 6px; border: 1px solid #d5bb94; border-radius: 50%; }
-.looks-nav button[aria-pressed="true"]::before { background: #e9d8bd; }
-.looks-nav button:focus-visible, .looks-track:focus-visible { outline: 2px solid #e8cc9c; outline-offset: -3px; }
+.looks-nav button::before { content: ""; width: 6px; height: 6px; border: 1px solid var(--chocolate); border-radius: 50%; }
+.looks-nav button[aria-pressed="true"]::before { background: var(--chocolate); }
+.looks-nav button:focus-visible, .looks-track:focus-visible { outline: 2px solid var(--chocolate); outline-offset: -3px; }
 .wishes-trim { position: relative; isolation: isolate; overflow: hidden; }
 .wishes-trim::before {
   content: "";

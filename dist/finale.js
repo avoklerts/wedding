@@ -9,7 +9,7 @@ const plurals = new Intl.PluralRules("ru");
 function tick() {
   const remaining = Math.ceil((eventTime - Date.now()) / 1000);
   if (remaining <= 0) {
-    document.getElementById("farewell-heading").textContent = "17 сентября 2027";
+    document.getElementById("farewell-heading").textContent = "14 августа 2027";
     timer.hidden = true;
     return;
   }
