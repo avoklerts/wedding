@@ -6,31 +6,43 @@
 }
 .celebration h2 { font-size: clamp(2.5rem, 11.4cqw, 3.25rem); line-height: 1.1; }
 .celebration p { font-size: max(1rem, 4.12cqw); line-height: 1.32; text-wrap: pretty; }
+.day-plan { padding: 5cqw 2% 0; }
 .plan-sheet {
-  padding: 16cqw 0 0;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  aspect-ratio: 2 / 3;
+  padding: 10% 0 16%;
   color: var(--ink);
-  background: linear-gradient(to bottom, var(--vanilla), transparent 30%), var(--stock);
+}
+.plan-doily {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scaleY(-1);
+  pointer-events: none;
 }
 .timeline {
   display: grid;
   gap: 0;
-  margin: 9cqw auto 0;
+  margin: 5cqw auto 0;
   padding: 0;
-  width: 87%;
+  width: 72%;
   list-style: none;
   text-align: left;
 }
 .timeline li {
   position: relative;
   display: grid;
-  grid-template-columns: 39% 61%;
+  grid-template-columns: 35% 65%;
   align-items: center;
-  min-height: 30cqw;
+  min-height: 24cqw;
 }
 .timeline li::before {
   content: "";
   position: absolute;
-  left: 39%;
+  left: 35%;
   height: 100%;
   width: 1px;
   background: #897a61;
@@ -40,7 +52,7 @@
 .timeline li::after {
   content: "";
   position: absolute;
-  left: 39%;
+  left: 35%;
   top: 50%;
   width: .43rem;
   height: .43rem;
@@ -48,7 +60,7 @@
   transform: translate(-40%, -50%);
   background: var(--chocolate);
 }
-.timeline li > div { padding-left: 6.1cqw; }
+.timeline li > div { padding-left: 4cqw; }
 .timeline time {
   display: block;
   font: 400 max(1.7rem, 8.5cqw)/1 "Great Vibes", Georgia, serif;
@@ -59,7 +71,7 @@
   place-items: center;
   justify-self: center;
   color: #6a5641;
-  width: 16.8cqw;
+  width: 14.5cqw;
   aspect-ratio: 1;
   border: 3px double #96876d;
   outline: 1px dashed #aa987b;
@@ -67,14 +79,13 @@
   border-radius: 50%;
 }
 .event-seal svg { display: block; width: 66%; }
-.plan-hem { display: block; width: 100%; height: auto; margin: -1px 0 0; }
 .dress-code, .lookbook { position: relative; }
 .chandelier {
   display: block;
   position: relative;
   width: 81%;
   height: auto;
-  margin: -9.5cqw auto 10cqw;
+  margin: -1.7cqw auto 10cqw;
 }
 .dress-code p, .wishes-sheet p { max-width: 31ch; margin-inline: auto; }
 .dress-code p { width: 84%; margin-top: 3.8cqw; }
