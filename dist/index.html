@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="invitation.css">
   <link rel="stylesheet" href="celebration.css">
   <script src="lookbook.js" defer></script>
+  <link rel="stylesheet" href="finale.css">
+  <script src="finale.js" defer></script>
 </head>
 <body>
   <main>
@@ -123,6 +125,46 @@
           <p>Вместо цветов — добро.<br>Самый ценный подарок для нас — это возможность делиться любовью.</p>
           <p>Мы заботимся о бездомных животных, поэтому будем рады корму вместо цветов.</p>
           <p>Весь корм отправится в приют к тем, кому так нужны забота и тепло. Спасибо, что разделяете с нами эту добрую традицию.</p>
+          <svg class="child-mark" aria-hidden="true" viewBox="0 0 64 72" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M43 16c7-8 12-6 10-1l-4 4 6 6c-5 1-9-1-11-6M17 29c-4-1-5-7-2-12 3-6 9-9 17-8 7 0 13 4 15 11l-2 12-3-7c-8 2-13-1-17-7 0 5-4 9-8 11Z"/>
+            <path d="M18 29c1 10 5 15 12 16 6 0 12-5 13-13M22 30l2 1m11-2 2 0m-9 8c2 2 4 2 6 0M23 45l6 7 7-9c6 4 10 10 12 20M25 51l-5 13m-4-8 9 2c5 0 6-4 3-5l-8-3"/>
+            <path d="M21 57l-7-17m5 14 2-12m-5 9-6-4m4-8c-5-4-8-1-5 2-4 1-2 5 1 4 0 5 4 4 5 1 3 2 6 0 3-3 3-2 1-5-2-4m6 2c-2-3-5-2-4 0-3 1-1 4 1 3 1 3 3 2 3 0 3 1 4-2 1-3"/>
+          </svg>
+          <p>Мы очень любим детей, но формат нашего праздника не предполагает отдельной программы для маленьких гостей.</p>
+          <p>Будем благодарны, если в этот вечер вы сможете насладиться праздником, расслабиться и разделить этот день вместе с нами без малышей.</p>
+        </div>
+        <div class="wishes-hem" aria-hidden="true"><img src="assets/schedule-hem.webp" width="932" height="624" alt="" loading="lazy"></div>
+      </section>
+
+      <section class="guest-section" id="guest" aria-labelledby="guest-heading">
+        <h2 class="script" id="guest-heading">Анкета гостя</h2>
+        <p>Мы будем рады видеть Вас<br>в кругу наших гостей!</p>
+        <p>И просим подтвердить присутствие<br>до <time datetime="2027-08-01">01.08.27</time>, заполнив форму ниже.</p>
+        <form class="guest-form" action="/api/rsvp" method="post">
+          <label for="guest-name">1. Ваше имя</label>
+          <input id="guest-name" name="name" type="text" autocomplete="name" maxlength="160" placeholder="Фамилия Имя Отчество" required>
+          <fieldset>
+            <legend>2. Подтвердите присутствие</legend>
+            <label><input type="radio" name="attendance" value="yes" required> Приду</label>
+            <label><input type="radio" name="attendance" value="no" required> Не приду</label>
+          </fieldset>
+          <button type="submit">Отправить ответ</button>
+          <p class="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="farewell" aria-labelledby="farewell-heading">
+        <img class="envelope" src="assets/sealed-invitation.webp" width="887" height="1774" alt="" loading="lazy">
+        <div class="farewell-copy">
+          <h2 class="script" id="farewell-heading">До встречи через:</h2>
+          <div class="countdown" role="timer" aria-label="Время до начала банкета" data-event="2027-09-17T17:00:00+05:00">
+            <div><span>—</span><small>дней</small></div>
+            <div><span>—</span><small>часов</small></div>
+            <div><span>—</span><small>минут</small></div>
+            <div><span>—</span><small>секунд</small></div>
+          </div>
+          <p class="farewell-greeting">С нетерпением ждём<br>вас на нашей свадьбе</p>
+          <p class="signature">С любовью,<br><span class="script">Кирилл и Алина</span></p>
         </div>
       </section>
     </div>
