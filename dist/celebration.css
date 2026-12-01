@@ -1,0 +1,141 @@
+.celebration {
+  --paper: #f0e2cc;
+  --stock: var(--paper) url("assets/vanilla-stock.webp") center / 10rem auto repeat;
+  color: #f3e7d4;
+  background: radial-gradient(ellipse at 42% 42%, #4a3529 0, #3c2b21 58%, #302117 100%);
+}
+.celebration h2 { font-size: clamp(2.5rem, 11.4cqw, 3.25rem); line-height: 1.1; }
+.celebration p { font-size: max(1rem, 4.12cqw); line-height: 1.32; text-wrap: pretty; }
+.plan-sheet {
+  padding: 16cqw 0 0;
+  color: var(--ink);
+  background: linear-gradient(to bottom, var(--vanilla), transparent 30%), var(--stock);
+}
+.timeline {
+  display: grid;
+  gap: 0;
+  margin: 9cqw auto 0;
+  padding: 0;
+  width: 87%;
+  list-style: none;
+  text-align: left;
+}
+.timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 39% 61%;
+  align-items: center;
+  min-height: 30cqw;
+}
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: 39%;
+  height: 100%;
+  width: 1px;
+  background: #897a61;
+}
+.timeline li:first-child::before { top: 50%; height: 50%; }
+.timeline li:last-child::before { bottom: 50%; height: 50%; }
+.timeline li::after {
+  content: "";
+  position: absolute;
+  left: 39%;
+  top: 50%;
+  width: .43rem;
+  height: .43rem;
+  border-radius: 50%;
+  transform: translate(-40%, -50%);
+  background: var(--chocolate);
+}
+.timeline li > div { padding-left: 6.1cqw; }
+.timeline time {
+  display: block;
+  font: 400 max(1.7rem, 8.5cqw)/1 "Great Vibes", Georgia, serif;
+}
+.timeline li > div span { display: block; font-size: max(.88rem, 3.55cqw); text-transform: uppercase; }
+.event-seal {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  color: #6a5641;
+  width: 16.8cqw;
+  aspect-ratio: 1;
+  border: 3px double #96876d;
+  outline: 1px dashed #aa987b;
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+.event-seal svg { display: block; width: 66%; }
+.plan-hem { display: block; width: 100%; height: auto; margin: -1px 0 0; }
+.dress-code, .lookbook { position: relative; }
+.chandelier {
+  display: block;
+  position: relative;
+  width: 81%;
+  height: auto;
+  margin: -9.5cqw auto 10cqw;
+}
+.dress-code p, .wishes-sheet p { max-width: 31ch; margin-inline: auto; }
+.dress-code p { width: 84%; margin-top: 3.8cqw; }
+.swatches {
+  list-style: none;
+  padding: 0;
+  margin: 6cqw auto;
+  width: 74%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.7cqw;
+}
+.swatches li { position: relative; aspect-ratio: 218 / 355; }
+.swatches li::before {
+  content: "";
+  position: absolute;
+  inset: 12% 5% 9%;
+  border-radius: 50%;
+  background: var(--swatch) url("assets/satin-weave.webp") center / cover;
+  background-blend-mode: soft-light;
+}
+.swatches li::after { content: ""; position: absolute; inset: 0; background: url("assets/swatch-frame.webp") center / 100% 100% no-repeat; }
+.espresso { --swatch: #22191c; }
+.cocoa { --swatch: #724a38; }
+.taupe { --swatch: #ac9288; }
+.olive { --swatch: #5e613e; }
+.lookbook { padding: 12cqw 0 7cqw; }
+.looks-track {
+  display: flex;
+  gap: 5.2cqw;
+  padding: 0 19cqw;
+  margin-top: 5cqw;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.looks-track::-webkit-scrollbar { display: none; }
+.looks-track img { flex: 0 0 62cqw; width: 62cqw; height: auto; aspect-ratio: 2 / 3; object-fit: cover; scroll-snap-align: center; }
+.looks-nav:not([hidden]) { display: flex; justify-content: center; }
+.looks-nav button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.looks-nav button::before { content: ""; width: 6px; height: 6px; border: 1px solid #d5bb94; border-radius: 50%; }
+.looks-nav button[aria-pressed="true"]::before { background: #e9d8bd; }
+.looks-nav button:focus-visible, .looks-track:focus-visible { outline: 2px solid #e8cc9c; outline-offset: -3px; }
+.wishes-trim { position: relative; isolation: isolate; overflow: hidden; }
+.wishes-trim::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 22% -10% -30%;
+  transform: rotate(-12deg);
+  background: #70452e url("assets/satin-weave.webp") center / 100% 100%;
+  background-blend-mode: soft-light;
+}
+.wishes-trim img { display: block; width: 100%; height: auto; }
+.wishes-sheet {
+  position: relative;
+  padding: 0 8% 17cqw;
+  color: var(--ink);
+  background: var(--stock);
+}
+.wishes-trim h2 { position: absolute; inset: auto 0 6%; color: var(--ink); }
+.shelter-mark { display: block; width: 19cqw; height: auto; margin: 0 auto 2cqw; color: #765d45; }
+.wishes-sheet p + p { margin-top: 5.4cqw; }
