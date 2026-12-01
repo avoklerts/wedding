@@ -4,11 +4,11 @@
   font-display: swap;
 }
 :root {
-  --cocoa: #785e50;
+  --cocoa: #402e20;
   --cream-text: #fff7ec;
   --vanilla: #fff1d7;
   --chocolate: #493022;
-  --silk-tone: grayscale(1) sepia(1) saturate(1.7) hue-rotate(339deg) brightness(.88);
+  --silk-tone: grayscale(1) sepia(1) saturate(1.7) hue-rotate(339deg) brightness(.98);
   --ink: #413421;
   --olive: #545332;
   color-scheme: light;
@@ -47,7 +47,7 @@ h1, h2, p { margin: 0; }
   height: 76%;
 }
 .drape-left { left: 0; width: 31%; }
-.drape-right { right: 0; width: 37%; height: auto; filter: none; }
+.drape-right { right: 0; width: 37%; height: auto; filter: brightness(1.06); }
 .cover-inner { display: grid; justify-items: center; }
 .names {
   font-size: 15.1cqw;
@@ -72,7 +72,7 @@ h1, h2, p { margin: 0; }
   object-fit: cover;
 }
 .portrait-frame, .card-paper { display: block; width: 100%; height: auto; }
-.portrait-frame { position: absolute; inset: 0; height: 100%; }
+.portrait-frame { position: absolute; inset: 0; height: 100%; filter: brightness(1.16); }
 .wedding-date {
   margin-top: 9cqw;
   font-family: "Great Vibes", Georgia, serif;
