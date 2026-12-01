@@ -16,6 +16,14 @@
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
+      <filter id="chocolate-satin" color-interpolation-filters="sRGB">
+        <feColorMatrix type="saturate" values="0"/>
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues=".14 .17 .21 .27 .39 .50 .60 .68 .76"/>
+          <feFuncG type="table" tableValues=".078 .098 .125 .176 .26 .36 .46 .55 .64"/>
+          <feFuncB type="table" tableValues=".059 .071 .090 .13 .19 .27 .36 .44 .55"/>
+        </feComponentTransfer>
+      </filter>
       <filter id="vanilla-relief" color-interpolation-filters="sRGB">
         <feColorMatrix type="saturate" values="0"/>
         <feComponentTransfer>

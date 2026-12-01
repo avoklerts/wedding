@@ -173,8 +173,8 @@
   z-index: -1;
   inset: 22% -10% -30%;
   transform: rotate(-12deg);
-  background: #30292a url("assets/satin-weave.webp") center / 100% 100%;
-  background-blend-mode: soft-light;
+  background: url("assets/satin-weave.webp") center / 100% 100%;
+  filter: var(--silk-tone);
 }
 .wishes-trim img { display: block; width: 100%; height: auto; }
 .wishes-sheet {

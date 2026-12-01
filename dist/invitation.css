@@ -7,7 +7,7 @@
   --cocoa: #402e20;
   --vanilla: #fff1d7;
   --chocolate: #493022;
-  --silk-tone: grayscale(1) sepia(.18) hue-rotate(325deg) brightness(.72) contrast(1.12);
+  --silk-tone: url(#chocolate-satin);
   --ink: #413421;
   --olive: #545332;
   color-scheme: light;
