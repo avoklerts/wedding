@@ -6,29 +6,43 @@
 }
 .celebration h2 { font-size: clamp(2.5rem, 11.4cqw, 3.25rem); line-height: 1.1; }
 .celebration p { font-size: max(1rem, 4.12cqw); line-height: 1.32; text-wrap: pretty; }
-.day-plan { padding: 5cqw 2% 0; }
+.day-plan {
+  container-type: inline-size;
+  overflow: clip;
+  background: #3c2b21;
+}
+@media (430px < width <= 600px) {
+  main { overflow: visible; }
+  .greeting { overflow-x: clip; }
+  .day-plan { width: 100vw; margin-inline: calc((100% - 100vw) / 2); }
+}
 .plan-sheet {
   position: relative;
   isolation: isolate;
   display: grid;
   align-content: center;
-  aspect-ratio: 2 / 3;
-  padding: 10% 0 16%;
+  min-height: max(100svh, 150cqw);
+  padding: 16cqw 0 20cqw;
   color: var(--ink);
 }
 .plan-doily {
   position: absolute;
-  inset: 0;
+  top: -5.6%;
+  bottom: -.6%;
+  left: 50%;
+  width: clamp(120cqw, 73svh, 135cqw);
   z-index: -1;
-  transform: scaleY(-1);
+  transform: translateX(-50%) scaleY(-1);
   pointer-events: none;
 }
+.plan-doily .card-paper { height: 100%; }
+.plan-doily .rose-edge { height: 36.4583%; }
 .timeline {
   display: grid;
   gap: 0;
   margin: 5cqw auto 0;
   padding: 0;
-  width: 72%;
+  width: 84%;
   list-style: none;
   text-align: left;
 }
