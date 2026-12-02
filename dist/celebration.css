@@ -163,8 +163,9 @@
 .looks-track img { flex: 0 0 62cqw; width: 62cqw; height: auto; aspect-ratio: 2 / 3; object-fit: cover; scroll-snap-align: center; }
 .looks-nav:not([hidden]) { display: flex; justify-content: center; }
 .looks-nav button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; }
-.looks-nav button::before { content: ""; width: 6px; height: 6px; border: 1px solid var(--vanilla); border-radius: 50%; }
+.looks-nav button::before { content: ""; grid-area: 1 / 1; width: 1rem; height: 1rem; box-sizing: border-box; border: 1px solid var(--vanilla); border-radius: 50%; }
 .looks-nav button[aria-pressed="true"]::before { background: var(--vanilla); }
+.looks-nav button[aria-pressed="true"]::after { content: ""; grid-area: 1 / 1; width: .5rem; height: .5rem; border-radius: 50%; background: var(--chocolate); }
 .looks-nav button:focus-visible, .looks-track:focus-visible { outline: 2px solid var(--vanilla); outline-offset: -3px; }
 .wishes-trim { position: relative; isolation: isolate; overflow: hidden; }
 .wishes-trim::before {

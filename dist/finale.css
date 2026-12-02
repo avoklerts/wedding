@@ -105,6 +105,6 @@
 .countdown div + div::before { content: "·"; position: absolute; left: -.1em; top: .1em; font-size: 6cqw; }
 .countdown span { display: block; font-size: max(1.7rem, 8.7cqw); }
 .countdown small { display: block; font: .88rem/1.2 var(--body-font); }
-.farewell .farewell-greeting { margin: 13cqw auto 0; text-transform: uppercase; }
-.farewell .signature { margin-top: 9cqw; font-size: max(.9rem, 3.7cqw); }
+.farewell .farewell-greeting { margin: 8cqw auto 0; text-transform: uppercase; }
+.farewell .signature { margin: 5cqw 0 0 9%; font-size: max(.9rem, 3.7cqw); }
 .signature span { font-size: max(1.65rem, 7.3cqw); }
