@@ -89,8 +89,16 @@
 .guest-form :focus-visible { outline: 2px solid var(--vanilla); outline-offset: 3px; }
 .guest-form .form-message { margin: 0; text-align: center; }
 .guest-form .form-message:not(:empty) { margin-top: 1rem; }
-.farewell { position: relative; color: var(--ink); }
-.envelope { display: block; width: 100%; height: auto; mask-image: linear-gradient(to bottom, transparent, black 5%); }
+.farewell { position: relative; aspect-ratio: 1 / 2; overflow: clip; color: var(--ink); }
+.envelope {
+  display: block;
+  width: 105%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: left 25%;
+  mask-image: linear-gradient(to bottom, transparent, black 5%);
+}
 .farewell-copy { position: absolute; inset: 53% 8% auto; transform: translateY(-50%); text-align: center; }
 .farewell h2 { font-size: clamp(2rem, 9.5cqw, 2.8rem); }
 .countdown {
