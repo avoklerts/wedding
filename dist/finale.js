@@ -29,32 +29,54 @@ const form = document.querySelector(".guest-form");
 const submitButton = form.querySelector("button");
 const statusMessage = form.querySelector(".form-message");
 const nameField = document.getElementById("guest-name");
+const companionField = document.getElementById("companions");
+const preferences = form.querySelector(".guest-preferences");
+function updateQuestions() {
+  const party = form.elements.party.value;
+  const together = party === "together";
+  companionField.parentElement.hidden = !together;
+  companionField.disabled = !together;
+  companionField.required = together;
+  preferences.hidden = party === "no";
+  for (const group of preferences.querySelectorAll("fieldset")) group.disabled = preferences.hidden;
+}
+form.addEventListener("change", updateQuestions);
+updateQuestions();
 let pending;
 try { pending = JSON.parse(sessionStorage.getItem("wedding-rsvp-pending")); } catch {}
 nameField.addEventListener("input", () => nameField.setCustomValidity(""));
+companionField.addEventListener("input", () => companionField.setCustomValidity(""));
 form.addEventListener("submit", async event => {
   event.preventDefault();
   if (submitButton.disabled) return;
   const name = nameField.value.trim();
   if (!name) {
-    nameField.setCustomValidity("Пожалуйста, введите ваше имя.");
+    nameField.setCustomValidity("Пожалуйста, укажите фамилию и имя.");
     nameField.reportValidity();
     return;
   }
-  const attendance = new FormData(form).get("attendance");
-  if (pending?.name !== name || pending?.attendance !== attendance || !pending.id) {
-    pending = { id: crypto.randomUUID(), name, attendance };
+  const values = new FormData(form);
+  const party = values.get("party");
+  const companions = party === "together" ? companionField.value.trim() : "";
+  if (party === "together" && !companions) {
+    companionField.setCustomValidity("Пожалуйста, укажите, кто придёт с вами.");
+    companionField.reportValidity();
+    return;
+  }
+  const answers = { version: 2, name, party, companions, drinks: values.getAll("drinks"),
+    lodging: values.get("lodging"), transfer: values.get("transfer") };
+  if (!pending?.id || JSON.stringify(pending.answers) !== JSON.stringify(answers)) {
+    pending = { id: crypto.randomUUID(), answers };
     try { sessionStorage.setItem("wedding-rsvp-pending", JSON.stringify(pending)); } catch {}
   }
   submitButton.disabled = true;
-  nameField.readOnly = true;
-  form.querySelector("fieldset").disabled = true;
+  for (const control of form.elements) control.disabled = true;
   statusMessage.textContent = "Отправляем ответ…";
   try {
     const response = await fetch(form.action, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(pending)
+      body: JSON.stringify({ ...answers, id: pending.id })
     });
     const body = await response.json();
     if (!response.ok || body.saved !== true) throw new Error("RSVP failed");
@@ -64,8 +86,7 @@ form.addEventListener("submit", async event => {
     pending = null;
   } catch {
     statusMessage.textContent = "Не удалось отправить ответ. Проверьте соединение и попробуйте ещё раз.";
-    submitButton.disabled = false;
-    nameField.readOnly = false;
-    form.querySelector("fieldset").disabled = false;
+    for (const control of form.elements) control.disabled = false;
+    updateQuestions();
   }
 });

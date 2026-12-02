@@ -2,6 +2,25 @@ function json(status, data) {
   return Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
 }
 
+const drinkOptions = ["Шампанское", "Красное вино", "Белое вино", "Коньяк", "Виски", "Водка", "Безалкогольные напитки"];
+function guestAnswers(data) {
+  const yesNo = ["yes", "no"];
+  if (data.version === undefined && yesNo.includes(data.attendance)) {
+    return [data.attendance, null, null, null, null];
+  }
+  if (data.version !== 2 || !["solo", "together", "no"].includes(data.party)) return null;
+  const companions = typeof data.companions === "string" ? data.companions.trim() : "";
+  if ((data.party === "together") !== Boolean(companions) || companions.length > 300) return null;
+  if (!Array.isArray(data.drinks) || data.drinks.length > drinkOptions.length ||
+      data.drinks.some(drink => !drinkOptions.includes(drink))) return null;
+  if (data.party === "no") {
+    if (data.drinks.length || data.lodging != null || data.transfer != null) return null;
+    return ["no", null, null, null, null];
+  }
+  if (!yesNo.includes(data.lodging) || !yesNo.includes(data.transfer)) return null;
+  return ["yes", companions, drinkOptions.filter(drink => data.drinks.includes(drink)).join(", "), data.lodging, data.transfer];
+}
+
 async function saveResponse(request, env) {
   if (request.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "POST" } });
   const origin = request.headers.get("Origin");
@@ -12,19 +31,22 @@ async function saveResponse(request, env) {
   let data;
   try { data = await request.json(); } catch { return json(400, { saved: false }); }
   const name = typeof data?.name === "string" ? data.name.trim() : "";
-  if (!name || name.length > 160 || !["yes", "no"].includes(data?.attendance) ||
+  if (!name || name.length > 160 ||
       typeof data.id !== "string" || !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(data.id)) {
     return json(422, { saved: false });
   }
+  const answers = guestAnswers(data);
+  if (!answers) return json(422, { saved: false });
   try {
     const insert = await env.DB.prepare(
-      "INSERT INTO guest_responses (submission_id, guest_name, attendance) VALUES (?, ?, ?) ON CONFLICT(submission_id) DO NOTHING"
-    ).bind(data.id, name, data.attendance).run();
+      "INSERT INTO guest_responses (submission_id, guest_name, attendance, companions, drinks, lodging, transfer) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(submission_id) DO NOTHING"
+    ).bind(data.id, name, ...answers).run();
     if (insert.meta.changes === 0) {
       const previous = await env.DB.prepare(
-        "SELECT guest_name, attendance FROM guest_responses WHERE submission_id = ?"
+        "SELECT guest_name, attendance, companions, drinks, lodging, transfer FROM guest_responses WHERE submission_id = ?"
       ).bind(data.id).first();
-      if (previous?.guest_name !== name || previous?.attendance !== data.attendance) {
+      const columns = ["attendance", "companions", "drinks", "lodging", "transfer"];
+      if (previous?.guest_name !== name || columns.some((column, i) => previous[column] !== answers[i])) {
         return json(409, { saved: false });
       }
     }

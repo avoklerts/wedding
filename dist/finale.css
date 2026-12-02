@@ -26,7 +26,7 @@
 .guest-form { margin-top: 9cqw; text-align: left; }
 .guest-form, .guest-form input, .guest-form button { font: inherit; }
 .guest-form > label, .guest-form legend { font-weight: 600; }
-.guest-form > input {
+.guest-form input[type="text"] {
   display: block;
   width: 100%;
   min-height: 44px;
@@ -42,7 +42,8 @@
 .guest-form fieldset { margin: 7cqw 0 4cqw; padding: 0; border: 0; }
 .guest-form legend { padding: 0; margin-bottom: .35rem; }
 .guest-form fieldset label { display: flex; align-items: center; gap: .55rem; min-height: 44px; cursor: pointer; }
-.guest-form input[type="radio"] { width: 1rem; height: 1rem; margin: 0; accent-color: var(--chocolate); }
+.guest-form input:is([type="radio"], [type="checkbox"]) { flex: 0 0 1rem; width: 1rem; height: 1rem; margin: 0; accent-color: var(--chocolate); }
+.guest-form .form-hint { margin: 0 0 .45rem; font-size: .95rem; }
 .guest-form button {
   display: block;
   min-height: 44px;

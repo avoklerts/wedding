@@ -138,20 +138,11 @@
           <h2 class="script" id="wishes-heading">Пожелания</h2>
         </div>
         <div class="wishes-sheet">
-          <svg class="shelter-mark" aria-hidden="true" viewBox="0 0 92 70" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M31 19c-6-4-10-2-14 3-5 5-9 5-12 5 1 6 7 10 14 9-3 10-5 15 1 20 7 6 19 6 28 4 3-1 3-4 0-5l-13-3c6-4 8-11 7-17"/>
-            <path d="M28 20c-4 1-9 7-10 12-1 4 2 7 5 6 6-2 12-11 11-16 7 0 12 4 17 10M13 29l-4 1m21 19c-5 3-6 8-1 11"/>
-            <path d="M53 37l-1-12 8 5c4-2 8-2 12-1l6-7 2 13c4 4 4 9-1 12 3 6 3 11 0 12-2 1-5 1-8-1-5 2-12 1-15-1-2 2-6 2-8 0 0-5 2-8 3-12-3-3-2-6 2-8Z"/>
-            <path d="M80 49c8-2 9-11 7-17m-31 6 2 1m11-2 2-1m-10 5 2 1 2-2m-13 3-6 1m23-2 7 1"/>
-          </svg>
+          <img class="shelter-mark" src="assets/puppy-and-kitten.webp" width="300" height="281" alt="" loading="lazy">
           <p>Вместо цветов — добро.<br>Самый ценный подарок для нас — это возможность делиться любовью.</p>
           <p>Мы заботимся о бездомных животных, поэтому будем рады корму вместо цветов.</p>
           <p>Весь корм отправится в приют к тем, кому так нужны забота и тепло. Спасибо, что разделяете с нами эту добрую традицию.</p>
-          <svg class="child-mark" aria-hidden="true" viewBox="0 0 64 72" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M43 16c7-8 12-6 10-1l-4 4 6 6c-5 1-9-1-11-6M17 29c-4-1-5-7-2-12 3-6 9-9 17-8 7 0 13 4 15 11l-2 12-3-7c-8 2-13-1-17-7 0 5-4 9-8 11Z"/>
-            <path d="M18 29c1 10 5 15 12 16 6 0 12-5 13-13M22 30l2 1m11-2 2 0m-9 8c2 2 4 2 6 0M23 45l6 7 7-9c6 4 10 10 12 20M25 51l-5 13m-4-8 9 2c5 0 6-4 3-5l-8-3"/>
-            <path d="M21 57l-7-17m5 14 2-12m-5 9-6-4m4-8c-5-4-8-1-5 2-4 1-2 5 1 4 0 5 4 4 5 1 3 2 6 0 3-3 3-2 1-5-2-4m6 2c-2-3-5-2-4 0-3 1-1 4 1 3 1 3 3 2 3 0 3 1 4-2 1-3"/>
-          </svg>
+          <img class="child-mark" src="assets/girl-with-flowers.webp" width="215" height="300" alt="" loading="lazy">
           <p>Мы очень любим детей, но формат нашего праздника не предполагает отдельной программы для маленьких гостей.</p>
           <p>Будем благодарны, если в этот вечер вы сможете насладиться праздником, расслабиться и разделить этот день вместе с нами без малышей.</p>
         </div>
@@ -163,13 +154,42 @@
         <p>Мы будем рады видеть Вас<br>в кругу наших гостей!</p>
         <p>И просим подтвердить присутствие<br>до <time datetime="2027-08-01">01.08.27</time>, заполнив форму ниже.</p>
         <form class="guest-form" action="/api/rsvp" method="post">
-          <label for="guest-name">1. Ваше имя</label>
-          <input id="guest-name" name="name" type="text" autocomplete="name" maxlength="160" placeholder="Фамилия Имя Отчество" required>
+          <label for="guest-name">1. Ваши фамилия и имя</label>
+          <input id="guest-name" name="name" type="text" autocomplete="name" maxlength="160" placeholder="Фамилия и имя" required>
           <fieldset>
-            <legend>2. Подтвердите присутствие</legend>
-            <label><input type="radio" name="attendance" value="yes" required> Приду</label>
-            <label><input type="radio" name="attendance" value="no" required> Не приду</label>
+            <legend>2. С кем вы придёте на свадьбу?</legend>
+            <label><input type="radio" name="party" value="solo" required> Приду без сопровождения</label>
+            <label><input type="radio" name="party" value="together"> Приду с гостями</label>
+            <label><input type="radio" name="party" value="no"> К сожалению, не смогу прийти</label>
           </fieldset>
+          <div class="companions" hidden>
+            <label for="companions">Как зовут тех, кто придёт с вами?</label>
+            <input id="companions" name="companions" type="text" maxlength="300" disabled>
+          </div>
+          <div class="guest-preferences">
+            <fieldset>
+              <legend>3. Какие напитки вы предпочитаете?</legend>
+              <p class="form-hint">Можно выбрать несколько вариантов.</p>
+              <label><input type="checkbox" name="drinks" value="Шампанское"> Шампанское</label>
+              <label><input type="checkbox" name="drinks" value="Красное вино"> Красное вино</label>
+              <label><input type="checkbox" name="drinks" value="Белое вино"> Белое вино</label>
+              <label><input type="checkbox" name="drinks" value="Коньяк"> Коньяк</label>
+              <label><input type="checkbox" name="drinks" value="Виски"> Виски</label>
+              <label><input type="checkbox" name="drinks" value="Водка"> Водка</label>
+              <label><input type="checkbox" name="drinks" value="Безалкогольные напитки"> Безалкогольные напитки</label>
+            </fieldset>
+            <fieldset>
+              <legend>4. Понадобится ли вам ночлег после свадьбы?</legend>
+              <p class="form-hint">Для гостей из других городов.</p>
+              <label><input type="radio" name="lodging" value="yes" required> Да</label>
+              <label><input type="radio" name="lodging" value="no"> Нет</label>
+            </fieldset>
+            <fieldset>
+              <legend>5. Нужен ли вам трансфер до места праздника?</legend>
+              <label><input type="radio" name="transfer" value="yes" required> Да</label>
+              <label><input type="radio" name="transfer" value="no"> Нет</label>
+            </fieldset>
+          </div>
           <button type="submit">Отправить ответ</button>
           <p class="form-message" role="status" aria-live="polite"></p>
         </form>
