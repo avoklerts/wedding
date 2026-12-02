@@ -162,7 +162,7 @@ h1, h2, p { margin: 0; }
   line-height: 1.21;
   margin-top: 7.5cqw;
 }
-.card-copy strong, .venue strong { text-transform: uppercase; }
+.card-copy strong { text-transform: uppercase; }
 .card-copy strong { font-size: .93em; }
 .rule {
   margin: 5.3cqw 0 3.4cqw;
@@ -214,12 +214,12 @@ h1, h2, p { margin: 0; }
   align-items: center;
 }
 .ornament { width: 96%; height: auto; filter: url(#vanilla-relief); }
-.manor { filter: brightness(0) invert(93%) sepia(16%) saturate(443%); }
 .ornament-bottom { transform: rotate(180deg); margin-top: 3rem; }
 .venue h2 { font-size: max(2rem, 10.4cqw); line-height: 1.2; }
-.manor { width: 100%; height: auto; margin: 11cqw 0 0; }
+.venue-illustration { display: block; width: 100%; height: auto; margin: 4cqw 0 0; }
+.venue-name { margin-bottom: .35rem; font-size: 1.65rem; }
 .venue address { font-size: max(1rem, 4cqw); font-style: normal; line-height: 1.35; }
-.venue address strong { font-size: .93em; }
+.arrival-note { width: 85%; max-width: 32ch; margin-top: 1rem; text-wrap: pretty; }
 .map-link {
   display: inline-flex;
   align-items: center;
