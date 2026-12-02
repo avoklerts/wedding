@@ -32,12 +32,12 @@ const nameField = document.getElementById("guest-name");
 const companionField = document.getElementById("companions");
 const preferences = form.querySelector(".guest-preferences");
 function updateQuestions() {
-  const party = form.elements.party.value;
-  const together = party === "together";
+  const attending = form.elements.attendance.value === "yes";
+  const together = attending && form.elements.party.value === "together";
   companionField.parentElement.hidden = !together;
   companionField.disabled = !together;
   companionField.required = together;
-  preferences.hidden = party === "no";
+  preferences.hidden = !attending;
   for (const group of preferences.querySelectorAll("fieldset")) group.disabled = preferences.hidden;
 }
 form.addEventListener("change", updateQuestions);
@@ -56,7 +56,7 @@ form.addEventListener("submit", async event => {
     return;
   }
   const values = new FormData(form);
-  const party = values.get("party");
+  const party = values.get("attendance") === "no" ? "no" : values.get("party");
   const companions = party === "together" ? companionField.value.trim() : "";
   if (party === "together" && !companions) {
     companionField.setCustomValidity("Пожалуйста, укажите, кто придёт с вами.");

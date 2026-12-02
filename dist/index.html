@@ -157,16 +157,20 @@
           <label for="guest-name">1. Ваши фамилия и имя</label>
           <input id="guest-name" name="name" type="text" autocomplete="name" maxlength="160" placeholder="Фамилия и имя" required>
           <fieldset>
-            <legend>2. С кем вы придёте на свадьбу?</legend>
-            <label><input type="radio" name="party" value="solo" required> Приду без сопровождения</label>
-            <label><input type="radio" name="party" value="together" aria-controls="companion-details"> Приду с гостями</label>
-            <div class="companions" id="companion-details" hidden>
-              <label for="companions">Укажите имена тех, кто придёт с вами</label>
-              <input id="companions" name="companions" type="text" maxlength="300" placeholder="Например, Анна и Иван" disabled>
-            </div>
-            <label><input type="radio" name="party" value="no"> К сожалению, не смогу прийти</label>
+            <legend>2. Вы придёте на свадьбу?</legend>
+            <label><input type="radio" name="attendance" value="yes" aria-controls="guest-details" required> Приду</label>
+            <label><input type="radio" name="attendance" value="no" aria-controls="guest-details"> Не смогу прийти</label>
           </fieldset>
-          <div class="guest-preferences">
+          <div class="guest-preferences" id="guest-details" hidden>
+            <fieldset>
+              <legend>С кем вы придёте?</legend>
+              <label><input type="radio" name="party" value="solo" required> Приду без сопровождения</label>
+              <label><input type="radio" name="party" value="together" aria-controls="companion-details"> Приду с гостями</label>
+              <div class="companions" id="companion-details" hidden>
+                <label for="companions">Укажите имена тех, кто придёт с вами</label>
+                <input id="companions" name="companions" type="text" maxlength="300" placeholder="Например, Анна и Иван" disabled>
+              </div>
+            </fieldset>
             <fieldset>
               <legend>3. Какие напитки вы предпочитаете?</legend>
               <p class="form-hint">Можно выбрать несколько вариантов.</p>
