@@ -145,7 +145,7 @@
   background-blend-mode: soft-light;
 }
 .swatches li::after { content: ""; position: absolute; inset: 0; background: url("assets/swatch-frame.webp") center / 100% 100% no-repeat; filter: url(#vanilla-relief); }
-.beige { --swatch: #cfb494; }
+.mocha { --swatch: #ac9288; }
 .cocoa { --swatch: #724a38; }
 .olive { --swatch: #5e613e; }
 .lookbook { padding: 12cqw 0 7cqw; }
