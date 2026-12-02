@@ -159,13 +159,13 @@
           <fieldset>
             <legend>2. С кем вы придёте на свадьбу?</legend>
             <label><input type="radio" name="party" value="solo" required> Приду без сопровождения</label>
-            <label><input type="radio" name="party" value="together"> Приду с гостями</label>
+            <label><input type="radio" name="party" value="together" aria-controls="companion-details"> Приду с гостями</label>
+            <div class="companions" id="companion-details" hidden>
+              <label for="companions">Укажите имена тех, кто придёт с вами</label>
+              <input id="companions" name="companions" type="text" maxlength="300" placeholder="Например, Анна и Иван" disabled>
+            </div>
             <label><input type="radio" name="party" value="no"> К сожалению, не смогу прийти</label>
           </fieldset>
-          <div class="companions" hidden>
-            <label for="companions">Как зовут тех, кто придёт с вами?</label>
-            <input id="companions" name="companions" type="text" maxlength="300" disabled>
-          </div>
           <div class="guest-preferences">
             <fieldset>
               <legend>3. Какие напитки вы предпочитаете?</legend>
