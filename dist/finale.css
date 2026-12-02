@@ -91,7 +91,7 @@
 .guest-form .form-message:not(:empty) { margin-top: 1rem; }
 .farewell { position: relative; color: var(--ink); }
 .envelope { display: block; width: 100%; height: auto; mask-image: linear-gradient(to bottom, transparent, black 5%); }
-.farewell-copy { position: absolute; inset: 38% 8% auto; }
+.farewell-copy { position: absolute; inset: 53% 8% auto; transform: translateY(-50%); text-align: center; }
 .farewell h2 { font-size: clamp(2rem, 9.5cqw, 2.8rem); }
 .countdown {
   display: grid;
@@ -106,5 +106,5 @@
 .countdown span { display: block; font-size: max(1.7rem, 8.7cqw); }
 .countdown small { display: block; font: .88rem/1.2 var(--body-font); }
 .farewell .farewell-greeting { margin: 8cqw auto 0; text-transform: uppercase; }
-.farewell .signature { margin: 5cqw 0 0 9%; font-size: max(.9rem, 3.7cqw); }
+.farewell .signature { margin: 5cqw auto 0; font-size: max(.9rem, 3.7cqw); }
 .signature span { font-size: max(1.65rem, 7.3cqw); }
