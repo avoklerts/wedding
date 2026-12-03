@@ -80,10 +80,17 @@ form.addEventListener("submit", async event => {
     });
     const body = await response.json();
     if (!response.ok || body.saved !== true) throw new Error("RSVP failed");
-    statusMessage.textContent = "Спасибо! Ваш ответ сохранён.";
-    submitButton.textContent = "Ответ отправлен";
     try { sessionStorage.removeItem("wedding-rsvp-pending"); } catch {}
     pending = null;
+    const thanks = document.querySelector(".guest-thanks");
+    document.getElementById("thanks-note").textContent = party === "no"
+      ? "Жаль, что в этот день мы не увидимся. Мы очень ценим, что вы дали нам знать."
+      : "Как здорово, что вы будете с нами! До встречи 14 августа!";
+    document.querySelector(".guest-intro").hidden = true;
+    form.hidden = true;
+    thanks.hidden = false;
+    thanks.focus({ preventScroll: true });
+    thanks.scrollIntoView({ block: "center", behavior: "instant" });
   } catch {
     statusMessage.textContent = "Не удалось отправить ответ. Проверьте соединение и попробуйте ещё раз.";
     for (const control of form.elements) control.disabled = false;

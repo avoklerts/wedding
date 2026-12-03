@@ -185,8 +185,10 @@
 
       <section class="guest-section" id="guest" aria-labelledby="guest-heading">
         <h2 class="script" id="guest-heading">Анкета гостя</h2>
-        <p>Мы будем рады видеть Вас<br>в кругу наших гостей!</p>
-        <p>И просим подтвердить присутствие<br>до <time datetime="2027-08-01">01.08.27</time>, заполнив форму ниже.</p>
+        <div class="guest-intro">
+          <p>Мы будем рады видеть Вас<br>в кругу наших гостей!</p>
+          <p>И просим подтвердить присутствие<br>до <time datetime="2027-08-01">01.08.27</time>, заполнив форму ниже.</p>
+        </div>
         <form class="guest-form" action="/api/rsvp" method="post">
           <label for="guest-name">1. Ваши фамилия и имя</label>
           <input id="guest-name" name="name" type="text" autocomplete="name" maxlength="160" placeholder="Фамилия и имя" required>
@@ -231,6 +233,11 @@
           <button type="submit">Отправить ответ</button>
           <p class="form-message" role="status" aria-live="polite"></p>
         </form>
+        <div class="guest-thanks" role="region" aria-labelledby="thanks-title" aria-describedby="thanks-note" tabindex="-1" hidden>
+          <h3 class="script" id="thanks-title">Спасибо за ответ!</h3>
+          <p id="thanks-note"></p>
+          <p class="thanks-signature">С любовью,<br><span class="script">Александр и Арина</span></p>
+        </div>
       </section>
 
       <section class="farewell" aria-labelledby="farewell-heading">

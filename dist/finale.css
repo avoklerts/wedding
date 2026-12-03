@@ -22,7 +22,26 @@
 }
 .wishes-hem img { display: block; width: 100%; height: auto; }
 .guest-section { padding: 11cqw 6.5% 13cqw; }
-.guest-section > p { margin: 5cqw auto 0; }
+.guest-intro p { margin: 5cqw auto 0; }
+.guest-thanks {
+  position: relative;
+  margin: 6cqw auto 0;
+  padding: 8cqw 6cqw;
+  background: var(--stock);
+  color: var(--ink);
+  border-radius: 2px;
+  box-shadow: 0 4px 14px #21130d55;
+}
+.guest-thanks::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid #aa9270;
+  pointer-events: none;
+}
+.guest-thanks h3 { margin: 0 0 .45em; font-size: clamp(2.1rem, 9.5cqw, 2.8rem); line-height: 1.15; }
+.guest-thanks .thanks-signature { margin: 1.2em 0 0; }
+.thanks-signature .script { font-size: max(1.7rem, 7.3cqw); }
 .guest-form { margin-top: 9cqw; text-align: left; }
 .guest-form, .guest-form input, .guest-form button { font: inherit; }
 .guest-form > label, .guest-form legend { font-weight: 600; }
