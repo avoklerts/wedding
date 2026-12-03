@@ -1,0 +1,45 @@
+.desktop-invitation {
+  display: none;
+}
+
+@media (min-width: 900px) and (hover: hover) and (pointer: fine), (min-width: 1200px) {
+  body > main {
+    display: none;
+  }
+
+  .desktop-invitation {
+    display: grid;
+    align-items: center;
+    min-height: 100vh;
+    container-type: inline-size;
+    color: var(--ink);
+    background: var(--cocoa);
+  }
+
+  .desktop-stationery {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    background: url("assets/desktop-envelope.webp") center / cover no-repeat;
+  }
+
+  #desktop-message {
+    position: absolute;
+    inset: 31% 22% auto 20%;
+    font: 400 3.25cqw/1.18 var(--body-font);
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .desktop-signature {
+    position: absolute;
+    inset: 46% 25% auto auto;
+    text-align: right;
+    font-size: 1.75cqw;
+    line-height: 1.25;
+  }
+
+  .desktop-signature .script {
+    font-size: 3.45cqw;
+  }
+}
