@@ -21,7 +21,49 @@ function guestAnswers(data) {
   return ["yes", companions, drinkOptions.filter(drink => data.drinks.includes(drink)).join(", "), data.lodging, data.transfer];
 }
 
-async function saveResponse(request, env) {
+function telegramMessage(row) {
+  const lines = ["Свадьба Александра и Арины · Новая анкета", "", "Гость: " + row.guest_name,
+    "Присутствие: " + (row.attendance === "yes" ? "придёт" : "не придёт")];
+  if (row.attendance === "yes" && row.companions !== null) {
+    lines.push("Спутники: " + (row.companions || "без спутников"));
+    lines.push("Напитки: " + (row.drinks || "не выбраны"));
+    lines.push("Размещение: " + (row.lodging === "yes" ? "нужно" : "не нужно"));
+    lines.push("Трансфер: " + (row.transfer === "yes" ? "нужен" : "не нужен"));
+  }
+  return lines.join("\n");
+}
+
+async function deliverPending(env) {
+  if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) return;
+  for (let i = 0; i < 5; i++) {
+    // Reserve a due response atomically so concurrent requests cannot both send it.
+    const row = await env.DB.prepare(
+      "UPDATE guest_responses SET telegram_retry_at = unixepoch() + 90 WHERE submission_id = " +
+      "(SELECT submission_id FROM guest_responses WHERE telegram_retry_at <= unixepoch() " +
+      "ORDER BY telegram_retry_at, submitted_at LIMIT 1) RETURNING *"
+    ).first();
+    if (!row) return;
+    let response;
+    try {
+      response = await fetch("https://api.telegram.org/bot" + env.TELEGRAM_BOT_TOKEN + "/sendMessage", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: telegramMessage(row) }),
+        signal: AbortSignal.timeout(6000)
+      });
+    } catch { return; }
+    const result = await response.json().catch(() => null);
+    if (!response.ok || !result?.ok) {
+      const delay = Math.max(90, Number(result?.parameters?.retry_after) || 0);
+      await env.DB.prepare("UPDATE guest_responses SET telegram_retry_at = unixepoch() + ? WHERE submission_id = ?")
+        .bind(delay, row.submission_id).run();
+      return;
+    }
+    await env.DB.prepare("UPDATE guest_responses SET telegram_retry_at = NULL WHERE submission_id = ?")
+      .bind(row.submission_id).run();
+  }
+}
+
+async function saveResponse(request, env, ctx) {
   if (request.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "POST" } });
   const origin = request.headers.get("Origin");
   if (origin && origin !== new URL(request.url).origin) return json(403, { saved: false });
@@ -39,7 +81,7 @@ async function saveResponse(request, env) {
   if (!answers) return json(422, { saved: false });
   try {
     const insert = await env.DB.prepare(
-      "INSERT INTO guest_responses (submission_id, guest_name, attendance, companions, drinks, lodging, transfer) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(submission_id) DO NOTHING"
+      "INSERT INTO guest_responses (submission_id, guest_name, attendance, companions, drinks, lodging, transfer, telegram_retry_at) VALUES (?, ?, ?, ?, ?, ?, ?, unixepoch()) ON CONFLICT(submission_id) DO NOTHING"
     ).bind(data.id, name, ...answers).run();
     if (insert.meta.changes === 0) {
       const previous = await env.DB.prepare(
@@ -50,6 +92,7 @@ async function saveResponse(request, env) {
         return json(409, { saved: false });
       }
     }
+    ctx.waitUntil(deliverPending(env));
     return json(200, { saved: true });
   } catch {
     return json(503, { saved: false });
@@ -85,9 +128,10 @@ function serveAudio(request, file, headers) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const path = new URL(request.url).pathname;
-    if (path === "/api/rsvp") return saveResponse(request, env);
+    if (path === "/api/rsvp") return saveResponse(request, env, ctx);
+    if (request.method === "GET" && (path === "/" || path === "/index.html")) ctx.waitUntil(deliverPending(env));
     if (!["GET", "HEAD"].includes(request.method)) return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });
     const file = siteFiles[path === "/" ? "/index.html" : path];
     if (!file) return new Response("Страница не найдена", { status: 404 });
