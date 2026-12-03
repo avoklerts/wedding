@@ -9,7 +9,7 @@ const types = {
   ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml",
   ".webp": "image/webp", ".png": "image/png", ".ttf": "font/ttf",
-  ".txt": "text/plain; charset=utf-8"
+  ".txt": "text/plain; charset=utf-8", ".mp3": "audio/mpeg", ".m4a": "audio/mp4"
 };
 const entries = await readdir(dist, { withFileTypes: true });
 const files = new Set(entries.filter(entry => entry.isFile()).map(entry => entry.name));

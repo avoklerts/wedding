@@ -1,10 +1,13 @@
 (() => {
   const envelope = document.querySelector(".mobile-envelope");
+  const music = document.getElementById("invitation-music");
+  const musicControl = document.querySelector(".music-control");
   const desktop = matchMedia("(min-width: 900px) and (hover: hover) and (pointer: fine), (min-width: 1200px)");
   let opened = false;
   let opening = false;
 
   function syncEnvelope() {
+    if (desktop.matches) music.pause();
     if (desktop.matches || location.hash || opened) {
       if (envelope.open) envelope.close();
     } else if (!envelope.open) {
@@ -12,10 +15,20 @@
     }
   }
 
-  async function openInvitation() {
+  function playMusic() {
+    music.play().catch(() => {
+      musicControl.textContent = "Включить музыку";
+    });
+  }
+
+  async function openInvitation(withMusic) {
     if (opening) return;
     opening = true;
     opened = true;
+    if (withMusic && music.hasAttribute("src")) {
+      musicControl.hidden = false;
+      playMusic();
+    }
     if (envelope.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       envelope.classList.add("is-unfolding");
       const animate = (selector, frames, options) =>
@@ -41,10 +54,17 @@
   }
 
   if (typeof envelope.showModal !== "function") return;
-  envelope.querySelector("button").addEventListener("click", openInvitation);
+  envelope.querySelector(".envelope-stage").addEventListener("click", () => openInvitation(true));
+  musicControl.addEventListener("click", () => {
+    if (music.paused) playMusic();
+    else music.pause();
+  });
+  music.addEventListener("playing", () => { musicControl.textContent = "Приостановить музыку"; });
+  music.addEventListener("pause", () => { musicControl.textContent = "Включить музыку"; });
+  music.addEventListener("ended", () => { musicControl.textContent = "Включить музыку"; });
   envelope.addEventListener("cancel", event => {
     event.preventDefault();
-    openInvitation();
+    openInvitation(false);
   });
   desktop.addEventListener("change", syncEnvelope);
   window.addEventListener("hashchange", syncEnvelope);

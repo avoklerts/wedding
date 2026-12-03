@@ -56,6 +56,34 @@ async function saveResponse(request, env) {
   }
 }
 
+function serveAudio(request, file, headers) {
+  const encoded = file.bytes;
+  const size = encoded.length / 4 * 3 - (encoded.endsWith("==") ? 2 : encoded.endsWith("=") ? 1 : 0);
+  headers["Accept-Ranges"] = "bytes";
+  headers["Content-Length"] = String(size);
+  if (request.method === "HEAD") return new Response(null, { headers });
+  let first = 0, last = size - 1;
+  const range = /^bytes=(\d*)-(\d*)$/i.exec(request.headers.get("Range") || "");
+  const partial = range && (range[1] || range[2]);
+  if (partial) {
+    first = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+    if (range[1] && range[2]) last = Math.min(last, Number(range[2]));
+    if (first > last) {
+      headers["Content-Range"] = "bytes */" + size;
+      headers["Content-Length"] = "0";
+      return new Response(null, { status: 416, headers });
+    }
+    headers["Content-Range"] = `bytes ${first}-${last}/${size}`;
+    headers["Content-Length"] = String(last - first + 1);
+  }
+  const block = Math.floor(first / 3);
+  const decoded = atob(encoded.slice(block * 4, Math.ceil((last + 1) / 3) * 4));
+  const start = first % 3;
+  const bytes = new Uint8Array(last - first + 1);
+  for (let i = 0; i < bytes.length; i++) bytes[i] = decoded.charCodeAt(start + i);
+  return new Response(bytes, { status: partial ? 206 : 200, headers });
+}
+
 export default {
   async fetch(request, env) {
     const path = new URL(request.url).pathname;
@@ -65,6 +93,7 @@ export default {
     if (!file) return new Response("Страница не найдена", { status: 404 });
     const headers = { "Content-Type": file.type, "Cache-Control": "private, no-cache", ETag: file.etag };
     if (request.headers.get("If-None-Match") === file.etag) return new Response(null, { status: 304, headers });
+    if (file.type.startsWith("audio/")) return serveAudio(request, file, headers);
     const bytes = request.method === "HEAD" ? null : Uint8Array.from(atob(file.bytes), char => char.charCodeAt(0));
     return new Response(bytes, { headers });
   }

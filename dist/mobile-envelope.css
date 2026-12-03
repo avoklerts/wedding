@@ -101,6 +101,20 @@ html:has(.mobile-envelope[open]) { overflow: hidden; }
 .envelope-signature { position: absolute; inset: auto 4% 7%; font-size: 4.6cqw; line-height: 1.25; }
 .envelope-signature .script { font-size: 8.6cqw; }
 
+.music-control:not([hidden]) {
+  display: block;
+  margin: .55rem auto 0;
+  padding: .6rem 1rem;
+  min-height: 44px;
+  background: transparent;
+  color: var(--vanilla);
+  border: 0;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+
 @media (orientation: landscape) and (max-height: 520px) {
   .envelope-stage { width: min(100%, 64vh); height: 100%; }
   .envelope-prompt { font-size: max(.8rem, 4.7cqw); }
