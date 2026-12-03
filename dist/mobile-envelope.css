@@ -1,0 +1,80 @@
+.mobile-envelope {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  color: var(--chocolate);
+  background: var(--cocoa);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.mobile-envelope::backdrop { background: transparent; }
+html:has(.mobile-envelope[open]) { overflow: hidden; }
+
+.envelope-stage {
+  position: relative;
+  container-type: size;
+  width: min(100%, 430px);
+  height: max(100%, min(145vw, 624px));
+  margin-inline: auto;
+  overflow: hidden;
+  background: #f0dfc0;
+}
+
+.envelope-art {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100%, 56.28cqh);
+  aspect-ratio: 941 / 1672;
+  background: url("assets/mobile-envelope.webp") center / cover no-repeat;
+}
+
+.envelope-monogram {
+  position: absolute;
+  inset: 13% 0 auto;
+  color: #b6a180;
+  text-shadow: 0 1px 0 #fff6df;
+  font-size: 15cqw;
+  line-height: 1;
+  letter-spacing: -.12em;
+  padding-right: .12em;
+}
+
+.envelope-prompt {
+  position: absolute;
+  outline: none;
+  inset: auto 0 49.5%;
+  font-size: clamp(1rem, 4.7cqw, 1.28rem);
+  line-height: 1.22;
+}
+
+.wax-seal {
+  position: absolute;
+  left: 49.7%;
+  top: 63.2%;
+  transform: translate(-50%, -50%);
+  width: 39%;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wax-seal:focus-visible { outline: 2px solid var(--chocolate); outline-offset: 4px; }
+.envelope-signature { position: absolute; inset: auto 4% 7%; font-size: 4.6cqw; line-height: 1.25; }
+.envelope-signature .script { font-size: 8.6cqw; }
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .envelope-stage { width: min(100%, 64vh); height: 100%; }
+  .envelope-prompt { font-size: max(.8rem, 4.7cqw); }
+}

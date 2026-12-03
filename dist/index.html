@@ -9,6 +9,8 @@
   <link rel="preload" href="assets/great-vibes.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="invitation.css">
   <link rel="stylesheet" href="desktop.css">
+  <link rel="stylesheet" href="mobile-envelope.css">
+  <script src="mobile-envelope.js" defer></script>
   <link rel="stylesheet" href="celebration.css">
   <script src="lookbook.js" defer></script>
   <link rel="stylesheet" href="finale.css">
@@ -43,12 +45,22 @@
       <p class="desktop-signature">С любовью,<br><span class="script">Александр и Арина</span></p>
     </div>
   </div>
+  <dialog class="mobile-envelope" aria-labelledby="envelope-prompt">
+    <div class="envelope-stage">
+      <div class="envelope-art">
+        <p class="envelope-monogram script" aria-hidden="true">АА</p>
+        <p class="envelope-prompt" id="envelope-prompt" tabindex="-1" autofocus>Нажмите на печать, чтобы<br>открыть приглашение</p>
+        <button class="wax-seal" type="button" aria-label="Открыть приглашение"></button>
+      </div>
+      <p class="envelope-signature">С любовью,<br><span class="script">Александр и Арина</span></p>
+    </div>
+  </dialog>
   <main>
     <section class="cover" aria-labelledby="couple-names">
       <img class="drape drape-left" src="assets/silk-left.webp" alt="">
       <img class="drape drape-right" src="assets/rose-in-satin.webp" width="550" height="2100" alt="">
       <div class="cover-inner">
-        <h1 class="names script" id="couple-names" aria-label="Александр и Арина">
+        <h1 class="names script" id="couple-names" tabindex="-1" aria-label="Александр и Арина">
           <span>Александр</span>
           <span>Арина</span>
         </h1>
