@@ -28,15 +28,42 @@ html:has(.mobile-envelope[open]) { overflow: hidden; }
 }
 
 .envelope-art {
+  --paper: url("assets/mobile-envelope.webp");
   position: absolute;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
   width: max(100%, 56.28cqh);
   aspect-ratio: 941 / 1672;
-  background: url("assets/mobile-envelope.webp") center / cover no-repeat;
+  background: var(--paper) center / cover no-repeat;
+  perspective: 1400px;
+  perspective-origin: 50% 20%;
 }
 
+.envelope-flap, .envelope-pocket { position: absolute; inset: 0; }
+.envelope-pocket { display: none; }
+.is-unfolding, .is-unfolding .envelope-stage, .is-unfolding .envelope-art { background: transparent; }
+.is-unfolding .envelope-flap, .is-unfolding .envelope-pocket {
+  background: var(--paper) center / cover no-repeat;
+}
+.is-unfolding .envelope-flap {
+  /* Follow the lace hem, then the round seal attached to its tip. */
+  clip-path: polygon(0 0, 100% 0, 100% 44%, 69% 61.5%, 68.5% 65%, 67% 68.8%, 63% 72%, 57% 74.4%, 50% 75.2%, 43% 74.4%, 37% 72%, 33% 69%, 30.5% 65%, 30% 61.5%, 0 44%);
+  transform-origin: 50% 0;
+  backface-visibility: hidden;
+}
+.is-unfolding .envelope-pocket {
+  display: block;
+  clip-path: polygon(0 43%, 50% 71%, 100% 43%, 100% 100%, 0 100%);
+}
+/* The patch reveals plain paper where the seal lifts away from the pocket. */
+.is-unfolding .envelope-pocket::after {
+  content: "";
+  position: absolute;
+  inset: 50% 28% 22%;
+  background: var(--paper) 50% 7% / 230% auto;
+  mask-image: radial-gradient(ellipse, black 62%, transparent 86%);
+}
 .envelope-monogram {
   position: absolute;
   inset: 13% 0 auto;

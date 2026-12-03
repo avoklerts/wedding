@@ -17,10 +17,21 @@
     opening = true;
     opened = true;
     if (envelope.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      await envelope.animate(
-        [{ opacity: 1 }, { opacity: 0, transform: "translateY(-2%)" }],
-        { duration: 390, easing: "ease-in-out" }
-      ).finished;
+      envelope.classList.add("is-unfolding");
+      const animate = (selector, frames, options) =>
+        envelope.querySelector(selector).animate(frames, { fill: "both", ...options });
+      animate(".envelope-prompt", [{ opacity: 1 }, { opacity: 0 }], { duration: 150 });
+      animate(".envelope-signature", [{ opacity: 1 }, { opacity: 0 }], { duration: 320 });
+      animate(".envelope-flap", [
+        { transform: "rotateX(0deg)", filter: "brightness(1)" },
+        { transform: "rotateX(7deg)", filter: "brightness(1.05)", offset: .18 },
+        { transform: "rotateX(95deg)", filter: "brightness(.78)", offset: .83 },
+        { transform: "rotateX(126deg)", filter: "brightness(.74)" }
+      ], { duration: 880, easing: "ease-in-out" });
+      await animate(".envelope-pocket", [
+        { transform: "translateY(0)" },
+        { transform: "translateY(68%)" }
+      ], { delay: 370, duration: 680, easing: "cubic-bezier(.45,0,.7,1)" }).finished;
     }
     if (envelope.open) envelope.close();
     if (!desktop.matches && !location.hash) {
