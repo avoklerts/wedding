@@ -111,7 +111,7 @@ main h2, main h2.script {
 }
 main h2.script:has(em) { font: 400 clamp(2rem, 8.6cqw, 2.65rem)/1.1 var(--title-font); letter-spacing: -.045em; }
 main h2.script em { font: 400 1.44em/.92 var(--script-font); letter-spacing: 0; }
-.day-plan h2, .lookbook h2 { text-align: left; }
+.lookbook h2 { text-align: left; }
 .venue h2 em, .lookbook h2 em { display: block; margin-left: .8em; }
 .greeting { padding: 18cqw 6% 15cqw; }
 .salutation span { font: 400 1.08em/1.1 "Great Vibes", cursive; letter-spacing: 0; }
