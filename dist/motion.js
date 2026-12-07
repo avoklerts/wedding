@@ -25,18 +25,22 @@ if ("IntersectionObserver" in window) {
     observer.observe(target);
   }
 
-  // Stagger rows that enter together; a row reached later starts immediately.
-  const planObserver = new IntersectionObserver(entries => {
+  // Stagger text entering together without making later sections wait.
+  const textObserver = new IntersectionObserver(entries => {
     const visible = entries.filter(entry => entry.isIntersecting)
       .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
     visible.forEach(({ target }, index) => {
-      planObserver.unobserve(target);
-      target.style.setProperty("--row-delay", (index * 115) + "ms");
-      target.classList.replace("plan-waiting", "plan-arriving");
+      textObserver.unobserve(target);
+      target.style.setProperty("--text-delay", Math.min(index * 115, 460) + "ms");
+      target.classList.replace("text-waiting", "text-arriving");
     });
-  }, { threshold: .55 });
-  for (const copy of document.querySelectorAll("#plan-heading, .timeline li > div")) {
-    copy.classList.add("plan-waiting");
-    planObserver.observe(copy);
+  }, { threshold: .2 });
+  const copy = document.querySelectorAll([
+    "main h2", ".card-copy > p", ".venue > p", ".venue address", ".timeline li > div",
+    ".dress-code > p", ".wishes-sheet p", ".guest-intro p", ".farewell-copy > p"
+  ].join(", "));
+  for (const element of copy) {
+    element.classList.add("text-waiting");
+    textObserver.observe(element);
   }
 }
