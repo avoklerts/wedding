@@ -15,11 +15,15 @@
     }
   }
 
+  function updateMusicControl() {
+    const playing = !music.paused && !music.ended;
+    musicControl.classList.toggle("is-playing", playing);
+    musicControl.setAttribute("aria-label", playing ? "Приостановить музыку" : "Включить музыку");
+  }
+
   function playMusic() {
     if (document.hidden) return;
-    music.play().catch(() => {
-      musicControl.textContent = "Включить музыку";
-    });
+    music.play().catch(updateMusicControl);
   }
 
   async function openInvitation(withMusic) {
@@ -62,9 +66,7 @@
     if (music.paused) playMusic();
     else music.pause();
   });
-  music.addEventListener("playing", () => { musicControl.textContent = "Приостановить музыку"; });
-  music.addEventListener("pause", () => { musicControl.textContent = "Включить музыку"; });
-  music.addEventListener("ended", () => { musicControl.textContent = "Включить музыку"; });
+  for (const event of ["playing", "pause", "ended"]) music.addEventListener(event, updateMusicControl);
   envelope.addEventListener("cancel", event => {
     event.preventDefault();
     openInvitation(false);

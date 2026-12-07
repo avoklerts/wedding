@@ -130,9 +130,9 @@
   list-style: none;
   padding: 0;
   margin: 6cqw auto;
-  width: 64%;
+  width: 82%;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 3cqw;
 }
 .swatches li { position: relative; aspect-ratio: 218 / 355; }
@@ -145,6 +145,7 @@
   background-blend-mode: soft-light;
 }
 .swatches li::after { content: ""; position: absolute; inset: 0; background: url("assets/swatch-frame.webp") center / 100% 100% no-repeat; filter: url(#vanilla-relief); }
+.sand { --swatch: #d5bd98; }
 .mocha { --swatch: #ac9288; }
 .cocoa { --swatch: #724a38; }
 .olive { --swatch: #5e613e; }

@@ -66,9 +66,13 @@
           <span>Александр</span>
           <span>Арина</span>
         </h1>
-        <img class="portrait" src="assets/couple.webp" width="680" height="884" alt="Александр обнимает Арину на берегу моря">
-        <time class="wedding-date" datetime="2027-08-14" aria-label="14 августа 2027 года">14.08.2027</time>
-        <button class="music-control" type="button" aria-controls="invitation-music" hidden>Включить музыку</button>
+        <div class="portrait">
+          <img src="assets/couple.webp" width="680" height="884" alt="Александр обнимает Арину на берегу моря">
+        </div>
+        <div class="cover-date-row">
+          <time class="wedding-date" datetime="2027-08-14" aria-label="14 августа 2027 года">14.08.2027</time>
+          <button class="music-control" type="button" aria-controls="invitation-music" aria-label="Включить музыку" hidden></button>
+        </div>
       </div>
     </section>
 
@@ -138,14 +142,15 @@
       <section class="dress-code" aria-labelledby="dress-heading">
         <img class="chandelier" src="assets/crystal-chandelier.webp" width="920" height="1150" alt="" loading="lazy">
         <h2 class="script" id="dress-heading">Дресс-код</h2>
-        <p>Мокка, коричневый и оливковый — цвета нашей свадьбы. Будем рады видеть эти оттенки в ваших нарядах.</p>
+        <p>Будем рады, если вы поддержите палитру нашей свадьбы. Мы выбрали оттенки коричневого и бежевого — от светлого песочного до мокка и тёмного шоколада, а также приглушённый оливковый.</p>
         <ul class="swatches" aria-label="Цвета дресс-кода">
+          <li class="sand" aria-label="Песочно-бежевый"></li>
           <li class="mocha" aria-label="Мокка"></li>
           <li class="cocoa" aria-label="Коричневый"></li>
           <li class="olive" aria-label="Оливковый"></li>
         </ul>
-        <p>Мужчинам также подойдёт классический чёрный костюм.</p>
-        <p>По доброй свадебной традиции просим воздержаться от белого оттенка, чтобы этот день остался особенным для образа невесты.</p>
+        <p>Можно выбрать один цвет для всего образа или сочетать оттенки: например, надеть оливковую рубашку с бежевыми брюками. Мужчинам также подойдёт классический чёрный костюм.</p>
+        <p>Белый в этот день просим оставить для невесты.</p>
       </section>
 
       <section class="lookbook" aria-labelledby="looks-heading">

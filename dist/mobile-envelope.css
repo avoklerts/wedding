@@ -103,18 +103,26 @@ html { scrollbar-gutter: stable; }
 .envelope-signature .script { font-size: 8.6cqw; }
 
 .music-control:not([hidden]) {
-  display: block;
-  margin: .55rem auto 0;
-  padding: .6rem 1rem;
-  min-height: 44px;
+  position: absolute;
+  left: calc(100% + .65rem);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   background: transparent;
   color: var(--vanilla);
   border: 0;
-  font: inherit;
-  text-decoration: underline;
-  text-underline-offset: .2em;
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
   cursor: pointer;
 }
+.music-control:active::before { background: #fff1d71a; }
+.music-control::before, .music-control::after { content: ""; grid-area: 1 / 1; }
+.music-control::before { width: 30px; height: 30px; border: 1px solid currentColor; border-radius: 50%; opacity: .65; }
+.music-control::after { margin-left: 2px; border-block: 5px solid transparent; border-left: 8px solid currentColor; }
+.music-control.is-playing::after { width: 8px; height: 10px; margin: 0; border: 0; border-inline: 2px solid currentColor; }
+.music-control:focus-visible { outline: 2px solid currentColor; }
 
 @media (orientation: landscape) and (max-height: 520px) {
   .envelope-stage { width: min(100%, 64vh); height: 100%; }

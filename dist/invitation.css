@@ -66,13 +66,27 @@ h1, h2, p { margin: 0; }
 .portrait {
   display: block;
   width: 88%;
-  height: auto;
+  overflow: hidden;
+  aspect-ratio: 680 / 884;
   border-radius: 50% 50% 0 0 / 34% 34% 0 0;
   mask-image: linear-gradient(to bottom, black 68%, #000e 78%, #0007 90%, transparent);
 }
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: scale(1.09);
+  transform-origin: 53% 44%;
+}
 .card-paper { display: block; width: 100%; height: auto; }
-.wedding-date {
+.cover-date-row {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
   margin-top: 4cqw;
+}
+.wedding-date {
   font-family: "Great Vibes", Georgia, serif;
   font-size: 8.3cqw;
   line-height: 1;
@@ -85,20 +99,6 @@ h1, h2, p { margin: 0; }
   position: relative;
   isolation: isolate;
 }
-.greeting::before, .greeting::after {
-  filter: var(--silk-tone);
-  content: "";
-  position: absolute;
-  top: -25%;
-  bottom: 41%;
-  width: min(32%, 38rem);
-  background: url("assets/silk-left.webp") center / 100% 100% no-repeat;
-  z-index: -1;
-  pointer-events: none;
-  mask-image: linear-gradient(to bottom, transparent, black 17%);
-}
-.greeting::before { left: 0; transform: scaleY(-1); }
-.greeting::after { right: 0; transform: rotate(180deg); }
 .greeting-corner {
   position: absolute;
   z-index: -1;
