@@ -135,3 +135,12 @@
 .farewell .farewell-greeting { margin: 8cqw auto 0; text-transform: uppercase; }
 .farewell .signature { margin: 5cqw auto 0; font-size: max(.9rem, 3.7cqw); }
 .signature span { font-size: max(1.65rem, 7.3cqw); }
+.celebration .closing-note {
+  max-width: 32ch;
+  margin: 0 auto;
+  padding: 8cqw 1.25rem 12cqw;
+  color: var(--vanilla);
+  font-size: max(1.1rem, 4.7cqw);
+  line-height: 1.5;
+  text-wrap: balance;
+}

@@ -37,7 +37,7 @@ if ("IntersectionObserver" in window) {
   }, { threshold: .2 });
   const copy = document.querySelectorAll([
     "main h2", ".card-copy > p", ".venue > p", ".venue address", ".timeline li > div",
-    ".dress-code > p", ".wishes-sheet p", ".guest-intro p", ".farewell-copy > p"
+    ".dress-code > p", ".wishes-sheet p", ".guest-intro p", ".farewell-copy > p", ".closing-note"
   ].join(", "));
   for (const element of copy) {
     element.classList.add("text-waiting");
