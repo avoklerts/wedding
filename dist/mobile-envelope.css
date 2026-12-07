@@ -14,8 +14,9 @@ html:has(.mobile-envelope[open]) { overflow: hidden; }
 .envelope-stage::before, .farewell::before {
   content: ""; position: absolute; z-index: -1; pointer-events: none;
   inset: auto 0 0; height: 44%;
-  background: linear-gradient(0deg,#30221e40,#30221e 98%), url("assets/satin-weave.webp") center 63% / 130% auto;
-  background-color: #51403a; background-blend-mode: normal, soft-light;
+  background: #47352e url("assets/satin-weave.webp") 70% 22% / 340% auto no-repeat;
+  background-blend-mode: soft-light;
+  mask-image: radial-gradient(ellipse at 85% 98%, #0008, transparent 70%);
 }
 .dateline {
   display: flex; justify-content: space-between; gap: .7rem;

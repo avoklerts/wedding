@@ -2,8 +2,6 @@
 .celebration p { line-height: 1.55; }
 .day-plan { padding: 14cqw 7%; }
 .timeline { list-style: none; margin: 8cqw 0 0; padding: 0; text-align: left; }
-.timeline li { border-top: 1px solid var(--hairline); }
-.timeline li:last-child { border-bottom: 1px solid var(--hairline); }
 .timeline li > div { display: grid; grid-template-columns: 30% 1fr; align-items: baseline; gap: .55rem; padding: 1.12rem 0; }
 .timeline time { font: 400 clamp(1.65rem,7.2cqw,2rem)/1.1 var(--title-font); letter-spacing: -.05em; }
 .timeline li span { line-height: 1.4; }
