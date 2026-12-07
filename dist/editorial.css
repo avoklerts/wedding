@@ -34,8 +34,7 @@ main h2.script em { font: inherit; }
 .greeting .chandelier { display: block; position: relative; z-index: 1; width: min(74%, 17.5rem); margin: -4cqw auto 0; }
 .invitation-card { padding-top: 6cqw; }
 .card-copy p { margin-top: 6cqw; }
-.card-copy .date-label { margin: 2rem auto .3rem; font-size: 1.6rem; }
-.full-date { font: 400 clamp(2rem,10cqw,2.8rem)/1.15 var(--script-font); }
+.full-date { display:block; margin-top:1.75rem; font:400 clamp(2rem,10cqw,2.8rem)/1.15 var(--script-font); }
 .calendar { width: 100%; margin-top: .9rem; font-variant-numeric: tabular-nums; }
 .calendar caption { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 .calendar td { height: 1.8rem; }
@@ -44,7 +43,7 @@ main h2.script em { font: inherit; }
 .venue { padding: 8cqw 6% 11cqw; text-align:center; background:var(--paper); }
 .venue-postcard { margin: 6cqw 0 0; }
 .venue-illustration { display:block; width:100%; height:auto; margin:0; filter:invert(1) sepia(.75) brightness(1.25); }
-.venue-name { margin: 1rem 0 0; font:400 clamp(2.15rem,9.5cqw,2.65rem)/1.07 var(--title-font); letter-spacing:-.055em; }
+.venue-name { margin:1rem 0 0; font:400 clamp(2.5rem,11cqw,3rem)/1.15 var(--script-font); letter-spacing:normal; }
 .venue address { margin-top:.65rem; line-height:1.55; }
 .map-link { margin-top:1.25rem; padding:.65rem 1.65rem; color:var(--paper); background:var(--field); border:0; border-radius:.3rem; }
 .map-link:hover { background:#574035; }
@@ -83,8 +82,7 @@ main h2.script em { font: inherit; }
 .guest-disclosure[open] summary { color:var(--ivory); background:transparent; }
 .guest-form { padding:1rem; margin:1.4rem 0 0; background:#30211b; }
 .guest-still-life { position:relative; isolation:isolate; width:100cqw; height:72cqw; margin:1.75rem calc(50% - 50cqw) 0; }
-.guest-candles { position:absolute; width:44%; height:auto; left:50%; transform:translateX(-50%); bottom:11cqw; filter:saturate(.55); }
-.guest-blossoms { position:absolute; width:19%; height:auto; left:73%; bottom:17cqw; transform:rotate(-18deg); }
+.guest-candles { position:absolute; width:54%; height:auto; left:50%; transform:translateX(-50%); bottom:13cqw; filter:saturate(.55); }
 .guest-wave { position:absolute; inset:auto 0 0; height:34cqw; overflow:hidden; background:transparent; }
 .guest-wave::before, .guest-wave::after { right:-66.667%; }
 .farewell-wave { height:26cqw; }
@@ -115,121 +113,38 @@ main h2.script em { font: inherit; }
 .sound-switch[aria-pressed="false"] .sound-on, .sound-switch[aria-pressed="true"] .sound-off { display:none; }
 .sound-switch:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
 
-.mobile-envelope {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  max-height: none;
-  margin: 0;
-  border: 0;
-  padding: 0;
-  color: var(--chocolate);
-  background: var(--cocoa);
-  overflow: auto;
-  overscroll-behavior: contain;
-}
 
-.mobile-envelope::backdrop { background: transparent; }
-html:has(.mobile-envelope[open]) { overflow: hidden; }
-
-
-.envelope-stage {
-  position: relative;
-  container-type: size;
-  width: min(100%, 430px);
-  height: max(100%, min(145vw, 624px));
-  margin-inline: auto;
-  overflow: hidden;
-  background: #f0dfc0;
+html:has(.record-intro[open]) { overflow:hidden; }
+.record-intro {
+  position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none;
+  margin:0; padding:0; border:0; color:var(--paper); overflow:auto;
+  background:radial-gradient(ellipse at 32% 28%,#51382b,var(--field) 65%,#30211c);
 }
-
-.envelope-art {
-  --paper: url("assets/mobile-envelope.webp");
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: max(100%, 56.28cqh);
-  aspect-ratio: 941 / 1672;
-  background: var(--paper) center / cover no-repeat;
-  perspective: 1400px;
-  perspective-origin: 50% 20%;
+.record-intro::backdrop { background:transparent; }
+.record-intro[open] { display:grid; place-items:center; }
+.record-scene { width:min(90%,29rem); text-align:center; padding:1.4rem 0; }
+#record-heading { margin:0 0 clamp(1.25rem,6svh,3.8rem); font:500 .7rem/1.5 var(--body-font); letter-spacing:.19em; text-transform:uppercase; }
+#record-heading:focus, #couple-names:focus { outline:none; }
+.record-open { display:grid; justify-items:center; align-items:center; gap:clamp(.65rem,2.7svh,1.9rem); width:100%; padding:0; border:0; color:inherit; background:none; cursor:pointer; font:inherit; }
+.record-disc { display:block; position:relative; container-type:inline-size; width:min(100%,52svh); border-radius:50%; filter:drop-shadow(0 8px 10px #21150e88); }
+.record-disc img { display:block; width:100%; height:auto; }
+.record-names, .record-date { display:block; position:absolute; left:25%; right:25%; color:var(--ink); }
+.record-names { bottom:53%; font-size:7.8cqw; line-height:.92; }
+.record-date { top:54%; font:400 3.65cqw/1.2 var(--title-font); white-space:nowrap; }
+.record-caption, .record-caption span { display:block; }
+.record-title { font:400 clamp(2.4rem,7svh,3.6rem)/1.05 var(--script-font); }
+.record-artist { margin-top:.15rem; font-size:.72rem; letter-spacing:.13em; }
+.record-hint { margin-top:clamp(1rem,3.8svh,2.25rem); color:#e4d1bb; font-size:.86rem; line-height:1.45; }
+.record-open:focus-visible { outline:2px solid var(--paper); outline-offset:6px; border-radius:.3rem; }
+@media (orientation:landscape) and (max-height:520px) {
+  .record-scene { width:min(88%,43rem); padding:.75rem 0; }
+  #record-heading { margin-bottom:.65rem; }
+  .record-open { grid-template-columns:1fr 1fr; gap:1rem; }
+  .record-disc { width:min(100%,69svh); }
 }
-
-.envelope-flap, .envelope-pocket { position: absolute; inset: 0; }
-.envelope-pocket { display: none; }
-.is-unfolding, .is-unfolding .envelope-stage, .is-unfolding .envelope-art { background: transparent; }
-.is-unfolding .envelope-flap, .is-unfolding .envelope-pocket {
-  background: var(--paper) center / cover no-repeat;
-}
-.is-unfolding .envelope-flap {
-  /* Follow the lace hem, then the round seal attached to its tip. */
-  clip-path: polygon(0 0, 100% 0, 100% 44%, 69% 61.5%, 68.5% 65%, 67% 68.8%, 63% 72%, 57% 74.4%, 50% 75.2%, 43% 74.4%, 37% 72%, 33% 69%, 30.5% 65%, 30% 61.5%, 0 44%);
-  transform-origin: 50% 0;
-  backface-visibility: hidden;
-}
-.is-unfolding .envelope-pocket {
-  display: block;
-  clip-path: polygon(0 43%, 50% 71%, 100% 43%, 100% 100%, 0 100%);
-}
-/* The patch reveals plain paper where the seal lifts away from the pocket. */
-.is-unfolding .envelope-pocket::after {
-  content: "";
-  position: absolute;
-  inset: 50% 28% 22%;
-  background: var(--paper) 50% 7% / 230% auto;
-  mask-image: radial-gradient(ellipse, black 62%, transparent 86%);
-}
-.envelope-monogram {
-  position: absolute;
-  inset: 13% 0 auto;
-  color: #b6a180;
-  text-shadow: 0 1px 0 #fff6df;
-  font-size: 15cqw;
-  line-height: 1;
-  letter-spacing: -.12em;
-  padding-right: .12em;
-}
-
-.envelope-prompt {
-  position: absolute;
-  outline: none;
-  inset: auto 0 49.5%;
-  width:min(92cqw,100%);
-  margin-inline:auto;
-  font-size: clamp(1rem, 4.7cqw, 1.28rem);
-  line-height: 1.22;
-}
-
-.wax-seal {
-  position: absolute;
-  left: 49.7%;
-  top: 63.2%;
-  transform: translate(-50%, -50%);
-  width: 39%;
-  aspect-ratio: 1;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.wax-seal:focus-visible { outline: 2px solid var(--chocolate); outline-offset: 4px; }
-.envelope-signature { position: absolute; inset: auto 4% 7%; font-size: 4.6cqw; line-height: 1.25; }
-.envelope-signature .script { font-size: 8.6cqw; }
-#couple-names:focus { outline:none; }
 @media (prefers-reduced-motion:no-preference) {
-  .is-unfolding .envelope-flap { animation:lift-flap .85s ease-in-out forwards; }
-  .is-unfolding .envelope-pocket { animation:lower-pocket .65s .35s ease-in both; }
-  .is-unfolding .envelope-signature, .is-unfolding .envelope-prompt { opacity:0; }
-  @keyframes lift-flap { to { transform:rotateX(125deg); } }
-  @keyframes lower-pocket { to { transform:translateY(100%); } }
-}
-
-@media (orientation: landscape) and (max-height: 520px) {
-  .envelope-stage { width: min(100%, 64vh); height: 100%; }
-  .envelope-prompt { font-size: max(.8rem, 4.7cqw); }
+  .record-intro.is-playing .record-disc { animation:record-spin 1s cubic-bezier(.5,0,.84,.65) both; }
+  .record-intro.is-playing { animation:record-reveal 1s ease-in both; }
+  @keyframes record-spin { to { transform:rotate(155deg); } }
+  @keyframes record-reveal { 0%,48% { opacity:1; } 100% { opacity:0; } }
 }

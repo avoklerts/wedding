@@ -27,17 +27,21 @@
       </div>
     </div>
   </div>
-  <dialog class="mobile-envelope" aria-labelledby="envelope-prompt">
-    <div class="envelope-stage">
-      <div class="envelope-art">
-        <div class="envelope-pocket" aria-hidden="true"></div>
-        <div class="envelope-flap">
-          <p class="envelope-monogram script" aria-hidden="true">АА</p>
-          <p class="envelope-prompt" id="envelope-prompt" tabindex="-1" autofocus>Нажмите на печать, чтобы<br>открыть приглашение</p>
-          <button class="wax-seal" type="button" aria-label="Открыть приглашение"></button>
-        </div>
-      </div>
-      <p class="envelope-signature">С любовью,<br><span class="script">Александр и Арина</span></p>
+  <dialog class="record-intro" aria-labelledby="record-heading">
+    <div class="record-scene">
+      <p id="record-heading" tabindex="-1" autofocus>Свадебное приглашение</p>
+      <button class="record-open" type="button" aria-label="Включить Iris и открыть приглашение Александра и Арины">
+        <span class="record-disc">
+          <img src="assets/iris-record.webp" width="960" height="960" alt="">
+          <span class="record-names script">Александр<br>и Арина</span>
+          <time class="record-date" datetime="2027-08-14">14 августа 2027</time>
+        </span>
+        <span class="record-caption">
+          <span class="record-title" lang="en">Iris</span>
+          <span class="record-artist" lang="en">The Goo Goo Dolls</span>
+          <span class="record-hint">Коснитесь пластинки,<br>чтобы открыть приглашение</span>
+        </span>
+      </button>
     </div>
   </dialog>
   <main>
@@ -56,7 +60,6 @@
         <div class="card-copy">
           <h2 class="script salutation" id="greeting-title">День, о котором<br>мы мечтали</h2>
           <p>Мы выбрали друг друга.<br>А разделить радость этого дня<br>хотим с вами</p>
-          <p class="date-label script">Дата свадьбы</p>
           <time class="full-date" datetime="2027-08-14">14 / 08 / 2027</time>
           <table class="calendar" aria-label="Август 2027 года, свадьба в субботу 14 августа">
             <caption><span>Август</span><span>2027</span></caption>
@@ -187,7 +190,6 @@
         </div>
         <div class="guest-still-life" aria-hidden="true">
           <img class="guest-candles" src="assets/silver-tapers.webp" width="440" height="415" alt="" loading="lazy">
-          <img class="guest-blossoms" src="assets/ivory-orchids.webp" alt="" loading="lazy">
           <div class="satin-divider guest-wave to-paper"></div>
         </div>
       </section>

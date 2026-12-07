@@ -2,8 +2,8 @@
   const music = document.getElementById("invitation-music");
   const toggle = document.querySelector(".sound-switch");
   const desktop = matchMedia("(min-width: 900px) and (hover: hover) and (pointer: fine)");
-  const intro = document.querySelector(".mobile-envelope");
-  const openButton = intro.querySelector(".wax-seal");
+  const intro = document.querySelector(".record-intro");
+  const openButton = intro.querySelector(".record-open");
   let opened = false;
 
   function sync() {
@@ -30,7 +30,7 @@
     opened = true;
     play();
     window.scrollTo({top:0, behavior:"instant"});
-    intro.classList.add("is-unfolding");
+    intro.classList.add("is-playing");
     const finish = () => {
       if (intro.open) intro.close();
       updateViewport();
