@@ -24,4 +24,19 @@ if ("IntersectionObserver" in window) {
     if (target.matches(".heart")) target.classList.add("heart-waiting");
     observer.observe(target);
   }
+
+  // Stagger rows that enter together; a row reached later starts immediately.
+  const planObserver = new IntersectionObserver(entries => {
+    const visible = entries.filter(entry => entry.isIntersecting)
+      .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+    visible.forEach(({ target }, index) => {
+      planObserver.unobserve(target);
+      target.style.setProperty("--row-delay", (index * 115) + "ms");
+      target.classList.replace("plan-waiting", "plan-arriving");
+    });
+  }, { threshold: .55 });
+  for (const copy of document.querySelectorAll("#plan-heading, .timeline li > div")) {
+    copy.classList.add("plan-waiting");
+    planObserver.observe(copy);
+  }
 }

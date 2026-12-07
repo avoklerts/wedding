@@ -61,10 +61,14 @@
   <audio id="invitation-music" src="assets/iris.m4a" preload="none"></audio>
   <main>
     <section class="cover" aria-labelledby="couple-names">
-      <img class="drape drape-left" src="assets/silk-left.webp" alt="">
-      <img class="drape drape-right" src="assets/rose-in-satin.webp" width="550" height="2100" alt="">
-      <span class="silk-light silk-light-left" aria-hidden="true"></span>
-      <span class="silk-light silk-light-right" aria-hidden="true"></span>
+      <div class="drape-panel drape-panel-left" aria-hidden="true">
+        <img class="drape" src="assets/silk-left.webp" alt="">
+        <span class="silk-light silk-light-left"></span>
+      </div>
+      <div class="drape-panel drape-panel-right" aria-hidden="true">
+        <img class="drape" src="assets/rose-in-satin.webp" width="550" height="2100" alt="">
+        <span class="silk-light silk-light-right"></span>
+      </div>
       <div class="cover-inner">
         <h1 class="names script" id="couple-names" tabindex="-1" aria-label="Александр и Арина">
           <span>Александр</span>
