@@ -28,11 +28,22 @@
       </div>
     </div>
   </div>
+  <dialog class="ribbon-intro" aria-labelledby="intro-names">
+    <div class="intro-card">
+      <p class="intro-label">Свадебное приглашение</p>
+      <p id="intro-names" class="intro-names script" tabindex="-1" autofocus>Александр<span>и Арина</span></p>
+      <button class="intro-open" type="button" aria-label="Открыть приглашение">
+        <span class="intro-silk" aria-hidden="true"></span>
+        <span class="intro-hint">Коснитесь ленты, чтобы открыть</span>
+      </button>
+      <time datetime="2027-08-14">14 августа 2027</time>
+    </div>
+  </dialog>
   <main>
     <section class="cover" aria-labelledby="couple-names">
       <img class="cover-photo" src="assets/couple-dance.webp" width="960" height="1440" alt="Александр и Арина танцуют у моря" fetchpriority="high">
       <div class="cover-heading">
-        <h1 id="couple-names">Александр и Арина</h1>
+        <h1 id="couple-names" tabindex="-1">Александр и Арина</h1>
         <time datetime="2027-08-14">14 августа 2027</time>
       </div>
       <div class="cover-wave satin-divider" aria-hidden="true"></div>
@@ -217,7 +228,6 @@
         </div>
       </section>
 
-      <img class="farewell-ribbon" src="assets/chocolate-ribbon.webp" width="1000" height="150" loading="lazy" alt="">
       <section class="farewell" aria-labelledby="farewell-heading">
         <div class="farewell-copy">
           <h2 class="script" id="farewell-heading">До встречи!</h2>
