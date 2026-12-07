@@ -87,7 +87,7 @@ form.addEventListener("submit", async event => {
       ? "Жаль, что в этот день мы не увидимся. Мы очень ценим, что вы дали нам знать."
       : "Как здорово, что вы будете с нами! До встречи 14 августа!";
     document.querySelector(".guest-intro").hidden = true;
-    form.hidden = true;
+    form.closest(".guest-disclosure").hidden = true;
     thanks.hidden = false;
     thanks.focus({ preventScroll: true });
     thanks.scrollIntoView({ block: "center", behavior: "instant" });

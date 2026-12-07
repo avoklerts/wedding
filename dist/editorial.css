@@ -1,0 +1,81 @@
+:root {
+  --paper: #fbf7ef;
+  --ink: #292a23;
+  --forest: #344536;
+}
+main { background: var(--paper); color: var(--ink); --hairline: #99917f68; }
+main h2.script, main h2.script:has(em) {
+  font: 400 clamp(1.95rem, 8.6cqw, 2.7rem)/1.07 var(--title-font);
+  color: var(--forest); text-transform: uppercase; letter-spacing: -.055em;
+}
+main h2.script em, .salutation span { font: inherit; letter-spacing: inherit; }
+.venue h2 em, .lookbook h2 em { display: inline; margin: 0; }
+.cover, .mobile-envelope { color: var(--vanilla); }
+.cover .portrait img, .desktop-photo img, .closing-photo { filter: grayscale(1); }
+.mobile-envelope .envelope-stage {
+  padding: 1.15rem 6% max(1.4rem, env(safe-area-inset-bottom));
+  justify-content: space-between;
+}
+.envelope-stage .cover-spread { position: static; isolation: auto; min-height: 0; margin: 0; }
+.envelope-stage::before { display: none; }
+.cover-spread .entry-photo {
+  inset: 0; width: 100%; height: 100%; object-position: 64% 71%;
+  mask-image: none; filter: grayscale(1); z-index: -2;
+}
+.cover-spread::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg,#f7f1e7a6,transparent 35%,transparent 60%,#15140fbd 98%);
+}
+.envelope-stage .dateline { color: #24231f; border-color: #36342e6b; }
+.envelope-stage .display-names {
+  inset: 4.7rem 6% auto; text-align: left; text-shadow: none; color: #211f1a;
+  font: 400 clamp(2.3rem,13.7cqw,4rem)/1.05 var(--title-font);
+  letter-spacing: -.065em; text-transform: uppercase;
+}
+.envelope-stage .display-names span { text-align: right; margin-left: 0; }
+.envelope-stage .display-names i {
+  font: 400 .75em/1 var(--script-font); text-transform: lowercase; letter-spacing: 0;
+}
+.pearl-entry { position: relative; }
+.desktop-letter { color: var(--forest); }
+.greeting { padding-block: 15cqw 6cqw; }
+.monogram {
+  display: block; position: relative; width: 4.65rem; height: 5.2rem; margin: 2rem auto;
+  border: 1px solid #a7987a75; border-radius: 50%; color: var(--forest);
+  font: 400 2.6rem/4.95rem var(--title-font); letter-spacing: -.2em; padding-right: .18em;
+}
+.monogram i { font: 400 .95em/1 var(--script-font); }
+.venue { padding: 9cqw 0 10cqw; }
+.venue-illustration { width: 100%; margin: 6cqw auto; background-color: var(--cocoa); }
+.venue address { padding-inline: 5%; }
+.map-link, .guest-disclosure summary, .guest-form button {
+  color: var(--paper); background: var(--forest); border: 1px solid var(--forest);
+}
+.map-link:hover, .guest-form button:hover, .guest-disclosure summary:hover { background: #405642; }
+.plan-sheet h2.script, .wishes h2.script { color: var(--paper); }
+.dress-code { padding-top: 9cqw; }
+.chandelier { width: 22%; }
+.lookbook h2 { text-align: center; }
+.looks-nav button::before { border-color: var(--forest); }
+.looks-nav button[aria-pressed="true"]::before { background: var(--forest); }
+.looks-nav button[aria-pressed="true"]::after { background: var(--paper); }
+.looks-nav button:focus-visible, .looks-track:focus-visible { outline-color: var(--forest); }
+.wishes {
+  color: var(--paper); text-align: center;
+  background: linear-gradient(#1b1913d4,#211c15de), url("assets/garden-supper.webp") 70% 80% / cover no-repeat;
+}
+.wishes h3 { border-color: #d3c9b660; font-size: 1.45rem; }
+.guest-disclosure { margin-top: 1.6rem; }
+.guest-disclosure summary {
+  display: inline-flex; min-height: 48px; align-items: center; padding: .65rem 1.6rem; cursor: pointer;
+}
+.guest-disclosure summary::-webkit-details-marker { display: none; }
+.guest-disclosure[open] summary { background: transparent; color: var(--forest); }
+.guest-disclosure summary:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
+.guest-form { color: var(--vanilla); background: var(--cocoa); padding: 1rem; margin: 1.4rem 0 0; }
+.guest-form button { background: var(--vanilla); color: var(--chocolate); }
+.guest-form button:hover { background: #e4d7c6; }
+.farewell { border-color: var(--hairline); }
+.farewell::before { display: none; }
+.celebration .closing-note { color: var(--forest); }
+@media (min-width: 430px) { .mobile-envelope .envelope-stage { padding-inline: 26px; } }

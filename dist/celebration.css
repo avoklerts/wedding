@@ -1,35 +1,21 @@
-.celebration { color: var(--vanilla); }
+.celebration { color: var(--ink); }
 .celebration p { line-height: 1.55; }
-.day-plan { padding: 13cqw 6% 14cqw; }
-.timeline {
-  --clock-width: 3.2rem;
-  --pearl-column: clamp(2.2rem, 11cqw, 3rem);
-  width: fit-content; max-width: 100%; margin: 6cqw auto 0;
-  padding: 0; list-style: none; text-align: left;
+.day-plan { padding: 5cqw 0 0; }
+.plan-sheet {
+  position: relative; isolation: isolate; overflow: hidden;
+  border-radius: 50% 50% 0 0 / 5rem 5rem 0 0;
+  padding: clamp(4.5rem, 19cqw, 5.3rem) 5% 3rem;
+  color: #fffaf0; background: #302921;
 }
-.timeline li { position: relative; }
-.timeline li::before {
-  content: ""; position: absolute;
-  inset: 0 auto 0 calc(var(--clock-width) + var(--pearl-column) / 2);
-  width: 1px; background: #e6d3bc52;
+.plan-sheet::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, #17171175, #17151090 50%, #18150eb8),
+    url("assets/garden-supper.webp") center 66% / cover no-repeat;
 }
-.timeline li:first-child::before { top: 50%; }
-.timeline li:last-child::before { bottom: 50%; }
-.timeline li > div {
-  display: grid; grid-template-columns: var(--clock-width) var(--pearl-column) minmax(0, 1fr);
-  align-items: center; min-height: 3.65rem; padding-block: .6rem;
-}
-.timeline li > div::before {
-  content: ""; grid-area: 1 / 2; justify-self: center; position: relative;
-  width: .43rem; height: .43rem; border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, #fff8e9, #e1cdb1 47%, #997c63);
-  box-shadow: 0 0 0 3px var(--cocoa);
-}
-.timeline time {
-  grid-area: 1 / 1; text-align: right; color: #e0cbb7;
-  font: 500 1rem/1.2 var(--body-font); font-variant-numeric: tabular-nums;
-}
-.timeline li span { grid-area: 1 / 3; font: 400 clamp(1.16rem, 5cqw, 1.4rem)/1.24 var(--title-font); }
+.timeline { list-style: none; padding: 0; margin: 1.8rem auto 0; }
+.timeline li + li { margin-top: 1.25rem; }
+.timeline time { display: block; font: 400 clamp(1.9rem,8.2cqw,2.4rem)/1.1 var(--title-font); font-variant-numeric: lining-nums tabular-nums; }
+.timeline li span { display: block; margin-top: .18rem; font: 400 1rem/1.35 var(--body-font); }
 .dress-code { position: relative; padding: 0 7% 0; }
 .chandelier { display: block; width: 30%; height: auto; margin: 0 auto 5cqw; }
 .dress-code p { margin: 5cqw auto 0; max-width: 33ch; }

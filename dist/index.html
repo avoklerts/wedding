@@ -15,6 +15,7 @@
   <script src="lookbook.js" defer></script>
   <link rel="stylesheet" href="finale.css">
   <script src="finale.js" defer></script>
+  <link rel="stylesheet" href="editorial.css">
   <link rel="stylesheet" href="motion.css">
   <script src="motion.js" defer></script>
 </head>
@@ -65,7 +66,7 @@
         <div class="card-copy">
           <h2 class="script salutation" id="greeting-title">Дорогие наши<br><span>родные и близкие!</span></h2>
           <p>Мы выбрали друг друга.<br>А разделить радость этого дня<br>хотим с вами</p>
-          <span class="rule" aria-hidden="true"></span>
+          <span class="monogram" aria-hidden="true">А<i>А</i></span>
           <table class="calendar" aria-label="Неделя свадьбы с 9 по 15 августа 2027 года">
             <caption><span>Август</span><span>2027</span></caption>
             <thead><tr><th scope="col">Пн</th><th scope="col">Вт</th><th scope="col">Ср</th><th scope="col">Чт</th><th scope="col">Пт</th><th scope="col">Сб</th><th scope="col">Вс</th></tr></thead>
@@ -76,7 +77,7 @@
     </section>
 
     <section class="venue" id="venue" aria-labelledby="venue-title">
-      <h2 class="script" id="venue-title">Место <em>проведения</em></h2>
+      <h2 class="script" id="venue-title">Локация</h2>
       <img class="venue-illustration" src="assets/gilivki-pavilion.webp" width="1080" height="540" alt="Иллюстрация шатра Gilivki Village на берегу пруда" loading="lazy">
       <p class="venue-name" lang="en">Gilivki Village</p>
       <address>Калужская область, Ферзиковский район,<br>деревня Жиливки, дом 9</address>
@@ -86,7 +87,7 @@
     <div class="celebration">
       <section class="day-plan" id="day-plan" aria-labelledby="plan-heading">
         <div class="plan-sheet">
-          <h2 class="script" id="plan-heading">План дня</h2>
+          <h2 class="script" id="plan-heading">Расписание</h2>
           <ol class="timeline">
             <li>
               <div><time datetime="2027-08-14T15:00:00+03:00">15:00</time><span>Трансфер из Калуги</span></div>
@@ -164,7 +165,9 @@
           <p>Мы будем рады видеть Вас<br>в кругу наших гостей!</p>
           <p>И просим подтвердить присутствие<br>до <time datetime="2027-08-01">01.08.27</time>, заполнив форму ниже.</p>
         </div>
-        <form class="guest-form" action="/api/rsvp" method="post">
+        <details class="guest-disclosure">
+          <summary>Заполнить анкету</summary>
+          <form class="guest-form" action="/api/rsvp" method="post">
           <label for="guest-name">1. Ваши фамилия и имя</label>
           <input id="guest-name" name="name" type="text" autocomplete="name" maxlength="160" placeholder="Фамилия и имя" required>
           <fieldset>
@@ -208,6 +211,7 @@
           <button type="submit">Отправить ответ</button>
           <p class="form-message" role="status" aria-live="polite"></p>
         </form>
+        </details>
         <div class="guest-thanks" role="region" aria-labelledby="thanks-title" aria-describedby="thanks-note" tabindex="-1" hidden>
           <h3 class="script" id="thanks-title">Спасибо за ответ!</h3>
           <p id="thanks-note"></p>
