@@ -23,7 +23,22 @@ html:has(.mobile-envelope[open]) { overflow: hidden; }
   padding-bottom: .85rem; border-bottom: 1px solid #e8dcc766;
   font: 500 .875rem/1.35 var(--body-font); letter-spacing: .035em;
 }
-.envelope-stage .display-names { margin: auto 0; padding: 2.5rem 0; font-size: clamp(2.8rem, 15.5cqw, 4.5rem); }
+.cover-spread { position: relative; flex: 1; min-height: 255px; margin: 1.6rem 0 .4rem; isolation: isolate; }
+.entry-photo {
+  position: absolute; inset: 0 0 7% auto; width: 82%; height: 93%; object-fit: cover;
+  object-position: 63% 73%; z-index: -1;
+  mask-image: linear-gradient(black 66%, #000b 86%, #0006);
+}
+.envelope-stage .display-names {
+  position: absolute; left: 0; bottom: 0; margin: 0;
+  font-size: clamp(3.8rem, 21cqw, 5.85rem); text-shadow: 0 2px 14px #201510bb;
+}
+.envelope-stage .pearl-entry { margin-top: 1rem; }
+@media (max-height: 650px) {
+  .envelope-stage { padding-block: 1rem; }
+  .cover-spread { margin-top: 1rem; }
+  .envelope-stage .pearl-entry { margin-top: .3rem; }
+}
 .pearl-entry { margin-inline: auto; }
 .pearl-button {
   display: grid; place-items: center; width: 68px; height: 68px; margin: 0 auto .65rem;

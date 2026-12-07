@@ -24,6 +24,7 @@
 }
 :root {
   --title-font: "Spectral", Georgia, serif;
+  --script-font: "Great Vibes", "Monotype Corsiva", cursive;
   --paper: #f2ece1;
   --hairline: #b6a897;
   --body-font: "Mulish", Arial, sans-serif;
@@ -83,14 +84,12 @@ h1, h2, p { margin: 0; }
   object-position: 52% 42%;
 }
 .display-names {
-  font: 400 clamp(2.6rem, 12.7cqw, 4.5rem)/1.02 var(--title-font);
-  letter-spacing: -.055em;
+  font: 400 clamp(3.2rem, 17cqw, 5rem)/.93 var(--script-font);
+  text-align: left;
 }
-.display-names span { display: block; }
+.display-names span { display: block; margin-left: .73em; }
 .display-names i {
-  display: inline-block;
-  margin-right: .07em;
-  font: 400 .9em/.7 "Great Vibes", cursive;
+  font: italic .45em/1 var(--title-font);
 }
 .names { text-shadow: 0 2px 15px #271a17; }
 .cover-date-row {
@@ -108,9 +107,12 @@ h1, h2, p { margin: 0; }
 }
 main { --hairline: #e6d3bc38; }
 main h2, main h2.script {
-  font: 400 clamp(2.3rem, 10.2cqw, 3.2rem)/1.04 var(--title-font);
-  letter-spacing: -.045em;
+  font: 400 clamp(2.8rem, 13.7cqw, 3.85rem)/1.06 var(--script-font);
 }
+main h2.script:has(em) { font: 400 clamp(2rem, 8.6cqw, 2.65rem)/1.1 var(--title-font); letter-spacing: -.045em; }
+main h2.script em { font: 400 1.44em/.92 var(--script-font); letter-spacing: 0; }
+.day-plan h2, .lookbook h2 { text-align: left; }
+.venue h2 em, .lookbook h2 em { display: block; margin-left: .8em; }
 .greeting { padding: 18cqw 6% 15cqw; }
 .salutation span { font: 400 1.08em/1.1 "Great Vibes", cursive; letter-spacing: 0; }
 .card-copy p { margin: 7cqw auto 0; font-size: 1.03rem; line-height: 1.5; }
@@ -150,7 +152,7 @@ main h2, main h2.script {
 }
 .venue { padding: 14cqw 7%; }
 .venue-illustration { display: block; width: 100%; height: auto; margin: 7cqw auto; }
-.venue-name { font: 400 2.05rem/1.12 var(--title-font); }
+.venue-name { font: 400 2.3rem/1.12 var(--title-font); letter-spacing: -.04em; }
 .venue address { margin-top: .8rem; font-size: 1rem; font-style: normal; line-height: 1.55; }
 .map-link, .guest-form button {
   display: inline-flex; align-items: center; justify-content: center;

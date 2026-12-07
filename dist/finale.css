@@ -20,7 +20,56 @@
 .guest-thanks .thanks-signature { margin: 1.2em 0 0; }
 .thanks-signature .script { font-size: max(1.7rem, 7.3cqw); }
 .guest-form { margin-top: 9cqw; text-align: left; }
-.guest-form, .guest-form input, .guest-form button { display: flex; width: 100%; margin-top: 1.4rem; }
+.guest-form, .guest-form input, .guest-form button { font: inherit; }
+.guest-form > label, .guest-form legend { font-weight: 600; }
+.guest-form input[type="text"] {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: .2rem;
+  padding: .5rem .3rem;
+  border: 0;
+  border-bottom: 1px solid var(--vanilla);
+  border-radius: 0;
+  background: transparent;
+  color: var(--vanilla);
+}
+.guest-form input::placeholder { color: var(--vanilla); }
+.guest-form fieldset { margin: 7cqw 0 4cqw; padding: 0; border: 0; }
+.guest-form legend { padding: 0; margin-bottom: .35rem; }
+.guest-form fieldset label { display: flex; align-items: center; gap: .55rem; min-height: 44px; cursor: pointer; }
+.companions { margin: 0 0 .65rem 1.55rem; }
+.guest-form .companions label { display: block; min-height: 0; cursor: text; }
+.guest-form input:is([type="radio"], [type="checkbox"]) { flex: 0 0 1rem; width: 1rem; height: 1rem; margin: 0; accent-color: var(--chocolate); }
+@media (forced-colors: none) {
+  .guest-form input:is([type="radio"], [type="checkbox"]) {
+    appearance: none;
+    display: grid;
+    place-content: center;
+    border: 1px solid var(--vanilla);
+    border-radius: .2rem;
+    background: transparent;
+  }
+  .guest-form input[type="radio"] { border-radius: 50%; }
+  .guest-form input:is([type="radio"], [type="checkbox"]):checked { background: var(--vanilla); }
+  .guest-form input[type="radio"]:checked::after {
+    content: "";
+    width: .5rem;
+    height: .5rem;
+    border-radius: 50%;
+    background: var(--chocolate);
+  }
+  .guest-form input[type="checkbox"]:checked::after {
+    content: "";
+    width: .30rem;
+    height: .58rem;
+    border: solid var(--chocolate);
+    border-width: 0 2px 2px 0;
+    transform: translateY(-1px) rotate(45deg);
+  }
+}
+.guest-form .form-hint { margin: 0 0 .45rem; font-size: .95rem; }
+.guest-form button { display: flex; width: 100%; margin-top: 1.4rem; }
 .guest-form button:disabled { opacity: .7; cursor: default; }
 .guest-form :focus-visible { outline: 2px solid var(--vanilla); outline-offset: 3px; }
 .guest-form .form-message { margin: 0; text-align: center; }
@@ -42,12 +91,12 @@
 .farewell .farewell-greeting { margin: 8cqw auto 0; text-transform: uppercase; }
 .farewell .signature { margin: 5cqw auto 0; font-size: max(.9rem, 3.7cqw); }
 .signature span { font-size: max(1.65rem, 7.3cqw); }
+.closing-photo { display: block; width: 86%; height: auto; margin: 0 auto; }
 .celebration .closing-note {
-  max-width: 32ch;
+  max-width: 30ch;
   margin: 0 auto;
   padding: 8cqw 1.25rem 12cqw;
   color: var(--vanilla);
-  font-size: max(1.1rem, 4.7cqw);
-  line-height: 1.5;
+  font: 400 clamp(1.35rem,6.1cqw,1.8rem)/1.3 var(--title-font);
   text-wrap: balance;
 }
