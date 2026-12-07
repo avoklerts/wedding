@@ -31,6 +31,7 @@ const statusMessage = form.querySelector(".form-message");
 const nameField = document.getElementById("guest-name");
 const companionField = document.getElementById("companions");
 const preferences = form.querySelector(".guest-preferences");
+const wines = form.querySelectorAll('input[name="drinks"][aria-controls]');
 function updateQuestions() {
   const attending = form.elements.attendance.value === "yes";
   const together = attending && form.elements.party.value === "together";
@@ -38,7 +39,12 @@ function updateQuestions() {
   companionField.disabled = !together;
   companionField.required = together;
   preferences.hidden = !attending;
-  for (const group of preferences.querySelectorAll("fieldset")) group.disabled = preferences.hidden;
+  for (const group of preferences.querySelectorAll(":scope > fieldset")) group.disabled = !attending;
+  for (const wine of wines) {
+    const group = document.getElementById(wine.getAttribute("aria-controls"));
+    group.hidden = !attending || !wine.checked;
+    group.disabled = group.hidden;
+  }
 }
 form.addEventListener("change", updateQuestions);
 updateQuestions();
@@ -65,6 +71,13 @@ form.addEventListener("submit", async event => {
   }
   const answers = { version: 2, name, party, companions, drinks: values.getAll("drinks"),
     lodging: values.get("lodging"), transfer: values.get("transfer") };
+  for (const wine of wines) {
+    const styles = values.getAll(wine.getAttribute("aria-controls"));
+    if (styles.length) {
+      answers.wineStyles ??= {};
+      answers.wineStyles[wine.value] = styles;
+    }
+  }
   if (!pending?.id || JSON.stringify(pending.answers) !== JSON.stringify(answers)) {
     pending = { id: crypto.randomUUID(), answers };
     try { sessionStorage.setItem("wedding-rsvp-pending", JSON.stringify(pending)); } catch {}

@@ -27,10 +27,27 @@
       </div>
     </div>
   </div>
-  <dialog class="photo-intro" aria-label="Свадьба Александра и Арины, 14 августа 2027">
-    <button class="photo-open" type="button" aria-label="Открыть приглашение и включить Iris">
-      <span class="photo-action">Открыть приглашение</span>
-    </button>
+  <dialog class="record-intro" aria-labelledby="record-heading">
+    <div class="record-scene">
+      <header class="record-heading" id="record-heading" tabindex="-1" autofocus>
+        <p class="script">Александр и Арина</p>
+        <time datetime="2027-08-14">14 августа 2027</time>
+      </header>
+      <button class="record-open" type="button" aria-label="Открыть приглашение и включить Iris">
+        <span class="record-art" aria-hidden="true">
+          <span class="record-sleeve"></span>
+          <span class="record-disc">
+            <img class="record-grooves" src="assets/iris-record.webp" width="960" height="960" alt="">
+            <span class="record-portrait"><img src="assets/couple-dance.webp" width="960" height="1440" alt=""></span>
+          </span>
+        </span>
+        <span class="record-caption">
+          <span class="record-track" lang="en">Iris</span>
+          <span class="record-artist" lang="en">The Goo Goo Dolls</span>
+          <span class="record-hint">Коснитесь пластинки,<br>чтобы открыть приглашение</span>
+        </span>
+      </button>
+    </div>
   </dialog>
   <main>
     <section class="cover" aria-labelledby="couple-names">
@@ -148,8 +165,20 @@
               <legend>3. Какие напитки вы предпочитаете?</legend>
               <p class="form-hint">Можно выбрать несколько вариантов.</p>
               <label><input type="checkbox" name="drinks" value="Шампанское"> Шампанское</label>
-              <label><input type="checkbox" name="drinks" value="Красное вино"> Красное вино</label>
-              <label><input type="checkbox" name="drinks" value="Белое вино"> Белое вино</label>
+              <label><input type="checkbox" name="drinks" value="Красное вино" aria-controls="red-wine"> Красное вино</label>
+              <fieldset class="wine-styles" id="red-wine" disabled hidden>
+                <legend>Какое красное вино предпочитаете?</legend>
+                <label><input type="checkbox" name="red-wine" value="сухое"> Сухое</label>
+                <label><input type="checkbox" name="red-wine" value="полусладкое"> Полусладкое</label>
+                <label><input type="checkbox" name="red-wine" value="сладкое"> Сладкое</label>
+              </fieldset>
+              <label><input type="checkbox" name="drinks" value="Белое вино" aria-controls="white-wine"> Белое вино</label>
+              <fieldset class="wine-styles" id="white-wine" disabled hidden>
+                <legend>Какое белое вино предпочитаете?</legend>
+                <label><input type="checkbox" name="white-wine" value="сухое"> Сухое</label>
+                <label><input type="checkbox" name="white-wine" value="полусладкое"> Полусладкое</label>
+                <label><input type="checkbox" name="white-wine" value="сладкое"> Сладкое</label>
+              </fieldset>
               <label><input type="checkbox" name="drinks" value="Коньяк"> Коньяк</label>
               <label><input type="checkbox" name="drinks" value="Виски"> Виски</label>
               <label><input type="checkbox" name="drinks" value="Водка"> Водка</label>

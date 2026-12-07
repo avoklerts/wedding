@@ -3,6 +3,8 @@ function json(status, data) {
 }
 
 const drinkOptions = ["Шампанское", "Красное вино", "Белое вино", "Коньяк", "Виски", "Водка", "Безалкогольные напитки"];
+const wines = ["Красное вино", "Белое вино"];
+const sweetness = ["сухое", "полусладкое", "сладкое"];
 function guestAnswers(data) {
   const yesNo = ["yes", "no"];
   if (data.version === undefined && yesNo.includes(data.attendance)) {
@@ -13,12 +15,22 @@ function guestAnswers(data) {
   if ((data.party === "together") !== Boolean(companions) || companions.length > 300) return null;
   if (!Array.isArray(data.drinks) || data.drinks.length > drinkOptions.length ||
       data.drinks.some(drink => !drinkOptions.includes(drink))) return null;
+  const styles = data.wineStyles ?? {};
+  if (typeof styles !== "object" || Array.isArray(styles)) return null;
+  for (const [wine, choices] of Object.entries(styles)) {
+    if (!wines.includes(wine) || !data.drinks.includes(wine) || !Array.isArray(choices) ||
+        choices.length > sweetness.length || choices.some(choice => !sweetness.includes(choice))) return null;
+  }
   if (data.party === "no") {
     if (data.drinks.length || data.lodging != null || data.transfer != null) return null;
     return ["no", null, null, null, null];
   }
   if (!yesNo.includes(data.lodging) || !yesNo.includes(data.transfer)) return null;
-  return ["yes", companions, drinkOptions.filter(drink => data.drinks.includes(drink)).join(", "), data.lodging, data.transfer];
+  const drinks = drinkOptions.filter(drink => data.drinks.includes(drink)).map(drink => {
+    const choices = sweetness.filter(choice => styles[drink]?.includes(choice));
+    return choices.length ? drink + " (" + choices.join(", ") + ")" : drink;
+  });
+  return ["yes", companions, drinks.join(", "), data.lodging, data.transfer];
 }
 
 function telegramMessage(row) {

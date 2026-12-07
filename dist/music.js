@@ -2,8 +2,8 @@
   const music = document.getElementById("invitation-music");
   const toggle = document.querySelector(".sound-switch");
   const desktop = matchMedia("(min-width: 900px) and (hover: hover) and (pointer: fine)");
-  const intro = document.querySelector(".photo-intro");
-  const openButton = intro.querySelector(".photo-open");
+  const intro = document.querySelector(".record-intro");
+  const openButton = intro.querySelector(".record-open");
   let opened = false;
 
   function sync() {
@@ -30,22 +30,48 @@
     if (intro.open && window.scrollY) window.scrollTo({top:0, behavior:"instant"});
   }
 
-  function reveal() {
+  function expandPortrait() {
+    const portrait = intro.querySelector(".record-portrait");
+    const image = portrait.querySelector("img");
+    const cover = document.querySelector(".cover-photo");
+    const from = portrait.getBoundingClientRect();
+    const to = cover.getBoundingClientRect();
+    const frame = rect => ({
+      top:rect.top + "px", left:rect.left + "px", width:rect.width + "px", height:rect.height + "px"
+    });
+    const start = {...frame(from), borderRadius:"50%"};
+    const end = {...frame(to), borderRadius:"0%"};
+    intro.append(portrait);
+    Object.assign(portrait.style, end, {position:"fixed", zIndex:"2", aspectRatio:"auto"});
+    const timing = {duration:980, delay:130, easing:"cubic-bezier(.42,0,.2,1)", fill:"both"};
+    portrait.animate([start, end], timing);
+    image.animate([
+      {transform:getComputedStyle(image).transform, objectPosition:getComputedStyle(image).objectPosition},
+      {transform:"scale(1)", objectPosition:getComputedStyle(cover).objectPosition}
+    ], timing);
+    return intro.animate([{opacity:1}, {opacity:0}], {
+      delay:timing.delay + timing.duration, duration:220, easing:"ease-out", fill:"both"
+    }).finished;
+  }
+
+  async function reveal() {
     if (opened) return;
     opened = true;
     play();
     window.scrollTo({top:0, behavior:"instant"});
-    document.documentElement.classList.add("invitation-opened");
-    const finish = () => {
+    intro.classList.add("is-playing");
+    try {
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && intro.animate) {
+        await expandPortrait();
+      }
+    } finally {
       if (intro.open) intro.close();
       updateViewport();
       if (!desktop.matches) {
         window.scrollTo({top:0, behavior:"instant"});
         document.getElementById("couple-names").focus({preventScroll:true});
       }
-    };
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) finish();
-    else setTimeout(finish, 1000);
+    }
   }
   openButton.addEventListener("click", reveal);
   intro.addEventListener("cancel", event => { event.preventDefault(); reveal(); });
