@@ -1,33 +1,10 @@
-.wishes-sheet { padding-bottom: 0; }
-.child-mark {
-  display: block;
-  width: 15cqw;
-  height: auto;
-  margin: 10cqw auto 3cqw;
-  color: #765d45;
-}
-.wishes-hem { position: relative; isolation: isolate; overflow: hidden; }
-.wishes-hem::before {
-  content: "";
-  position: absolute;
-  top: 36%;
-  left: -5%;
-  width: 42cqw;
-  height: 78cqw;
-  z-index: -1;
-  transform-origin: top left;
-  transform: rotate(6deg) rotate(90deg) scaleY(-1);
-  background: url("assets/silk-left.webp") center / 100% 100% no-repeat;
-  filter: var(--silk-tone);
-}
-.wishes-hem img { display: block; width: 100%; height: auto; }
 .guest-section { padding: 11cqw 6.5% 13cqw; }
 .guest-intro p { margin: 5cqw auto 0; }
 .guest-thanks {
   position: relative;
   margin: 6cqw auto 0;
   padding: 8cqw 6cqw;
-  background: var(--stock);
+  background: var(--paper);
   color: var(--ink);
   border-radius: 2px;
   box-shadow: 0 4px 14px #21130d55;
@@ -43,81 +20,13 @@
 .guest-thanks .thanks-signature { margin: 1.2em 0 0; }
 .thanks-signature .script { font-size: max(1.7rem, 7.3cqw); }
 .guest-form { margin-top: 9cqw; text-align: left; }
-.guest-form, .guest-form input, .guest-form button { font: inherit; }
-.guest-form > label, .guest-form legend { font-weight: 600; }
-.guest-form input[type="text"] {
-  display: block;
-  width: 100%;
-  min-height: 44px;
-  margin-top: .2rem;
-  padding: .5rem .3rem;
-  border: 0;
-  border-bottom: 1px solid var(--vanilla);
-  border-radius: 0;
-  background: transparent;
-  color: var(--vanilla);
-}
-.guest-form input::placeholder { color: var(--vanilla); }
-.guest-form fieldset { margin: 7cqw 0 4cqw; padding: 0; border: 0; }
-.guest-form legend { padding: 0; margin-bottom: .35rem; }
-.guest-form fieldset label { display: flex; align-items: center; gap: .55rem; min-height: 44px; cursor: pointer; }
-.companions { margin: 0 0 .65rem 1.55rem; }
-.guest-form .companions label { display: block; min-height: 0; cursor: text; }
-.guest-form input:is([type="radio"], [type="checkbox"]) { flex: 0 0 1rem; width: 1rem; height: 1rem; margin: 0; accent-color: var(--chocolate); }
-@media (forced-colors: none) {
-  .guest-form input:is([type="radio"], [type="checkbox"]) {
-    appearance: none;
-    display: grid;
-    place-content: center;
-    border: 1px solid var(--vanilla);
-    border-radius: .2rem;
-    background: transparent;
-  }
-  .guest-form input[type="radio"] { border-radius: 50%; }
-  .guest-form input:is([type="radio"], [type="checkbox"]):checked { background: var(--vanilla); }
-  .guest-form input[type="radio"]:checked::after {
-    content: "";
-    width: .5rem;
-    height: .5rem;
-    border-radius: 50%;
-    background: var(--chocolate);
-  }
-  .guest-form input[type="checkbox"]:checked::after {
-    content: "";
-    width: .30rem;
-    height: .58rem;
-    border: solid var(--chocolate);
-    border-width: 0 2px 2px 0;
-    transform: translateY(-1px) rotate(45deg);
-  }
-}
-.guest-form .form-hint { margin: 0 0 .45rem; font-size: .95rem; }
-.guest-form button {
-  display: block;
-  min-height: 44px;
-  margin: 2cqw auto 0;
-  padding: .55rem 1.55rem;
-  color: var(--vanilla);
-  border: 1px solid var(--vanilla);
-  border-radius: .25rem;
-  background: var(--chocolate);
-  cursor: pointer;
-}
-.guest-form button:hover { background: #594133; }
+.guest-form, .guest-form input, .guest-form button { display: flex; width: 100%; margin-top: 1.4rem; }
 .guest-form button:disabled { opacity: .7; cursor: default; }
 .guest-form :focus-visible { outline: 2px solid var(--vanilla); outline-offset: 3px; }
 .guest-form .form-message { margin: 0; text-align: center; }
 .guest-form .form-message:not(:empty) { margin-top: 1rem; }
-.farewell { position: relative; overflow: clip; color: var(--ink); }
-.envelope {
-  display: block;
-  width: 105%;
-  max-width: none;
-  height: auto;
-  mask-image: linear-gradient(to bottom, transparent, black 5%);
-}
-.farewell-copy { position: absolute; inset: 53% 8% auto; transform: translateY(-50%); text-align: center; }
-.farewell h2 { font-size: clamp(2rem, 9.5cqw, 2.8rem); }
+.farewell { position: relative; isolation: isolate; overflow: hidden; padding: 15cqw 7% 11cqw; border-top: 1px solid #e8dcc74d; }
+.farewell::before { height: 100%; opacity: .42; mask-image: linear-gradient(transparent, black 45%, transparent); }
 .countdown {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

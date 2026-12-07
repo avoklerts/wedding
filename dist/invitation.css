@@ -17,11 +17,19 @@
   src: url("assets/great-vibes.ttf") format("truetype");
   font-display: swap;
 }
+@font-face {
+  font-family: "Spectral";
+  src: url("assets/spectral-regular.ttf") format("truetype");
+  font-display: swap;
+}
 :root {
+  --title-font: "Spectral", Georgia, serif;
+  --paper: #f2ece1;
+  --hairline: #b6a897;
   --body-font: "Mulish", Arial, sans-serif;
-  --cocoa: #372013;
-  --vanilla: #fff1d7;
-  --chocolate: #493022;
+  --cocoa: #30221e;
+  --vanilla: #f5ecdf;
+  --chocolate: #49332c;
   --silk-tone: url(#chocolate-satin);
   --ink: #413421;
   --olive: #545332;
@@ -74,15 +82,17 @@ h1, h2, p { margin: 0; }
   object-fit: cover;
   object-position: 52% 42%;
 }
-.names {
-  font-size: 15.5cqw;
-  line-height: .96;
-  text-shadow: 0 2px 12px #291b1880;
+.display-names {
+  font: 400 clamp(2.6rem, 12.7cqw, 4.5rem)/1.02 var(--title-font);
+  letter-spacing: -.055em;
 }
-.names span { display: block; }
-.names span:first-child { margin-right: .55em; }
-.names span:last-child { margin-left: .95em; }
-.card-paper { display: block; width: 100%; height: auto; }
+.display-names span { display: block; }
+.display-names i {
+  display: inline-block;
+  margin-right: .07em;
+  font: 400 .9em/.7 "Great Vibes", cursive;
+}
+.names { text-shadow: 0 2px 15px #271a17; }
 .cover-date-row {
   position: relative;
   display: grid;
@@ -96,73 +106,26 @@ h1, h2, p { margin: 0; }
   letter-spacing: .12em;
   text-transform: uppercase;
 }
-.greeting {
-  padding-bottom: 5.5cqw;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  position: relative;
-  isolation: isolate;
+.greeting, .day-plan, .wishes { background: var(--paper); color: var(--ink); }
+main h2, main h2.script {
+  font: 400 clamp(2.3rem, 10.2cqw, 3.2rem)/1.04 var(--title-font);
+  letter-spacing: -.045em;
 }
-.greeting-corner {
-  position: absolute;
-  z-index: -1;
-  left: 0;
-  bottom: -3cqw;
-  width: 34%;
-  height: 42%;
-  filter: var(--silk-tone);
-  pointer-events: none;
-}
-.invitation-card {
-  position: relative;
-  width: min(115%, 35rem);
-  aspect-ratio: 2 / 3;
-  container-type: inline-size;
-  color: var(--ink);
-}
-.card-copy {
-  position: absolute;
-  inset: 23% 10% auto;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-}
-.floral-edge { position: absolute; display: block; height: auto; pointer-events: none; }
-.rose-edge { top: 0; left: 0; width: 43.75%; }
-.cosmos-edge { bottom: 0; right: 0; width: 64.84375%; }
-.salutation {
-  font-size: clamp(2.1rem, 8.7cqw, 3.2rem);
-  line-height: .99;
-  transform: translateX(-.18em);
-}
-.salutation span { position: relative; left: .32em; }
-.card-copy p {
-  font-size: max(1rem, 3.72cqw);
-  line-height: 1.21;
-  margin-top: 7.5cqw;
-}
-.rule {
-  margin: 5.3cqw 0 3.4cqw;
-  height: 9cqw;
-  border-left: 1px solid #857457;
-}
-.calendar {
-  transform: translate(-2cqw, -2.5cqw);
-  border-collapse: collapse;
-  table-layout: fixed;
-  width: 73%;
-  font-size: max(.88rem, 3.3cqw);
-  font-variant-numeric: lining-nums tabular-nums;
-}
+.greeting { padding: 18cqw 6% 15cqw; }
+.salutation span { font: 400 1.08em/1.1 "Great Vibes", cursive; letter-spacing: 0; }
+.card-copy p { margin: 7cqw auto 0; font-size: 1.03rem; line-height: 1.5; }
+.rule { display: block; width: 1px; height: 2rem; background: var(--hairline); margin: 7cqw auto; }
+.calendar { width: 94%; margin: auto; table-layout: fixed; border-collapse: collapse; }
 .calendar caption {
-  margin: 0 2.5% .25em;
-  text-transform: uppercase;
+  padding: 0 0 .65rem;
+  margin: 0 .2rem .6rem;
+  border-bottom: 1px solid var(--hairline);
+  font: 400 1.36rem/1.3 var(--title-font);
   text-align: left;
 }
 .calendar caption span:last-child { float: right; }
-.calendar th { text-transform: uppercase; font-weight: 400; font-size: .91em; }
-.calendar td, .calendar th { padding: .07em 0; }
+.calendar th { text-transform: uppercase; font-weight: 400; font-size: .875rem; }
+.calendar td { height: 2.8rem; }
 .heart {
   position: relative;
   isolation: isolate;
@@ -185,39 +148,15 @@ h1, h2, p { margin: 0; }
   background-color: var(--chocolate);
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 32'%3E%3Cpath d='M18 31C15 28 1 19 1 10A9 9 0 0 1 18 5 9 9 0 0 1 35 10C35 19 21 29 18 31Z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-.venue {
-  position: relative;
-  padding: .75rem 0 1.5rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.venue { padding: 14cqw 7%; }
+.venue-illustration { display: block; width: 100%; height: auto; margin: 7cqw auto; }
+.venue-name { font: 400 2.05rem/1.12 var(--title-font); }
+.venue address { margin-top: .8rem; font-size: 1rem; font-style: normal; line-height: 1.55; }
+.map-link, .guest-form button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; margin-top: 1.5rem; padding: .65rem 1.6rem;
+  color: var(--chocolate); background: var(--vanilla); border: 1px solid var(--vanilla);
+  border-radius: 2px; font: 500 1rem/1.3 var(--body-font); text-decoration: none; cursor: pointer;
 }
-.ornament { width: 96%; height: auto; filter: url(#vanilla-relief); }
-.ornament-bottom { transform: rotate(180deg); margin-top: 3rem; }
-.venue h2 { font-size: max(2rem, 10.4cqw); line-height: 1.2; }
-.venue-illustration { display: block; width: 100%; height: auto; margin: 4cqw 0 0; }
-.venue-name { margin-bottom: .35rem; font-size: 1.65rem; }
-.venue address { font-size: max(1rem, 4cqw); font-style: normal; line-height: 1.35; }
-.map-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  margin-top: 2rem;
-  padding: .65rem 1.7rem;
-  color: var(--vanilla);
-  background: var(--chocolate);
-  border: 1px solid var(--vanilla);
-  border-radius: .36rem;
-  font-size: .96rem;
-  text-decoration: none;
-  text-transform: uppercase;
-  transition: background-color .18s ease;
-}
-.map-link:hover { background-color: #61412e; }
-.map-link:focus-visible { outline: 2px solid var(--vanilla); outline-offset: 5px; }
-@media (max-width: 359px) {
-  .card-copy { inset-inline: 8%; top: 21%; }
-  .card-copy p { margin-top: 6cqw; }
-  .rule { margin-top: 4cqw; height: 8cqw; }
-}
+.map-link:hover, .guest-form button:hover { background: #e4d7c6; }
+.map-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }

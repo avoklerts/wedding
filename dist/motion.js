@@ -1,5 +1,5 @@
 if ("IntersectionObserver" in window) {
-  const targets = document.querySelectorAll(".venue-illustration, .shelter-mark, .child-mark, .heart");
+  const targets = document.querySelectorAll(".venue-illustration, .heart");
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
@@ -36,7 +36,7 @@ if ("IntersectionObserver" in window) {
     });
   }, { threshold: .2 });
   const copy = document.querySelectorAll([
-    "main h2", ".card-copy > p", ".venue > p", ".venue address", ".timeline li > div",
+    "main h2", ".wishes h3", ".card-copy > p", ".venue > p", ".venue address", ".timeline li > div",
     ".dress-code > p", ".wishes-sheet p", ".guest-intro p", ".farewell-copy > p", ".closing-note"
   ].join(", "));
   for (const element of copy) {

@@ -1,107 +1,42 @@
 .mobile-envelope {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  max-height: none;
-  margin: 0;
-  border: 0;
-  padding: 0;
-  color: var(--chocolate);
-  background: var(--cocoa);
-  overflow: auto;
-  overscroll-behavior: contain;
+  position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none;
+  margin: 0; padding: 0; border: 0; background: var(--cocoa); color: var(--vanilla);
+  overflow: auto; overscroll-behavior: contain;
 }
-
 .mobile-envelope::backdrop { background: transparent; }
 html:has(.mobile-envelope[open]) { overflow: hidden; }
-html { scrollbar-gutter: stable; }
-
 .envelope-stage {
-  position: relative;
-  container-type: size;
-  width: min(100%, 430px);
-  height: max(100%, min(145vw, 624px));
-  margin-inline: auto;
-  overflow: hidden;
-  background: #f0dfc0;
+  width: min(100%, 430px); min-height: max(100%, 112vw); margin: auto;
+  position: relative; isolation: isolate; overflow: hidden; container-type: inline-size;
+  display: flex; flex-direction: column; padding: max(2rem, env(safe-area-inset-top)) 8% max(3rem, env(safe-area-inset-bottom));
 }
-
-.envelope-art {
-  --paper: url("assets/mobile-envelope.webp");
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: max(100%, 56.28cqh);
-  aspect-ratio: 941 / 1672;
-  background: var(--paper) center / cover no-repeat;
-  perspective: 1400px;
-  perspective-origin: 50% 20%;
+@media (min-width: 430px) { .envelope-stage { min-height: max(100%, 480px); padding-inline: 32px; } }
+.envelope-stage::before, .farewell::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: auto 0 0; height: 44%;
+  background: linear-gradient(0deg,#30221e40,#30221e 98%), url("assets/satin-weave.webp") center 63% / 130% auto;
+  background-color: #51403a; background-blend-mode: normal, soft-light;
 }
-
-.envelope-flap, .envelope-pocket { position: absolute; inset: 0; }
-.envelope-pocket { display: none; }
-.is-unfolding, .is-unfolding .envelope-stage, .is-unfolding .envelope-art { background: transparent; }
-.is-unfolding .envelope-flap, .is-unfolding .envelope-pocket {
-  background: var(--paper) center / cover no-repeat;
+.dateline {
+  display: flex; justify-content: space-between; gap: .7rem;
+  padding-bottom: .85rem; border-bottom: 1px solid #e8dcc766;
+  font: 500 .875rem/1.35 var(--body-font); letter-spacing: .035em;
 }
-.is-unfolding .envelope-flap {
-  /* Follow the lace hem, then the round seal attached to its tip. */
-  clip-path: polygon(0 0, 100% 0, 100% 44%, 69% 61.5%, 68.5% 65%, 67% 68.8%, 63% 72%, 57% 74.4%, 50% 75.2%, 43% 74.4%, 37% 72%, 33% 69%, 30.5% 65%, 30% 61.5%, 0 44%);
-  transform-origin: 50% 0;
-  backface-visibility: hidden;
+.envelope-stage .display-names { margin: auto 0; padding: 2.5rem 0; font-size: clamp(2.8rem, 15.5cqw, 4.5rem); }
+.pearl-entry { margin-inline: auto; }
+.pearl-button {
+  display: grid; place-items: center; width: 68px; height: 68px; margin: 0 auto .65rem;
+  border: 0; border-radius: 50%; padding: 0; background: none; cursor: pointer;
 }
-.is-unfolding .envelope-pocket {
-  display: block;
-  clip-path: polygon(0 43%, 50% 71%, 100% 43%, 100% 100%, 0 100%);
+.pearl-button::after {
+  content: ""; width: 45px; height: 45px; border-radius: 49% 51% 47% 53%;
+  background: radial-gradient(ellipse at 34% 26%,#fffdfa 1%,#f6efd9 13%,transparent 34%),
+    radial-gradient(ellipse at 71% 75%,#dad2c5 0%,transparent 30%),
+    radial-gradient(ellipse at 42% 42%,#eee5d5 17%,#ddcebc 39%,#b4a49a 59%,#897a71 73%,#d0c3b0 86%,#9f9183);
+  box-shadow: inset 0 0 1px 1px #e6d9cd77, 2px 5px 7px #180f0bcc;
 }
-/* The patch reveals plain paper where the seal lifts away from the pocket. */
-.is-unfolding .envelope-pocket::after {
-  content: "";
-  position: absolute;
-  inset: 50% 28% 22%;
-  background: var(--paper) 50% 7% / 230% auto;
-  mask-image: radial-gradient(ellipse, black 62%, transparent 86%);
-}
-.envelope-monogram {
-  position: absolute;
-  inset: 13% 0 auto;
-  color: #b6a180;
-  text-shadow: 0 1px 0 #fff6df;
-  font-size: 15cqw;
-  line-height: 1;
-  letter-spacing: -.12em;
-  padding-right: .12em;
-}
-
-.envelope-prompt {
-  position: absolute;
-  outline: none;
-  inset: auto 0 49.5%;
-  font-size: clamp(1rem, 4.7cqw, 1.28rem);
-  line-height: 1.22;
-}
-
-.wax-seal {
-  position: absolute;
-  left: 49.7%;
-  top: 63.2%;
-  transform: translate(-50%, -50%);
-  width: 39%;
-  aspect-ratio: 1;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.wax-seal:focus-visible { outline: 2px solid var(--chocolate); outline-offset: 4px; }
-.envelope-signature { position: absolute; inset: auto 4% 7%; font-size: 4.6cqw; line-height: 1.25; }
-.envelope-signature .script { font-size: 8.6cqw; }
-
+.pearl-button:focus-visible { outline: 1px solid var(--vanilla); outline-offset: 1px; }
+#envelope-prompt { font-size: 1rem; line-height: 1.4; }
 .music-control:not([hidden]) {
   position: absolute;
   left: calc(100% + .65rem);
@@ -124,7 +59,3 @@ html { scrollbar-gutter: stable; }
 .music-control.is-playing::after { width: 8px; height: 10px; margin: 0; border: 0; border-inline: 2px solid currentColor; }
 .music-control:focus-visible { outline: 2px solid currentColor; }
 
-@media (orientation: landscape) and (max-height: 520px) {
-  .envelope-stage { width: min(100%, 64vh); height: 100%; }
-  .envelope-prompt { font-size: max(.8rem, 4.7cqw); }
-}

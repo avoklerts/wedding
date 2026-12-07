@@ -13,25 +13,6 @@
   .cover.cover-unsealed .wedding-date { animation-delay: .43s; }
   @keyframes ink-appear { from { opacity: 0; } to { opacity: 1; } }
 
-  .silk-light {
-    position: absolute;
-    z-index: -1;
-    pointer-events: none;
-    background: linear-gradient(110deg, transparent 34%, #f5d6b73b 47%, #fff1d448 51%, transparent 65%) 100% 0 / 340% 100%;
-    mask: var(--silk-mask) center / 100% 100% no-repeat;
-    mix-blend-mode: soft-light;
-    animation: satin-light 7s ease-in-out infinite alternate;
-  }
-  .silk-light-corner { --silk-mask: url("assets/silk-left.webp"); left: 0; bottom: -3cqw; width: 34%; height: 42%; }
-  @keyframes satin-light { to { background-position: 0% 0; } }
-  @keyframes fabric-sway {
-    from { rotate: 0deg; scale: 1; }
-    to { rotate: var(--sway, -.7deg); scale: 1.025 1.006; }
-  }
-  .greeting-corner, .silk-light-corner { transform-origin: bottom left; }
-  .greeting-corner { animation: fabric-sway 6s ease-in-out -1s infinite alternate; }
-  .silk-light-corner { animation: satin-light 7s ease-in-out -1.7s infinite alternate, fabric-sway 6s ease-in-out -1s infinite alternate; }
-
   .text-waiting { opacity: 0; }
   .text-arriving { animation: text-rise .95s cubic-bezier(.2,.65,.25,1) var(--text-delay, 0ms) backwards; }
   @keyframes text-rise {

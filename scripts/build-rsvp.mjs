@@ -15,6 +15,7 @@ const entries = await readdir(dist, { withFileTypes: true });
 const files = new Set(entries.filter(entry => entry.isFile()).map(entry => entry.name));
 files.add("assets/font-license.txt");
 files.add("assets/mulish-license.txt");
+files.add("assets/spectral-license.txt");
 const bundle = Object.create(null);
 for (const name of files) {
   const bytes = await readFile(join(dist, name));
