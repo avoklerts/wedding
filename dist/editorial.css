@@ -82,7 +82,15 @@ main h2.script em { font: inherit; }
 .guest-disclosure[open] summary { color:var(--ivory); background:transparent; }
 .guest-form { padding:1rem; margin:1.4rem 0 0; background:#30211b; }
 .guest-still-life { position:relative; isolation:isolate; width:100cqw; height:72cqw; margin:1.75rem calc(50% - 50cqw) 0; }
-.guest-candles { position:absolute; width:56%; height:auto; left:50%; transform:translateX(-50%); bottom:13.6cqw; filter:saturate(.55); }
+.guest-candles { position:absolute; width:56%; left:50%; transform:translateX(-50%); bottom:13.6cqw; }
+.guest-candles img { display:block; width:100%; height:auto; filter:saturate(.55); }
+.guest-candles::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:url("assets/silver-tapers.webp") center / 100% 100% no-repeat;
+  filter:saturate(1.16) brightness(1.05);
+  /* Follow the five candle cups so the warmer finish only reaches the metal. */
+  clip-path:polygon(0 61.5%,20% 61.5%,20% 52.5%,41% 52.5%,41% 47%,58% 47%,58% 52.5%,79% 52.5%,79% 61.5%,100% 61.5%,100% 100%,0 100%);
+}
 .guest-wave { position:absolute; inset:auto 0 0; height:34cqw; overflow:hidden; background:transparent; }
 .guest-wave::before, .guest-wave::after { right:-66.667%; }
 .farewell-wave { height:26cqw; }
