@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#392922">
+  <meta name="theme-color" content="#f7ead1">
   <meta name="description" content="Александр и Арина приглашают родных и близких на свадьбу 14 августа 2027 года.">
   <title>Александр и Арина · 14 августа 2027</title>
   <link rel="preload" href="assets/great-vibes.ttf" as="font" type="font/ttf" crossorigin>
@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="editorial.css">
   <link rel="stylesheet" href="motion.css">
   <script src="motion.js" defer></script>
+  <script src="music.js" defer></script>
 </head>
 <body>
   <div class="desktop-invitation" role="main" aria-labelledby="desktop-message">
@@ -35,15 +36,15 @@
         <time datetime="2027-08-14">14 августа 2027</time>
       </div>
       <div class="cover-wave satin-divider" aria-hidden="true"></div>
+      <a class="scroll-invitation" href="#welcome">Листайте вниз<span aria-hidden="true">↓</span></a>
     </section>
 
-    <section class="greeting" aria-labelledby="greeting-title">
+    <section class="greeting" id="welcome" tabindex="-1" aria-labelledby="greeting-title">
       <img class="chandelier" src="assets/crystal-chandelier.webp" width="920" height="1150" alt="" loading="lazy">
       <div class="invitation-card">
         <div class="card-copy">
           <h2 class="script salutation" id="greeting-title">День, о котором<br>мы мечтали</h2>
           <p>Мы выбрали друг друга.<br>А разделить радость этого дня<br>хотим с вами</p>
-          <div class="date-divider" aria-hidden="true"></div>
           <p class="date-label script">Дата свадьбы</p>
           <time class="full-date" datetime="2027-08-14">14 / 08 / 2027</time>
           <table class="calendar" aria-label="Август 2027 года, свадьба в субботу 14 августа">
@@ -60,7 +61,7 @@
       </div>
     </section>
 
-    <div class="satin-divider to-paper" aria-hidden="true"></div>
+    <div class="satin-divider to-paper venue-satin" aria-hidden="true"></div>
     <section class="venue" id="venue" aria-labelledby="venue-title">
       <h2 class="script" id="venue-title">Место проведения</h2>
       <figure class="venue-postcard">
@@ -113,8 +114,6 @@
 
       <div class="lookbook">
         <img class="guest-lineup" src="assets/guest-lineup.webp" alt="Варианты платьев и костюмов в цветах свадьбы" loading="lazy">
-        <details class="look-details">
-        <summary>Посмотреть образы ближе</summary>
         <div class="looks-track" tabindex="0" role="region" aria-label="Галерея образов для гостей">
           <img src="assets/look-taupe.webp" width="587" height="887" alt="Длинное атласное платье оттенка мокка" loading="lazy">
           <img src="assets/look-chocolate.webp" width="588" height="887" alt="Шоколадный костюм и атласное платье в тон" loading="lazy">
@@ -133,7 +132,6 @@
           <button type="button" aria-label="Костюм оттенка мокка"></button>
           <button type="button" aria-label="Шоколадное вечернее платье"></button>
         </div>
-      </details>
       </div>
 
       <div class="satin-divider to-cocoa" aria-hidden="true"></div>
@@ -195,13 +193,9 @@
           <p id="thanks-note"></p>
           <p class="thanks-signature">С любовью,<br><span class="script">Александр и Арина</span></p>
         </div>
-        <div class="guest-still-life" aria-hidden="true">
-          <img class="candelabrum" src="assets/brass-candelabrum.webp" alt="" loading="lazy">
-          <img class="guest-orchids" src="assets/ivory-orchids.webp" alt="" loading="lazy">
-        </div>
+        <img class="guest-still-life" src="assets/silver-silk-still-life.webp" width="880" height="579" alt="" loading="lazy">
       </section>
 
-      <div class="paper-transition" aria-hidden="true"></div>
       <section class="wishes" aria-labelledby="wishes-heading">
         <h2 class="script" id="wishes-heading">Детали</h2>
         <div class="wishes-sheet">
@@ -223,10 +217,7 @@
         </div>
       </section>
 
-      <div class="farewell-trim" aria-hidden="true">
-        <img src="assets/pearl-strand.webp" alt="" loading="lazy">
-        <div class="satin-divider"></div>
-      </div>
+      <img class="farewell-ribbon" src="assets/chocolate-ribbon.webp" width="1000" height="150" loading="lazy" alt="">
       <section class="farewell" aria-labelledby="farewell-heading">
         <div class="farewell-copy">
           <h2 class="script" id="farewell-heading">До встречи!</h2>
@@ -244,5 +235,13 @@
       
     </div>
   </main>
+  <audio id="invitation-music" src="assets/iris.m4a" preload="none"></audio>
+  <button class="sound-switch" type="button" aria-controls="invitation-music" aria-label="Включить Iris" aria-pressed="false" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 10h4l5-4v12l-5-4H4z"/>
+      <path class="sound-on" d="M16 9a5 5 0 0 1 0 6m2.5-8a8 8 0 0 1 0 10"/>
+      <path class="sound-off" d="m16 10 4 4m0-4-4 4"/>
+    </svg>
+  </button>
 </body>
 </html>

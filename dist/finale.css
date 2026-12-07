@@ -29,12 +29,12 @@
   margin-top: .2rem;
   padding: .5rem .3rem;
   border: 0;
-  border-bottom: 1px solid var(--vanilla);
+  border-bottom: 1px solid var(--ink);
   border-radius: 0;
   background: transparent;
-  color: var(--vanilla);
+  color: var(--ink);
 }
-.guest-form input::placeholder { color: var(--vanilla); }
+.guest-form input::placeholder { color: var(--ink); }
 .guest-form fieldset { margin: 7cqw 0 4cqw; padding: 0; border: 0; }
 .guest-form legend { padding: 0; margin-bottom: .35rem; }
 .guest-form fieldset label { display: flex; align-items: center; gap: .55rem; min-height: 44px; cursor: pointer; }
@@ -46,24 +46,24 @@
     appearance: none;
     display: grid;
     place-content: center;
-    border: 1px solid var(--vanilla);
+    border: 1px solid var(--ink);
     border-radius: .2rem;
     background: transparent;
   }
   .guest-form input[type="radio"] { border-radius: 50%; }
-  .guest-form input:is([type="radio"], [type="checkbox"]):checked { background: var(--vanilla); }
+  .guest-form input:is([type="radio"], [type="checkbox"]):checked { background: var(--ink); }
   .guest-form input[type="radio"]:checked::after {
     content: "";
     width: .5rem;
     height: .5rem;
     border-radius: 50%;
-    background: var(--chocolate);
+    background: var(--paper);
   }
   .guest-form input[type="checkbox"]:checked::after {
     content: "";
     width: .30rem;
     height: .58rem;
-    border: solid var(--chocolate);
+    border: solid var(--paper);
     border-width: 0 2px 2px 0;
     transform: translateY(-1px) rotate(45deg);
   }
@@ -71,7 +71,7 @@
 .guest-form .form-hint { margin: 0 0 .45rem; font-size: .95rem; }
 .guest-form button { display: flex; width: 100%; margin-top: 1.4rem; }
 .guest-form button:disabled { opacity: .7; cursor: default; }
-.guest-form :focus-visible { outline: 2px solid var(--vanilla); outline-offset: 3px; }
+.guest-form :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .guest-form .form-message { margin: 0; text-align: center; }
 .guest-form .form-message:not(:empty) { margin-top: 1rem; }
 .farewell { position: relative; isolation: isolate; overflow: hidden; padding: 15cqw 7% 11cqw; border-top: 1px solid #e8dcc74d; }

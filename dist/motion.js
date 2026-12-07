@@ -37,10 +37,41 @@ if ("IntersectionObserver" in window) {
   }, { threshold: .2 });
   const copy = document.querySelectorAll([
     "main h2", ".wishes h3", ".card-copy > p", ".venue-name", ".venue address", ".timeline li > div",
-    ".guest-still-life", ".couple-pair img", ".dress-code > p", ".wishes-sheet p", ".guest-intro p", ".farewell-copy > p", ".closing-note"
+    ".guest-still-life", ".couple-pair img", ".dress-code > p", ".wishes-sheet p", ".guest-intro p", ".farewell-copy > p", ".closing-note",
+    ".calendar", ".full-date", ".swatches", ".guest-lineup", ".wish-note img", ".farewell-ribbon"
   ].join(", "));
   for (const element of copy) {
     element.classList.add("text-waiting");
     textObserver.observe(element);
   }
 }
+
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const scrollHint = document.querySelector(".scroll-invitation");
+scrollHint.addEventListener("click", event => {
+  event.preventDefault();
+  const welcome = document.getElementById("welcome");
+  welcome.focus({ preventScroll: true });
+  welcome.scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth", block: "start" });
+});
+
+const silkPanels = document.querySelectorAll(".satin-divider");
+let frame = 0;
+function drawSilk() {
+  frame = 0;
+  for (const panel of silkPanels) {
+    const rect = panel.getBoundingClientRect();
+    const progress = panel.classList.contains("cover-wave")
+      ? window.scrollY / (innerHeight * .24)
+      : (innerHeight - rect.top) / (rect.height + innerHeight * .14);
+    panel.style.setProperty("--silk-progress", Math.min(1, Math.max(0, progress)).toFixed(3));
+  }
+}
+function scheduleSilk() {
+  if (!frame && !reducedMotion.matches) frame = requestAnimationFrame(drawSilk);
+}
+window.addEventListener("scroll", scheduleSilk, { passive: true });
+window.addEventListener("resize", scheduleSilk);
+window.addEventListener("pageshow", scheduleSilk);
+reducedMotion.addEventListener("change", scheduleSilk);
+scheduleSilk();

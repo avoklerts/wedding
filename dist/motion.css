@@ -1,4 +1,9 @@
 @media screen and (prefers-reduced-motion: no-preference) {
+  .satin-divider::after {
+    opacity:calc(.22 + .78 * var(--silk-progress,1));
+  }
+  .scroll-invitation span { animation:scroll-cue 2.8s ease-in-out infinite; }
+  @keyframes scroll-cue { 50% { translate:0 3px; } }
   .cover-heading h1, .desktop-names { animation: text-rise 1.15s ease-out backwards; }
   .cover-heading time, .desktop-letter time { animation: text-rise .85s ease-out .18s backwards; }
   #desktop-message { animation: text-rise .9s ease-out .32s backwards; }
