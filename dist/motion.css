@@ -1,9 +1,5 @@
 @media screen and (prefers-reduced-motion: no-preference) {
   .cover { --settle: cubic-bezier(.22, .68, .18, 1); }
-  .drape-panel {
-    animation: part-curtains 1.65s var(--settle) backwards, fabric-sway 5.5s ease-in-out infinite alternate;
-  }
-  .drape-panel-right { --sway: .65deg; animation-delay: 0s, -2.6s; }
   .names, .portrait, .wedding-date {
     animation: invitation-appear 1.05s var(--settle) backwards;
   }
@@ -16,7 +12,6 @@
   }
   .cover.cover-unsealed .wedding-date { animation-delay: .43s; }
   @keyframes ink-appear { from { opacity: 0; } to { opacity: 1; } }
-  .cover-unsealed .drape-panel { animation-duration: 0s, 5.5s; }
 
   .silk-light {
     position: absolute;
@@ -27,13 +22,7 @@
     mix-blend-mode: soft-light;
     animation: satin-light 7s ease-in-out infinite alternate;
   }
-  .silk-light-left, .silk-light-corner { --silk-mask: url("assets/silk-left.webp"); left: 0; }
-  .drape-panel .silk-light { inset: 0; z-index: 1; }
-  .silk-light-right {
-    --silk-mask: url("assets/rose-in-satin.webp");
-    animation-delay: -3.2s;
-  }
-  .silk-light-corner { bottom: -3cqw; width: 34%; height: 42%; animation-delay: -1.7s; }
+  .silk-light-corner { --silk-mask: url("assets/silk-left.webp"); left: 0; bottom: -3cqw; width: 34%; height: 42%; }
   @keyframes satin-light { to { background-position: 0% 0; } }
   @keyframes fabric-sway {
     from { rotate: 0deg; scale: 1; }
@@ -68,10 +57,6 @@
   @keyframes date-ink {
     0%, 40% { color: var(--ink); }
     78%, 100% { color: #fff8e4; }
-  }
-  @keyframes part-curtains {
-    from { transform: scaleX(1.65); }
-    to { transform: scaleX(1); }
   }
   @keyframes invitation-appear {
     from { opacity: 0; translate: 0 .65rem; }

@@ -46,26 +46,13 @@ h1, h2, p { margin: 0; }
   font-weight: 400;
 }
 .cover {
-  isolation: isolate;
+  display: grid;
+  align-content: center;
   position: relative;
-  padding: 34cqw 0 12cqw;
-}
-.drape-panel {
-  pointer-events: none;
-  position: absolute;
-  top: 0;
-  z-index: -1;
-}
-.drape-panel-left { left: 0; width: 31%; height: 76%; transform-origin: left top; }
-.drape-panel-right { right: 0; width: 37%; aspect-ratio: 550 / 2100; transform-origin: right top; }
-.drape { display: block; width: 100%; height: 100%; filter: var(--silk-tone); }
-.drape-panel-right::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url("assets/rose-in-satin.webp") top / 100% auto no-repeat;
-  mask-image: linear-gradient(black 11%, transparent 25%);
-  pointer-events: none;
+  z-index: 1;
+  min-height: 100svh;
+  padding: 11cqw 0 7cqw;
+  background: var(--cocoa);
 }
 .cover-inner { display: grid; justify-items: center; }
 .names {
@@ -78,7 +65,7 @@ h1, h2, p { margin: 0; }
 .names span:last-child { transform: translateX(.41em); }
 .portrait {
   display: block;
-  width: 72%;
+  width: 88%;
   height: auto;
   border-radius: 50% 50% 0 0 / 34% 34% 0 0;
   mask-image: linear-gradient(to bottom, black 68%, #000e 78%, #0007 90%, transparent);
