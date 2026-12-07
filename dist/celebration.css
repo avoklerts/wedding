@@ -11,15 +11,8 @@
   border: 1px solid #aa9280; outline: 1px solid #cfbda8; outline-offset: 3px;
 }
 .timeline { list-style: none; padding: 0; margin: 1.3rem auto 0; position: relative; }
-.timeline::before { content: ""; position: absolute; inset: .6rem auto .7rem 50%; border-left: 1px solid #b5a28d; }
 .timeline li { position: relative; width: 50%; padding-inline: .65rem; }
 .timeline li:nth-child(even) { margin-left: 50%; }
-.timeline li::after {
-  content: ""; position: absolute; width: .43rem; aspect-ratio: 1; border-radius: 50%;
-  right: 0; top: .65rem; transform: translateX(50%);
-  background: radial-gradient(circle at 30% 25%, #fffef4, #c2aa90 75%); outline: 1px solid #b59c8478;
-}
-.timeline li:nth-child(even)::after { right: 100%; }
 .timeline time { display: block; font: 400 clamp(1.45rem,6.6cqw,1.9rem)/1.1 var(--title-font); font-variant-numeric: lining-nums tabular-nums; }
 .timeline li span { display: block; margin-top: .18rem; font: 400 1rem/1.26 var(--body-font); }
 .timeline li + li { margin-top: .2rem; }

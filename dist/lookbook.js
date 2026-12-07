@@ -36,3 +36,11 @@ track.addEventListener("keydown", event => {
 });
 selectLook(current);
 updateSelection();
+
+const lookDetails = track.closest("details");
+lookDetails.addEventListener("toggle", () => {
+  if (lookDetails.open) {
+    selectLook(current);
+    updateSelection();
+  }
+});
