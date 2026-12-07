@@ -5,8 +5,8 @@
 }
 main { background: var(--paper); color: var(--ink); --hairline: color-mix(in srgb, var(--mocha) 62%, transparent); }
 main h2.script, main h2.script:has(em) {
-  font: 400 clamp(1.95rem, 8.6cqw, 2.7rem)/1.07 var(--title-font);
-  color: var(--chocolate); text-transform: uppercase; letter-spacing: -.055em;
+  font: 400 clamp(2.7rem,12.5cqw,3.8rem)/1.08 var(--script-font);
+  color: var(--chocolate); text-transform: none; letter-spacing: 0;
 }
 main h2.script em, .salutation span { font: inherit; letter-spacing: inherit; }
 .venue h2 em, .lookbook h2 em { display: inline; margin: 0; }
@@ -27,32 +27,44 @@ main h2.script em, .salutation span { font: inherit; letter-spacing: inherit; }
   background: linear-gradient(180deg,#f7eedfb3,transparent 36%,transparent 58%,#30221ed9 98%);
 }
 .envelope-stage .dateline { color: var(--cocoa); border-color: #79513e75; }
-.envelope-stage .display-names {
-  inset: 4.7rem 6% auto; text-align: left; text-shadow: none; color: var(--cocoa);
-  font: 400 clamp(2.3rem,13.7cqw,4rem)/1.05 var(--title-font);
-  letter-spacing: -.065em; text-transform: uppercase;
-}
-.envelope-stage .display-names span { text-align: right; margin-left: 0; }
-.envelope-stage .display-names i {
-  font: 400 .75em/1 var(--script-font); text-transform: lowercase; letter-spacing: 0;
+.opening-title { position: absolute; inset: 12% 4% auto; color: var(--cocoa); }
+.opening-title p { font: 400 clamp(3.2rem,18cqw,5.25rem)/1 var(--script-font); }
+.opening-title h2 { margin-top: .3rem; font: 400 clamp(1.16rem,5cqw,1.4rem)/1.2 var(--title-font); }
+.cover-spread::after {
+  content: ""; position: absolute; inset: auto 0 0; height: 18%; z-index: -1;
+  background: url("assets/chocolate-drape.webp") center top / 100% 74% no-repeat,
+    radial-gradient(ellipse 66% 91% at 50% -23%, transparent 98%, var(--cocoa) 100%);
+  pointer-events: none;
 }
 .pearl-entry { position: relative; }
 .desktop-letter { color: var(--chocolate); }
-.greeting { padding-block: 15cqw 6cqw; }
+.greeting { padding-block: 0 7cqw; background: var(--cocoa); color: var(--vanilla); }
+.greeting h2.script, .guest-section h2.script, .farewell h2.script { color: var(--vanilla); }
+.greeting .chandelier { width: 30%; margin: 0 auto 9cqw; }
+.calendar { width: min(94%, 21rem); font-variant-numeric: tabular-nums; }
+.calendar td { height: 2rem; }
+.calendar .heart::before { background: #865f4c; }
+.satin-divider {
+  height: clamp(72px, 26cqw, 112px);
+  background: url("assets/chocolate-drape.webp") center / 100% 100% no-repeat,
+    radial-gradient(ellipse 66% 120% at 50% -41%, var(--upper) 99%, transparent 100%), var(--lower);
+}
+.to-paper { --upper: var(--cocoa); --lower: var(--paper); }
+.to-cocoa { --upper: var(--paper); --lower: var(--cocoa); }
 .monogram {
   display: block; position: relative; width: 4.65rem; height: 5.2rem; margin: 2rem auto;
-  border: 1px solid var(--mocha); border-radius: 50%; color: var(--olive);
+  border: 1px solid var(--mocha); border-radius: 50%; color: var(--vanilla);
   font: 400 2.6rem/4.95rem var(--title-font); letter-spacing: -.2em; padding-right: .18em;
 }
 .monogram i { font: 400 .95em/1 var(--script-font); }
 .venue { padding: 9cqw 0 10cqw; }
-.venue-illustration { width: 100%; margin: 6cqw auto; background-color: var(--cocoa); }
+.venue-illustration { width: 58%; aspect-ratio: 1; height: auto; margin: 5cqw auto; padding: 3%; border-radius: 50%; object-fit: contain; background: var(--cocoa); }
 .venue address { padding-inline: 5%; }
 .map-link, .guest-disclosure summary, .guest-form button {
   color: var(--paper); background: var(--chocolate); border: 1px solid var(--chocolate);
 }
 .map-link:hover, .guest-form button:hover, .guest-disclosure summary:hover { background: #62473b; }
-.plan-sheet h2.script, .wishes h2.script { color: var(--paper); }
+.plan-sheet h2.script { color: var(--chocolate); }
 .dress-code { padding-top: 9cqw; }
 .chandelier { width: 22%; }
 .lookbook h2 { text-align: center; }
@@ -60,18 +72,19 @@ main h2.script em, .salutation span { font: inherit; letter-spacing: inherit; }
 .looks-nav button[aria-pressed="true"]::before { background: var(--olive); border-color: var(--olive); }
 .looks-nav button[aria-pressed="true"]::after { background: var(--paper); }
 .looks-nav button:focus-visible, .looks-track:focus-visible { outline-color: var(--chocolate); }
-.wishes {
-  color: var(--paper); text-align: center;
-  background: linear-gradient(#30221ed4,#312119df), url("assets/garden-supper.webp") 70% 80% / cover no-repeat;
-}
-.wishes h3 { border-color: #d3c9b660; font-size: 1.45rem; }
+.wishes { color: var(--ink); text-align: center; padding-top: 6cqw; }
+.wishes h3 { border-color: var(--hairline); font-size: 1.45rem; }
+.guest-section, .farewell { color: var(--vanilla); background: var(--cocoa); }
+.guest-section { padding-top: 15cqw; }
 .guest-disclosure { margin-top: 1.6rem; }
 .guest-disclosure summary {
   display: inline-flex; min-height: 48px; align-items: center; padding: .65rem 1.6rem; cursor: pointer;
 }
 .guest-disclosure summary::-webkit-details-marker { display: none; }
-.guest-disclosure[open] summary { background: transparent; color: var(--chocolate); }
-.guest-disclosure summary:focus-visible { outline: 2px solid var(--chocolate); outline-offset: 3px; }
+.guest-disclosure summary { background: var(--paper); color: var(--cocoa); border-color: var(--paper); }
+.guest-disclosure summary:hover { background: #dfcdb9; }
+.guest-disclosure[open] summary { background: transparent; color: var(--vanilla); }
+.guest-disclosure summary:focus-visible { outline: 2px solid var(--vanilla); outline-offset: 3px; }
 .guest-form { color: var(--vanilla); background: var(--cocoa); padding: 1rem; margin: 1.4rem 0 0; }
 .guest-form button { background: var(--vanilla); color: var(--chocolate); }
 .guest-form button:hover { background: #e4d7c6; }
