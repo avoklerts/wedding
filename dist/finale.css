@@ -108,14 +108,12 @@
 .guest-form :focus-visible { outline: 2px solid var(--vanilla); outline-offset: 3px; }
 .guest-form .form-message { margin: 0; text-align: center; }
 .guest-form .form-message:not(:empty) { margin-top: 1rem; }
-.farewell { position: relative; aspect-ratio: 1 / 2; overflow: clip; color: var(--ink); }
+.farewell { position: relative; overflow: clip; color: var(--ink); }
 .envelope {
   display: block;
   width: 105%;
   max-width: none;
-  height: 100%;
-  object-fit: cover;
-  object-position: left 25%;
+  height: auto;
   mask-image: linear-gradient(to bottom, transparent, black 5%);
 }
 .farewell-copy { position: absolute; inset: 53% 8% auto; transform: translateY(-50%); text-align: center; }
@@ -124,7 +122,7 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   margin: 7cqw 0 0;
-  font: normal 1rem/1.1 Arial, sans-serif;
+  font: normal 1rem/1.1 var(--body-font);
   font-variant-numeric: tabular-nums;
 }
 .countdown[hidden] { display: none; }

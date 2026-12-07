@@ -100,7 +100,7 @@
 .timeline li > div { padding: .55rem 0 .55rem 4cqw; }
 .timeline time {
   display: block;
-  font: 400 max(1.65rem, 7.3cqw)/1 "Great Vibes", Georgia, serif;
+  font: 400 max(1.65rem, 7.3cqw)/1 "Great Vibes", cursive;
 }
 .timeline li > div span { display: block; font-size: max(1rem, 3.8cqw); line-height: 1.2; }
 .event-seal {
