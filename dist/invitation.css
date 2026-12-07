@@ -77,23 +77,15 @@ h1, h2, p { margin: 0; }
 .names span:first-child { transform: translateX(-.32em); }
 .names span:last-child { transform: translateX(.41em); }
 .portrait {
-  position: relative;
-  width: 65%;
-  aspect-ratio: 192 / 283;
-  filter: drop-shadow(0 .3rem .28rem #23180d60);
+  display: block;
+  width: 72%;
+  height: auto;
+  border-radius: 50% 50% 0 0 / 34% 34% 0 0;
+  mask-image: linear-gradient(to bottom, black 68%, #000e 78%, #0007 90%, transparent);
 }
-.portrait-photo {
-  position: absolute;
-  inset: 11.9% auto auto 5.2%;
-  width: 89.6%;
-  height: 78.8%;
-  border-radius: 50%;
-  object-fit: cover;
-}
-.portrait-frame, .card-paper { display: block; width: 100%; height: auto; }
-.portrait-frame { position: absolute; inset: 0; height: 100%; filter: url(#vanilla-relief); }
+.card-paper { display: block; width: 100%; height: auto; }
 .wedding-date {
-  margin-top: 9cqw;
+  margin-top: 4cqw;
   font-family: "Great Vibes", Georgia, serif;
   font-size: 8.3cqw;
   line-height: 1;
