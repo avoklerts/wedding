@@ -47,13 +47,6 @@ if ("IntersectionObserver" in window) {
 }
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const scrollHint = document.querySelector(".scroll-invitation");
-scrollHint.addEventListener("click", event => {
-  event.preventDefault();
-  const welcome = document.getElementById("welcome");
-  welcome.focus({ preventScroll: true });
-  welcome.scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth", block: "start" });
-});
 
 const silkPanels = document.querySelectorAll(".satin-divider");
 let frame = 0;

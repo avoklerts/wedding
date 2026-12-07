@@ -6,7 +6,7 @@
   --mocha: #a48b79;
   --wave-edge: polygon(0 37%, 5% 49%, 10% 60%, 15% 70%, 20% 75%, 25% 78%, 30% 79%, 35% 78%, 40% 75%, 45% 71%, 50% 66%, 55% 61%, 60% 55%, 65% 50%, 70% 44%, 75% 40%, 80% 36%, 85% 35%, 90% 36%, 95% 40%, 100% 47%,100% 100%,0 100%);
 }
-body { background: var(--paper); color:var(--ink); }
+body { background: var(--field); }
 main { background: var(--paper); color: var(--ink); }
 main h2.script, main h2.script:has(em) {
   font: 400 clamp(2.45rem,11.3cqw,3.55rem)/1.07 var(--script-font); color: inherit; letter-spacing: 0;
@@ -22,12 +22,13 @@ main h2.script em { font: inherit; }
 .satin-divider::before, .satin-divider::after { content: ""; position: absolute; inset: 0; }
 .satin-divider::before { bottom: -1px; background: var(--lower); clip-path: var(--wave-edge); }
 .satin-divider::after { background: url("assets/olive-satin.webp") center / 100% 100% no-repeat; filter: grayscale(1) sepia(.82) saturate(1.7) hue-rotate(339deg) brightness(.77); }
-.cover-wave { position:absolute; inset:auto 0 0; z-index:1; --lower:var(--paper); transform: scaleX(-1); }
+.cover-wave { position:absolute; inset:auto 0 0; z-index:1; --lower:var(--field); transform: scaleX(-1); }
 .day-plan + .satin-divider { height:21cqw; transform:scaleX(-1); }
 .day-plan + .satin-divider::before, .day-plan + .satin-divider::after { left:-16%; right:-4%; }
-.to-paper, .to-cocoa { --upper:var(--paper); --lower:var(--paper); }
+.to-paper { --upper: var(--field); --lower: var(--paper); }
+.to-cocoa { --upper: var(--paper); --lower: var(--field); }
 
-.greeting, .guest-section, .farewell, .day-plan { background:var(--paper); color:var(--ink); }
+.greeting, .guest-section, .farewell, .day-plan { background: var(--field); color: var(--ivory); }
 .greeting { padding: 0 8% 7cqw; }
 .greeting .chandelier { display: block; position: relative; z-index: 1; width: min(74%, 17.5rem); margin: -4cqw auto 0; }
 .invitation-card { padding-top: 6cqw; }
@@ -37,8 +38,8 @@ main h2.script em { font: inherit; }
 .calendar { width: 100%; margin-top: .9rem; font-variant-numeric: tabular-nums; }
 .calendar caption { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 .calendar td { height: 1.8rem; }
-.calendar .heart { color:var(--ivory); }
-.calendar .heart::before { background:var(--field); }
+.calendar .heart { color:var(--field); }
+.calendar .heart::before { background:var(--ivory); }
 .venue { padding: 8cqw 6% 11cqw; text-align:center; background:var(--paper); }
 .venue-postcard { margin: 6cqw 0 0; }
 .venue-illustration { display:block; width:100%; height:auto; margin:0; filter:invert(1) sepia(.75) brightness(1.25); }
@@ -79,10 +80,10 @@ main h2.script em { font: inherit; }
 .looks-nav button[aria-pressed="true"]::after { background:var(--paper); }
 .guest-section { padding:9cqw 7% 0; }
 .guest-disclosure { margin-top:1.5rem; }
-.guest-disclosure summary { display:inline-flex; cursor:pointer; padding:.7rem 2rem; border:1px solid var(--field); border-radius:.45rem; align-items:center; min-height:48px; color:var(--ivory); background:var(--field); }
+.guest-disclosure summary { display:inline-flex; cursor:pointer; padding:.7rem 2rem; border:1px solid var(--ivory); border-radius:.45rem; align-items:center; min-height:48px; color:var(--field); background:var(--ivory); }
 .guest-disclosure summary::-webkit-details-marker { display:none; }
-.guest-disclosure[open] summary { color:var(--ink); background:transparent; }
-.guest-form { padding:1rem; margin:1.4rem 0 0; background:var(--paper); border:1px solid var(--hairline); }
+.guest-disclosure[open] summary { color:var(--ivory); background:transparent; }
+.guest-form { padding:1rem; margin:1.4rem 0 0; background:#30211b; }
 .guest-still-life { display:block; width:min(100%, 22rem); height:auto; margin:1.75rem auto .8rem; }
 .wishes { padding:9cqw 8% 5cqw; color:var(--ink); }
 .wishes h2 { margin:0 0 7cqw; text-align:center; }
@@ -98,20 +99,13 @@ main h2.script em { font: inherit; }
 .farewell .countdown { margin:5cqw auto; max-width:18rem; }
 .farewell .countdown span { font-size:1.55rem; }
 .farewell .signature { font:400 1.7rem/1.1 var(--script-font); }
-.farewell .closing-note { color:var(--ink); margin:1.4rem auto 1.65rem; max-width:32ch; padding:0; font:400 1.05rem/1.5 var(--body-font); }
+.farewell .closing-note { color:var(--ivory); margin:1.4rem auto 1.65rem; max-width:32ch; padding:0; font:400 1.05rem/1.5 var(--body-font); }
 
 .venue-satin { height:21cqw; overflow:hidden; }
 .venue-satin::after {
   inset:-1cqw 39% 0 -18%; transform:rotate(-7deg);
   mask-image:linear-gradient(to right,#000 63%,transparent 99%);
 }
-.scroll-invitation {
-  position:absolute; z-index:2; bottom:max(1rem,3cqw,calc(100% - 100svh + 1rem)); left:50%; transform:translateX(-50%);
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  min-height:44px; padding:.28rem .95rem; border-radius:1.2rem;
-  color:var(--ivory); background:#392922df; text-decoration:none; white-space:nowrap; font:500 .9rem/1.2 var(--body-font);
-}
-.scroll-invitation span { font-size:1.05rem; line-height:1; }
 .sound-switch:not([hidden]) {
   display:grid; place-items:center; position:fixed; z-index:8;
   bottom:max(.8rem,env(safe-area-inset-bottom)); right:max(.7rem,calc((100vw - 430px)/2 + .7rem),env(safe-area-inset-right));
@@ -120,7 +114,7 @@ main h2.script em { font: inherit; }
 }
 .sound-switch svg { width:21px; height:21px; }
 .sound-switch[aria-pressed="false"] .sound-on, .sound-switch[aria-pressed="true"] .sound-off { display:none; }
-.sound-switch:focus-visible, .scroll-invitation:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.sound-switch:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
 
 html:has(.ribbon-intro[open]) { overflow:hidden; }
 .ribbon-intro {
