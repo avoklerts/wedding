@@ -5,11 +5,11 @@
   position: relative; isolation: isolate; overflow: hidden;
   border-radius: 50% 50% 0 0 / 5rem 5rem 0 0;
   padding: clamp(4.5rem, 19cqw, 5.3rem) 5% 3rem;
-  color: #fffaf0; background: #302921;
+  color: var(--paper); background: var(--cocoa);
 }
 .plan-sheet::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(180deg, #17171175, #17151090 50%, #18150eb8),
+  background: linear-gradient(180deg, #31221b70, #34211b96 50%, #302019b8),
     url("assets/garden-supper.webp") center 66% / cover no-repeat;
 }
 .timeline { list-style: none; padding: 0; margin: 1.8rem auto 0; }
@@ -22,7 +22,7 @@
 .swatches { display: flex; padding: 0; list-style: none; margin: 7cqw auto; gap: .3rem; }
 .swatches li { flex: 1; height: clamp(42px,12cqw,58px); background: var(--swatch); }
 .sand { --swatch: #d7c2a5; }
-.mocha { --swatch: #ae9387; }
+.mocha { --swatch: var(--mocha); }
 .cocoa { --swatch: #79513e; }
 .olive { --swatch: #757650; }
 .lookbook { padding: 11cqw 0 12cqw; }
