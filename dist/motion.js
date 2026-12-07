@@ -1,18 +1,27 @@
 if ("IntersectionObserver" in window) {
-  const illustrations = document.querySelectorAll(".venue-illustration, .chandelier, .shelter-mark, .child-mark");
+  const targets = document.querySelectorAll(".venue-illustration, .shelter-mark, .child-mark, .heart");
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
-      const image = entry.target;
-      observer.unobserve(image);
+      const target = entry.target;
+      if (target.matches(".heart")) {
+        if (entry.intersectionRatio < .9) continue;
+        observer.unobserve(target);
+        target.classList.replace("heart-waiting", "heart-arriving");
+        continue;
+      }
+      observer.unobserve(target);
       const reveal = () => {
         if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-          image.classList.add("illustration-arriving");
+          target.classList.add("illustration-arriving");
         }
       };
-      if (image.complete) reveal();
-      else image.addEventListener("load", reveal, { once: true });
+      if (target.complete) reveal();
+      else target.addEventListener("load", reveal, { once: true });
     }
-  }, { threshold: .12 });
-  for (const image of illustrations) observer.observe(image);
+  }, { threshold: [.12, .9] });
+  for (const target of targets) {
+    if (target.matches(".heart")) target.classList.add("heart-waiting");
+    observer.observe(target);
+  }
 }

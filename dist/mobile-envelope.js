@@ -25,6 +25,9 @@
     if (opening) return;
     opening = true;
     opened = true;
+    // Settle the underlying page while the closed envelope still covers it.
+    window.scrollTo({ top: 0, behavior: "instant" });
+    document.querySelector(".cover").classList.add("cover-unsealed");
     if (withMusic && music.hasAttribute("src")) {
       musicControl.hidden = false;
       playMusic();
@@ -48,7 +51,6 @@
     }
     if (envelope.open) envelope.close();
     if (!desktop.matches && !location.hash) {
-      window.scrollTo(0, 0);
       document.getElementById("couple-names").focus({ preventScroll: true });
     }
   }

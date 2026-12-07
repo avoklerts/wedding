@@ -74,7 +74,7 @@
   display: grid;
   grid-template-columns: 35% 65%;
   align-items: center;
-  min-height: 24cqw;
+  min-height: max(4.05rem, 17cqw);
 }
 .timeline li::before {
   content: "";
@@ -97,18 +97,18 @@
   transform: translate(-40%, -50%);
   background: var(--chocolate);
 }
-.timeline li > div { padding-left: 4cqw; }
+.timeline li > div { padding: .55rem 0 .55rem 4cqw; }
 .timeline time {
   display: block;
-  font: 400 max(1.7rem, 8.5cqw)/1 "Great Vibes", Georgia, serif;
+  font: 400 max(1.65rem, 7.3cqw)/1 "Great Vibes", Georgia, serif;
 }
-.timeline li > div span { display: block; font-size: max(.88rem, 3.55cqw); text-transform: uppercase; }
+.timeline li > div span { display: block; font-size: max(1rem, 3.8cqw); line-height: 1.2; }
 .event-seal {
   display: grid;
   place-items: center;
   justify-self: center;
   color: #6a5641;
-  width: 14.5cqw;
+  width: 11cqw;
   aspect-ratio: 1;
   border: 3px double #96876d;
   outline: 1px dashed #aa987b;

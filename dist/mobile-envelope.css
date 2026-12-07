@@ -16,6 +16,7 @@
 
 .mobile-envelope::backdrop { background: transparent; }
 html:has(.mobile-envelope[open]) { overflow: hidden; }
+html { scrollbar-gutter: stable; }
 
 .envelope-stage {
   position: relative;
