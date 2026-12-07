@@ -16,6 +16,7 @@
   }
 
   function playMusic() {
+    if (document.hidden) return;
     music.play().catch(() => {
       musicControl.textContent = "Включить музыку";
     });
@@ -69,6 +70,10 @@
     openInvitation(false);
   });
   desktop.addEventListener("change", syncEnvelope);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) music.pause();
+  });
+  window.addEventListener("pagehide", () => music.pause());
   window.addEventListener("hashchange", syncEnvelope);
   syncEnvelope();
 })();
