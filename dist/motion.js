@@ -64,14 +64,14 @@ if ("IntersectionObserver" in window) {
       .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
     visible.forEach(({ target }, index) => {
       textObserver.unobserve(target);
-      target.style.setProperty("--text-delay", Math.min(index * 115, 460) + "ms");
+      target.style.setProperty("--text-delay", Math.min(index * 85, 340) + "ms");
       target.classList.replace("text-waiting", "text-arriving");
     });
-  }, { threshold: .2 });
+  }, { rootMargin: "0px 0px -24px 0px", threshold: .1 });
   const copy = document.querySelectorAll([
-    "main h2", ".wishes h3", ".card-copy > p", ".venue-name", ".venue address", ".timeline li > div",
+    "main h2", ".wishes h3", ".card-copy > p", ".venue-name", ".venue address", ".map-link", ".timeline li",
     ".couple-pair img", ".dress-code > p", ".wishes-sheet p", ".guest-intro p", ".farewell-copy > p", ".closing-note",
-    ".calendar", ".full-date", ".swatches", ".guest-lineup", ".wish-note img"
+    ".calendar", ".full-date", ".swatches", ".guest-lineup", ".wish-note img", ".guest-disclosure summary", ".countdown"
   ].join(", "));
   for (const element of copy) {
     element.classList.add("text-waiting");

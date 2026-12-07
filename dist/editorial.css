@@ -12,7 +12,7 @@ main h2.script, main h2.script:has(em) {
   font: 400 clamp(2.45rem,11.3cqw,3.55rem)/1.07 var(--script-font); color: inherit; letter-spacing: 0;
 }
 main h2.script em { font: inherit; }
-.cover { isolation: isolate; height: 184cqw; background: var(--field); }
+.cover { isolation: isolate; overflow:clip; height:max(100svh,148cqw); background: var(--field); }
 .cover-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 63% 63%; }
 .cover::before { content:""; position:absolute; z-index:1; inset:0; pointer-events:none; background:linear-gradient(to bottom,#fbf3e7e0,transparent 45%); }
 .cover-heading { position: absolute; z-index: 1; inset: 5.5% 5% auto; color: var(--ink); }
@@ -114,37 +114,29 @@ main h2.script em { font: inherit; }
 .sound-switch:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
 
 
-html:has(.record-intro[open]) { overflow:hidden; }
-.record-intro {
-  position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none;
-  margin:0; padding:0; border:0; color:var(--paper); overflow:auto;
-  background:radial-gradient(ellipse at 32% 28%,#51382b,var(--field) 65%,#30211c);
+html:has(.photo-intro[open]) { overflow:hidden; }
+.photo-intro {
+  position:fixed; inset:0; width:min(100%,430px); height:100%; max-width:none; max-height:none;
+  margin:0 auto; padding:0; border:0; background:transparent; color:var(--ink);
 }
-.record-intro::backdrop { background:transparent; }
-.record-intro[open] { display:grid; place-items:center; }
-.record-scene { width:min(90%,29rem); text-align:center; padding:1.4rem 0; }
-#record-heading { margin:0 0 clamp(1.25rem,6svh,3.8rem); font:500 .7rem/1.5 var(--body-font); letter-spacing:.19em; text-transform:uppercase; }
-#record-heading:focus, #couple-names:focus { outline:none; }
-.record-open { display:grid; justify-items:center; align-items:center; gap:clamp(.65rem,2.7svh,1.9rem); width:100%; padding:0; border:0; color:inherit; background:none; cursor:pointer; font:inherit; }
-.record-disc { display:block; position:relative; container-type:inline-size; width:min(100%,52svh); border-radius:50%; filter:drop-shadow(0 8px 10px #21150e88); }
-.record-disc img { display:block; width:100%; height:auto; }
-.record-names, .record-date { display:block; position:absolute; left:25%; right:25%; color:var(--ink); }
-.record-names { bottom:53%; font-size:7.8cqw; line-height:.92; }
-.record-date { top:54%; font:400 3.65cqw/1.2 var(--title-font); white-space:nowrap; }
-.record-caption, .record-caption span { display:block; }
-.record-title { font:400 clamp(2.4rem,7svh,3.6rem)/1.05 var(--script-font); }
-.record-artist { margin-top:.15rem; font-size:.72rem; letter-spacing:.13em; }
-.record-hint { margin-top:clamp(1rem,3.8svh,2.25rem); color:#e4d1bb; font-size:.86rem; line-height:1.45; }
-.record-open:focus-visible { outline:2px solid var(--paper); outline-offset:6px; border-radius:.3rem; }
-@media (orientation:landscape) and (max-height:520px) {
-  .record-scene { width:min(88%,43rem); padding:.75rem 0; }
-  #record-heading { margin-bottom:.65rem; }
-  .record-open { grid-template-columns:1fr 1fr; gap:1rem; }
-  .record-disc { width:min(100%,69svh); }
+.photo-intro::backdrop { background:transparent; }
+.photo-open {
+  display:flex; align-items:flex-end; justify-content:center; width:100%; height:100%;
+  padding:0 1rem max(1.7rem,5svh,env(safe-area-inset-bottom)); border:0;
+  background:transparent; font:inherit; color:inherit; cursor:pointer;
 }
+.photo-action {
+  display:inline-grid; place-items:center; min-height:46px; padding:.7rem 1.65rem;
+  background:var(--paper); border:1px solid #6e503d; border-radius:2rem;
+  box-shadow:0 2px 12px #291b1440; font-size:.94rem;
+}
+.photo-open:focus { outline:none; }
+.photo-open:focus-visible .photo-action { outline:2px solid var(--ink); outline-offset:3px; }
+#couple-names:focus { outline:none; }
+.cover-photo { transform-origin:58% 60%; }
+.invitation-opened .cover-photo { transform:scale(1.075); }
 @media (prefers-reduced-motion:no-preference) {
-  .record-intro.is-playing .record-disc { animation:record-spin 1s cubic-bezier(.5,0,.84,.65) both; }
-  .record-intro.is-playing { animation:record-reveal 1s ease-in both; }
-  @keyframes record-spin { to { transform:rotate(155deg); } }
-  @keyframes record-reveal { 0%,48% { opacity:1; } 100% { opacity:0; } }
+  .cover-photo { transition:transform 1s cubic-bezier(.22,.61,.36,1); }
+  .photo-action { transition:opacity .28s ease-out; }
+  .invitation-opened .photo-action { opacity:0; }
 }

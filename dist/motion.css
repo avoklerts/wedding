@@ -3,9 +3,16 @@
   .cover-heading time, .desktop-letter time { animation: text-rise .85s ease-out .18s backwards; }
   #desktop-message { animation: text-rise .9s ease-out .32s backwards; }
   .text-waiting { opacity: 0; }
-  .text-arriving { animation: text-rise .95s cubic-bezier(.2,.65,.25,1) var(--text-delay, 0ms) backwards; }
+  .text-arriving { animation:text-rise .7s cubic-bezier(.2,.65,.25,1) var(--text-delay,0ms) backwards; }
+  .text-waiting:focus-visible, .text-arriving:focus-visible { opacity:1; animation:none; }
+  .timeline .text-waiting { opacity:1; }
+  .timeline .text-waiting::after, .timeline .text-waiting > div { opacity:0; }
+  .timeline .text-arriving { animation:none; }
+  .timeline .text-arriving::after { animation:timeline-dot .28s ease-out var(--text-delay) backwards; }
+  .timeline .text-arriving > div { animation:text-rise .6s ease-out calc(var(--text-delay) + 100ms) backwards; }
+  @keyframes timeline-dot { from { opacity:0; } to { opacity:1; } }
   @keyframes text-rise {
-    from { opacity: 0; translate: 0 10px; }
+    from { opacity: 0; translate: 0 7px; }
     to { opacity: 1; translate: 0 0; }
   }
 

@@ -2,8 +2,8 @@
   const music = document.getElementById("invitation-music");
   const toggle = document.querySelector(".sound-switch");
   const desktop = matchMedia("(min-width: 900px) and (hover: hover) and (pointer: fine)");
-  const intro = document.querySelector(".record-intro");
-  const openButton = intro.querySelector(".record-open");
+  const intro = document.querySelector(".photo-intro");
+  const openButton = intro.querySelector(".photo-open");
   let opened = false;
 
   function sync() {
@@ -22,7 +22,12 @@
       if (intro.open) intro.close();
     } else if (!opened && !intro.open) {
       intro.showModal();
+      keepCoverAtTop();
     }
+  }
+
+  function keepCoverAtTop() {
+    if (intro.open && window.scrollY) window.scrollTo({top:0, behavior:"instant"});
   }
 
   function reveal() {
@@ -30,7 +35,7 @@
     opened = true;
     play();
     window.scrollTo({top:0, behavior:"instant"});
-    intro.classList.add("is-playing");
+    document.documentElement.classList.add("invitation-opened");
     const finish = () => {
       if (intro.open) intro.close();
       updateViewport();
@@ -50,6 +55,8 @@
   });
   for (const event of ["playing", "pause", "ended"]) music.addEventListener(event, sync);
   desktop.addEventListener("change", updateViewport);
+  window.addEventListener("pageshow", keepCoverAtTop);
+  window.addEventListener("scroll", keepCoverAtTop, {passive:true});
   document.addEventListener("visibilitychange", () => { if (document.hidden) music.pause(); });
   window.addEventListener("pagehide", () => music.pause());
   sync();
