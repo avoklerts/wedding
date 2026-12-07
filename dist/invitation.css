@@ -154,12 +154,12 @@ h1, h2, p { margin: 0; }
 }
 .salutation span { position: relative; left: .32em; }
 .card-copy p {
+  max-width: 28ch;
+  text-wrap: balance;
   font-size: max(1rem, 3.72cqw);
   line-height: 1.21;
   margin-top: 7.5cqw;
 }
-.card-copy strong { text-transform: uppercase; }
-.card-copy strong { font-size: .93em; }
 .rule {
   margin: 5.3cqw 0 3.4cqw;
   height: 9cqw;
