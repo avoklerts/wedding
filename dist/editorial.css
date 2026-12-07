@@ -15,9 +15,10 @@ main h2.script em { font: inherit; }
 .cover { isolation: isolate; height: 184cqw; background: var(--field); }
 .cover-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 63% 63%; }
 .cover::before { content:""; position:absolute; z-index:1; inset:0; pointer-events:none; background:linear-gradient(to bottom,#fbf3e7e0,transparent 45%); }
-.cover-heading { position: absolute; z-index: 1; inset: 8% 3% auto; color: var(--ink); }
-.cover-heading h1 { font: 400 clamp(2.6rem,12.7cqw,3.8rem)/1.12 var(--script-font); }
-.cover-heading time { display:block; margin-top:.4rem; font:400 clamp(1.05rem,4.7cqw,1.35rem)/1.35 var(--title-font); }
+.cover-heading { position: absolute; z-index: 1; inset: 5.5% 5% auto; color: var(--ink); }
+.cover-heading h1 { padding-right:11%; font:400 clamp(3rem,15.2cqw,4.3rem)/.98 var(--script-font); }
+.cover-heading h1 span { display:block; padding-left:25%; }
+.cover-heading time { display:block; margin-top:.65rem; font:400 clamp(1.05rem,4.7cqw,1.35rem)/1.35 var(--title-font); }
 .satin-divider { position: relative; isolation: isolate; height: 35cqw; margin: 0; background: var(--upper); pointer-events: none; }
 .satin-divider::before, .satin-divider::after { content: ""; position: absolute; inset: 0; }
 .satin-divider::before { bottom: -1px; background: var(--lower); clip-path: var(--wave-edge); }
@@ -75,16 +76,17 @@ main h2.script em { font: inherit; }
 .swatches .chocolate-swatch { --swatch:var(--field); }
 .lookbook { padding:4cqw 0 0; }
 .guest-lineup { width:100%; display:block; height:auto; }
-.looks-nav button::before { border-color:var(--field); }
-.looks-nav button[aria-pressed="true"]::before { background:var(--field); }
-.looks-nav button[aria-pressed="true"]::after { background:var(--paper); }
 .guest-section { padding:9cqw 7% 0; }
 .guest-disclosure { margin-top:1.5rem; }
 .guest-disclosure summary { display:inline-flex; cursor:pointer; padding:.7rem 2rem; border:1px solid var(--ivory); border-radius:.45rem; align-items:center; min-height:48px; color:var(--field); background:var(--ivory); }
 .guest-disclosure summary::-webkit-details-marker { display:none; }
 .guest-disclosure[open] summary { color:var(--ivory); background:transparent; }
 .guest-form { padding:1rem; margin:1.4rem 0 0; background:#30211b; }
-.guest-still-life { display:block; width:min(100%, 22rem); height:auto; margin:1.75rem auto .8rem; }
+.guest-still-life { position:relative; isolation:isolate; width:100cqw; height:72cqw; margin:1.75rem calc(50% - 50cqw) 0; }
+.guest-candles { position:absolute; width:44%; height:auto; right:22%; bottom:22cqw; filter:saturate(.55); }
+.guest-blossoms { position:absolute; width:19%; height:auto; left:73%; bottom:25cqw; transform:rotate(-18deg); }
+.guest-wave { position:absolute; inset:auto 0 0; height:34cqw; background:transparent; }
+.guest-wave.satin-divider::after { opacity:1; }
 .wishes { padding:9cqw 8% 5cqw; color:var(--ink); }
 .wishes h2 { margin:0 0 7cqw; text-align:center; }
 .wish-note { display:grid; grid-template-columns:3rem minmax(0,1fr); align-items:center; gap:0 1rem; text-align:left; }
@@ -101,11 +103,7 @@ main h2.script em { font: inherit; }
 .farewell .signature { font:400 1.7rem/1.1 var(--script-font); }
 .farewell .closing-note { color:var(--ivory); margin:1.4rem auto 1.65rem; max-width:32ch; padding:0; font:400 1.05rem/1.5 var(--body-font); }
 
-.venue-satin { height:21cqw; overflow:hidden; }
-.venue-satin::after {
-  inset:-1cqw 39% 0 -18%; transform:rotate(-7deg);
-  mask-image:linear-gradient(to right,#000 63%,transparent 99%);
-}
+.venue-satin { height:31cqw; transform:scaleX(-1); }
 .sound-switch:not([hidden]) {
   display:grid; place-items:center; position:fixed; z-index:8;
   bottom:max(.8rem,env(safe-area-inset-bottom)); right:max(.7rem,calc((100vw - 430px)/2 + .7rem),env(safe-area-inset-right));
@@ -119,15 +117,16 @@ main h2.script em { font: inherit; }
 html:has(.ribbon-intro[open]) { overflow:hidden; }
 .ribbon-intro {
   position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none;
-  margin:0; padding:0; border:0; color:var(--ink); background:var(--paper); overflow:hidden;
+  margin:0; padding:0; border:0; color:var(--ink); background:var(--field); overflow:auto;
 }
 .ribbon-intro[open] { display:grid; place-items:center; }
 .ribbon-intro::backdrop { background:transparent; }
 .intro-card {
   position:relative; isolation:isolate; display:grid; grid-template-rows:1fr auto auto 1fr;
-  align-items:center; justify-items:center; width:min(100%, 32rem); height:100%;
-  padding:clamp(1.5rem,7svh,5rem) 0; overflow:hidden;
-  background:radial-gradient(ellipse at 30% 36%,#fff5e3,transparent 72%),var(--paper);
+  align-items:center; justify-items:center; width:min(calc(100% - 2rem), 29rem); height:min(86%,40rem); min-height:16rem;
+  padding:clamp(.65rem,4svh,2.4rem) 0; overflow:hidden; transform:rotate(-1.5deg);
+  background:var(--paper) url("assets/vanilla-stock.webp") center / 100% 100% no-repeat;
+  box-shadow:0 12px 38px #21160f88;
 }
 .intro-card::before {
   content:""; position:absolute; z-index:-1; inset:1rem;
@@ -136,6 +135,15 @@ html:has(.ribbon-intro[open]) { overflow:hidden; }
 .intro-label { align-self:start; margin:.8rem 0; font-size:.65rem; letter-spacing:.19em; text-transform:uppercase; }
 .intro-names { width:100%; padding-right:12%; font-size:clamp(3.2rem,min(18vw,11svh),5.4rem); line-height:.97; }
 .intro-names span { display:block; padding-left:26%; }
+.capital-a { font:italic .92em/1 var(--title-font); letter-spacing:-.05em; }
+@media (max-height:480px) and (orientation:landscape) {
+  .intro-card { width:min(65%,29rem); min-height:0; height:93%; padding:.35rem 0; }
+  .intro-card .intro-names { font-size:clamp(2rem,10svh,3rem); }
+  .intro-label,.intro-card time { margin:.4rem 0; }
+  .intro-open { margin:0; padding:0; }
+  .intro-silk { max-height:2.5rem; }
+  .intro-hint { margin-top:.15rem; }
+}
 .intro-open {
   display:block; width:100%; padding:.85rem 0; margin:.5rem 0 0; border:0; color:inherit;
   background:transparent; font:inherit; cursor:pointer;

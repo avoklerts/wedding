@@ -10,7 +10,6 @@
   <link rel="stylesheet" href="invitation.css">
   <link rel="stylesheet" href="desktop.css">
   <link rel="stylesheet" href="celebration.css">
-  <script src="lookbook.js" defer></script>
   <link rel="stylesheet" href="finale.css">
   <script src="finale.js" defer></script>
   <link rel="stylesheet" href="editorial.css">
@@ -22,7 +21,7 @@
   <div class="desktop-invitation" role="main" aria-labelledby="desktop-message">
     <div class="desktop-stationery">
       <div class="desktop-letter">
-        <p class="desktop-names script">Александр и Арина</p>
+        <p class="desktop-names script"><i class="capital-a">А</i>лександр и <i class="capital-a">А</i>рина</p>
         <time datetime="2027-08-14">14 августа 2027</time>
         <h1 id="desktop-message">Пожалуйста, откройте приглашение<br>с мобильного телефона</h1>
       </div>
@@ -31,7 +30,7 @@
   <dialog class="ribbon-intro" aria-labelledby="intro-names">
     <div class="intro-card">
       <p class="intro-label">Свадебное приглашение</p>
-      <p id="intro-names" class="intro-names script" tabindex="-1" autofocus>Александр<span>и Арина</span></p>
+      <p id="intro-names" class="intro-names script" tabindex="-1" autofocus><i class="capital-a">А</i>лександр<span>и <i class="capital-a">А</i>рина</span></p>
       <button class="intro-open" type="button" aria-label="Открыть приглашение">
         <span class="intro-silk" aria-hidden="true"></span>
         <span class="intro-hint">Коснитесь ленты, чтобы открыть</span>
@@ -43,7 +42,7 @@
     <section class="cover" aria-labelledby="couple-names">
       <img class="cover-photo" src="assets/couple-dance.webp" width="960" height="1440" alt="Александр и Арина танцуют у моря" fetchpriority="high">
       <div class="cover-heading">
-        <h1 id="couple-names" tabindex="-1">Александр и Арина</h1>
+        <h1 id="couple-names" tabindex="-1"><i class="capital-a">А</i>лександр <span>и <i class="capital-a">А</i>рина</span></h1>
         <time datetime="2027-08-14">14 августа 2027</time>
       </div>
       <div class="cover-wave satin-divider" aria-hidden="true"></div>
@@ -124,29 +123,11 @@
 
       <div class="lookbook">
         <img class="guest-lineup" src="assets/guest-lineup.webp" alt="Варианты платьев и костюмов в цветах свадьбы" loading="lazy">
-        <div class="looks-track" tabindex="0" role="region" aria-label="Галерея образов для гостей">
-          <img src="assets/look-taupe.webp" width="587" height="887" alt="Длинное атласное платье оттенка мокка" loading="lazy">
-          <img src="assets/look-chocolate.webp" width="588" height="887" alt="Шоколадный костюм и атласное платье в тон" loading="lazy">
-          <img src="assets/look-olive.webp" width="587" height="887" alt="Оливковая рубашка с бежевыми брюками" loading="lazy">
-          <img src="assets/look-black-suit.webp" width="512" height="768" alt="Классический чёрный костюм с белой рубашкой и тёмным галстуком" loading="lazy">
-          <img src="assets/look-olive-dress.webp" width="512" height="768" alt="Оливковое платье миди с драпировкой" loading="lazy">
-          <img src="assets/look-mocha-suit.webp" width="512" height="768" alt="Костюм оттенка мокка с коричневым галстуком" loading="lazy">
-          <img src="assets/look-brown-dress.webp" width="512" height="768" alt="Шоколадное вечернее платье с квадратным вырезом" loading="lazy">
-        </div>
-        <div class="looks-nav" role="group" aria-label="Выбрать образ" hidden>
-          <button type="button" aria-label="Платье оттенка мокка"></button>
-          <button type="button" aria-label="Коричневые образы" aria-pressed="true"></button>
-          <button type="button" aria-label="Оливковый образ"></button>
-          <button type="button" aria-label="Классический чёрный костюм"></button>
-          <button type="button" aria-label="Оливковое платье"></button>
-          <button type="button" aria-label="Костюм оттенка мокка"></button>
-          <button type="button" aria-label="Шоколадное вечернее платье"></button>
-        </div>
       </div>
 
       <div class="satin-divider to-cocoa" aria-hidden="true"></div>
       <section class="guest-section" id="guest" aria-labelledby="guest-heading">
-        <h2 class="script" id="guest-heading">Анкета <em>гостя</em></h2>
+        <h2 class="script" id="guest-heading"><i class="capital-a">А</i>нкета <em>гостя</em></h2>
         <div class="guest-intro">
           <p>Мы будем рады видеть Вас<br>в кругу наших гостей!</p>
           <p>И просим подтвердить присутствие<br>до <time datetime="2027-08-01">01.08.27</time>, заполнив форму ниже.</p>
@@ -201,9 +182,13 @@
         <div class="guest-thanks" role="region" aria-labelledby="thanks-title" aria-describedby="thanks-note" tabindex="-1" hidden>
           <h3 class="script" id="thanks-title">Спасибо за ответ!</h3>
           <p id="thanks-note"></p>
-          <p class="thanks-signature">С любовью,<br><span class="script">Александр и Арина</span></p>
+          <p class="thanks-signature">С любовью,<br><span class="script"><i class="capital-a">А</i>лександр и <i class="capital-a">А</i>рина</span></p>
         </div>
-        <img class="guest-still-life" src="assets/silver-silk-still-life.webp" width="880" height="579" alt="" loading="lazy">
+        <div class="guest-still-life" aria-hidden="true">
+          <img class="guest-candles" src="assets/silver-tapers.webp" width="440" height="415" alt="" loading="lazy">
+          <img class="guest-blossoms" src="assets/ivory-orchids.webp" alt="" loading="lazy">
+          <div class="satin-divider guest-wave to-paper"></div>
+        </div>
       </section>
 
       <section class="wishes" aria-labelledby="wishes-heading">
@@ -237,7 +222,7 @@
             <div><span>—</span><small>секунд</small></div>
           </div>
           <p class="closing-note" id="closing-note">Мы уже представляем эту встречу: ваши улыбки, крепкие объятия и столько всего, что хочется разделить вместе</p>
-          <p class="signature">С любовью,<br><span class="script">Александр и Арина</span></p>
+          <p class="signature">С любовью,<br><span class="script"><i class="capital-a">А</i>лександр и <i class="capital-a">А</i>рина</span></p>
         </div>
       </section>
 

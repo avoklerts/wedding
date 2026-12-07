@@ -1,14 +1,13 @@
 .desktop-invitation { display:none; }
-@media (min-width: 900px) and (hover: hover) and (pointer: fine), (min-width: 1200px) {
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
   body > main { display:none; }
   .desktop-invitation { min-height:100svh; display:grid; place-items:center; background:#34251d; }
   .desktop-stationery { width:min(100%,150svh); aspect-ratio:3/2; position:relative; isolation:isolate; container-type:inline-size; }
   .desktop-stationery::before {
     content:""; position:absolute; inset:0; z-index:-1;
-    background:url("assets/desktop-envelope.webp") center / cover no-repeat;
-    filter:sepia(.75) saturate(.85) hue-rotate(-12deg);
+    background:url("assets/cocoa-envelope.webp") center / contain no-repeat;
   }
-  .desktop-letter { position:absolute; inset:29% 21% auto; text-align:center; color:var(--ink); }
+  .desktop-letter { position:absolute; inset:24% 18% auto; text-align:center; color:var(--ink); }
   .desktop-names { font-size:clamp(2rem,5.1cqw,5.25rem); line-height:1.08; }
   .desktop-letter time { display:block; margin-top:.4cqw; font:400 clamp(.95rem,1.55cqw,1.65rem)/1.2 var(--title-font); }
   #desktop-message { margin:1.8cqw 0 0; font:400 clamp(1rem,2cqw,2rem)/1.35 var(--body-font); }

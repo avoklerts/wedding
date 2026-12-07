@@ -1,7 +1,7 @@
 (() => {
   const music = document.getElementById("invitation-music");
   const toggle = document.querySelector(".sound-switch");
-  const desktop = matchMedia("(min-width: 900px) and (hover: hover) and (pointer: fine), (min-width: 1200px)");
+  const desktop = matchMedia("(min-width: 900px) and (hover: hover) and (pointer: fine)");
   const intro = document.querySelector(".ribbon-intro");
   const openButton = intro.querySelector(".intro-open");
   let opened = false;

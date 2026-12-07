@@ -1,3 +1,36 @@
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+function landCalendarHeart(day) {
+  const finish = () => day.classList.remove("heart-waiting");
+  if (reducedMotion.matches) { finish(); return; }
+  const marker = getComputedStyle(day, "::before");
+  const heart = document.createElement("div");
+  heart.className = "flying-heart";
+  heart.setAttribute("aria-hidden", "true");
+  Object.assign(heart.style, {
+    width:marker.width, height:marker.height, backgroundColor:marker.backgroundColor,
+    mask:marker.mask
+  });
+  document.body.append(heart);
+  const start = performance.now();
+  function draw(now) {
+    const t = Math.min(1, (now - start) / 1350);
+    const rect = day.getBoundingClientRect();
+    if (t >= 1 || reducedMotion.matches || document.hidden || !rect.width) {
+      heart.remove(); finish(); return;
+    }
+    const travel = 1 - (1 - t) ** 2.4;
+    const x = innerWidth / 2 + (rect.left + rect.width / 2 - innerWidth / 2) * travel;
+    const y = innerHeight / 2 + (rect.top + rect.height / 2 - innerHeight / 2) * travel;
+    const initialScale = Math.min(innerWidth * .95 / heart.offsetWidth, innerHeight * .93 / heart.offsetHeight);
+    const scale = 1 + (initialScale - 1) * (1 - travel) ** 1.5;
+    heart.style.transform = "translate(" + x + "px," + y + "px) translate(-50%,-50%) scale(" + scale + ")";
+    heart.style.opacity = Math.min(1, t * 9) * (.8 + .2 * t);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+}
+
 if ("IntersectionObserver" in window) {
   const targets = document.querySelectorAll(".venue-illustration, .heart");
   const observer = new IntersectionObserver(entries => {
@@ -7,7 +40,7 @@ if ("IntersectionObserver" in window) {
       if (target.matches(".heart")) {
         if (entry.intersectionRatio < .9) continue;
         observer.unobserve(target);
-        target.classList.replace("heart-waiting", "heart-arriving");
+        landCalendarHeart(target);
         continue;
       }
       observer.unobserve(target);
@@ -45,8 +78,6 @@ if ("IntersectionObserver" in window) {
     textObserver.observe(element);
   }
 }
-
-const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 const silkPanels = document.querySelectorAll(".satin-divider");
 let frame = 0;
