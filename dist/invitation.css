@@ -1,13 +1,13 @@
 @font-face {
-  font-family: "Source Sans 3";
-  src: url("assets/source-sans-3-cyrillic.woff2") format("woff2");
+  font-family: "Mulish";
+  src: url("assets/mulish-cyrillic.woff2") format("woff2");
   font-weight: 400 600;
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
   font-display: swap;
 }
 @font-face {
-  font-family: "Source Sans 3";
-  src: url("assets/source-sans-3-latin.woff2") format("woff2");
+  font-family: "Mulish";
+  src: url("assets/mulish-latin.woff2") format("woff2");
   font-weight: 400 600;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   font-display: swap;
@@ -18,7 +18,7 @@
   font-display: swap;
 }
 :root {
-  --body-font: "Source Sans 3", Arial, sans-serif;
+  --body-font: "Mulish", Arial, sans-serif;
   --cocoa: #372013;
   --vanilla: #fff1d7;
   --chocolate: #493022;
@@ -48,50 +48,53 @@ h1, h2, p { margin: 0; }
   font-weight: 400;
 }
 .cover {
-  display: grid;
-  align-content: center;
   position: relative;
-  z-index: 1;
-  min-height: 100svh;
-  padding: 11cqw 0 7cqw;
+  isolation: isolate;
   background: var(--cocoa);
 }
-.cover-inner { display: grid; justify-items: center; }
-.names {
-  font-size: 15.1cqw;
-  line-height: .87;
-  margin-bottom: .32em;
+.cover-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: max(100svh, 143cqw);
+  padding: 0 5cqw max(6cqw, env(safe-area-inset-bottom));
 }
-.names span { display: block; }
-.names span:first-child { transform: translateX(-.32em); }
-.names span:last-child { transform: translateX(.41em); }
 .portrait {
-  display: block;
-  width: 88%;
-  overflow: hidden;
-  aspect-ratio: 680 / 884;
-  border-radius: 50% 50% 0 0 / 34% 34% 0 0;
-  mask-image: linear-gradient(to bottom, black 68%, #000e 78%, #0007 90%, transparent);
+  position: absolute;
+  inset: 0 0 13%;
+  z-index: -1;
+  mask-image: linear-gradient(to bottom, black 62%, #000e 74%, #0007 88%, transparent);
 }
 .portrait img {
   display: block;
   width: 100%;
-  height: auto;
-  transform: scale(1.09);
-  transform-origin: 53% 44%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 52% 42%;
 }
+.names {
+  font-size: 15.5cqw;
+  line-height: .96;
+  text-shadow: 0 2px 12px #291b1880;
+}
+.names span { display: block; }
+.names span:first-child { margin-right: .55em; }
+.names span:last-child { margin-left: .95em; }
 .card-paper { display: block; width: 100%; height: auto; }
 .cover-date-row {
   position: relative;
   display: grid;
   place-items: center;
   min-height: 44px;
-  margin-top: 4cqw;
+  margin-top: 2.7cqw;
 }
 .wedding-date {
-  font-family: "Great Vibes", cursive;
-  font-size: 8.3cqw;
-  line-height: 1;
+  font-size: clamp(.85rem, 3.65cqw, 1rem);
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
 }
 .greeting {
   padding-bottom: 5.5cqw;
@@ -195,7 +198,6 @@ h1, h2, p { margin: 0; }
 .venue-illustration { display: block; width: 100%; height: auto; margin: 4cqw 0 0; }
 .venue-name { margin-bottom: .35rem; font-size: 1.65rem; }
 .venue address { font-size: max(1rem, 4cqw); font-style: normal; line-height: 1.35; }
-.arrival-note { width: 85%; max-width: 32ch; margin-top: 1rem; text-wrap: pretty; }
 .map-link {
   display: inline-flex;
   align-items: center;
