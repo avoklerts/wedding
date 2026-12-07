@@ -1,18 +1,7 @@
 @media screen and (prefers-reduced-motion: no-preference) {
-  .cover { --settle: cubic-bezier(.22, .68, .18, 1); }
-  .names, .portrait, .wedding-date {
-    animation: invitation-appear 1.05s var(--settle) backwards;
-  }
-  .names { animation-delay: .12s; }
-  .portrait { animation-delay: .28s; }
-  .wedding-date { animation-delay: .46s; }
-  .cover-unsealed :is(.names, .portrait, .wedding-date) { animation: none; }
-  .cover.cover-unsealed :is(.names, .wedding-date) {
-    animation: ink-appear 1.1s ease-out .25s backwards;
-  }
-  .cover.cover-unsealed .wedding-date { animation-delay: .43s; }
-  @keyframes ink-appear { from { opacity: 0; } to { opacity: 1; } }
-
+  .cover-heading h1, .desktop-names { animation: text-rise 1.15s ease-out backwards; }
+  .cover-heading time, .desktop-letter time { animation: text-rise .85s ease-out .18s backwards; }
+  #desktop-message { animation: text-rise .9s ease-out .32s backwards; }
   .text-waiting { opacity: 0; }
   .text-arriving { animation: text-rise .95s cubic-bezier(.2,.65,.25,1) var(--text-delay, 0ms) backwards; }
   @keyframes text-rise {

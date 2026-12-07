@@ -1,4 +1,0 @@
-.cover-pearl { position: absolute; bottom: 8%; right: 7%; display: grid; place-items: center; padding: 0; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
-.cover-pearl::before { content: ""; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 34% 26%, #fffcf6 8%, #ece1cb 39%, #ab9781 68%, #d2c4ac 90%); box-shadow: 1px 2px 3px #241e19a8; }
-.music-toggle { min-height: 44px; border: 0; padding: .3em .8em; background: transparent; color: inherit; font: inherit; font-size: .9rem; text-decoration: underline; text-underline-offset: .22em; cursor: pointer; }
-.cover-pearl:focus-visible, .music-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

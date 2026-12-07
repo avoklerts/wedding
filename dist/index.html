@@ -9,8 +9,6 @@
   <link rel="preload" href="assets/great-vibes.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="invitation.css">
   <link rel="stylesheet" href="desktop.css">
-  <link rel="stylesheet" href="mobile-envelope.css">
-  <script src="mobile-envelope.js" defer></script>
   <link rel="stylesheet" href="celebration.css">
   <script src="lookbook.js" defer></script>
   <link rel="stylesheet" href="finale.css">
@@ -22,29 +20,25 @@
 <body>
   <div class="desktop-invitation" role="main" aria-labelledby="desktop-message">
     <div class="desktop-stationery">
-      <div class="desktop-photo"><img src="assets/couple.webp" alt="Александр и Арина на берегу моря"></div>
       <div class="desktop-letter">
-        <p class="dateline"><time datetime="2027-08-14">14 августа 2027</time><span>Gilivki Village</span></p>
-        <p class="display-names">Александр<span><i>и</i> Арина</span></p>
-        <h1 id="desktop-message">Откройте приглашение<br>с телефона</h1>
+        <p class="desktop-names script">Александр и Арина</p>
+        <time datetime="2027-08-14">14 августа 2027</time>
+        <h1 id="desktop-message">Пожалуйста, откройте приглашение<br>с мобильного телефона</h1>
       </div>
     </div>
   </div>
-  <audio id="invitation-music" src="assets/iris.m4a" preload="none"></audio>
   <main>
     <section class="cover" aria-labelledby="couple-names">
       <img class="cover-photo" src="assets/couple-dance.webp" width="960" height="1440" alt="Александр и Арина танцуют у моря" fetchpriority="high">
       <div class="cover-heading">
-        <p lang="en">Save the Date</p>
         <h1 id="couple-names">Александр и Арина</h1>
+        <time datetime="2027-08-14">14 августа 2027</time>
       </div>
       <div class="cover-wave satin-divider" aria-hidden="true"></div>
-      <button class="cover-pearl" aria-label="Открыть приглашение и включить Iris" type="button"></button>
     </section>
 
     <section class="greeting" aria-labelledby="greeting-title">
       <img class="chandelier" src="assets/crystal-chandelier.webp" width="920" height="1150" alt="" loading="lazy">
-      <button class="music-toggle" type="button" aria-controls="invitation-music" aria-pressed="false">Включить Iris</button>
       <div class="invitation-card">
         <div class="card-copy">
           <h2 class="script salutation" id="greeting-title">День, о котором<br>мы мечтали</h2>
@@ -70,7 +64,7 @@
     <section class="venue" id="venue" aria-labelledby="venue-title">
       <h2 class="script" id="venue-title">Место проведения</h2>
       <figure class="venue-postcard">
-        <img class="venue-illustration" src="assets/gilivki-pond.webp" width="1000" height="443" alt="Шатёр Gilivki Village на берегу пруда в закатном свете" loading="lazy">
+        <img class="venue-illustration" src="assets/gilivki-pavilion.webp" width="1080" height="540" alt="Рисунок шатра Gilivki Village и его отражения в пруду" loading="lazy">
         <figcaption class="venue-name" lang="en">Gilivki Village</figcaption>
       </figure>
       <address>Калужская область, Ферзиковский район,<br>деревня Жиливки, дом 9</address>
@@ -105,12 +99,13 @@
       <div class="satin-divider to-paper" aria-hidden="true"></div>
       <section class="dress-code" aria-labelledby="dress-heading">
         <h2 class="script" id="dress-heading">Дресс-код</h2>
-        <p>Будем рады, если вы поддержите палитру нашей свадьбы. Мы выбрали оттенки коричневого и бежевого — от светлого песочного до мокка и тёмного шоколада, а также приглушённый оливковый.</p>
+        <p>Будем рады, если вы выберете для своего образа бежевый, приглушённый оливковый или один из оттенков коричневого — от мягкого мокка до тёмного шоколада.</p>
         <ul class="swatches" aria-label="Цвета дресс-кода">
           <li class="sand" aria-label="Песочно-бежевый"></li>
           <li class="mocha" aria-label="Мокка"></li>
           <li class="cocoa" aria-label="Коричневый"></li>
-          <li class="cream" aria-label="Кремовый"></li><li class="sage" aria-label="Шалфейный"></li><li class="olive" aria-label="Оливковый"></li>
+          <li class="chocolate-swatch" aria-label="Тёмный шоколад"></li>
+          <li class="olive" aria-label="Оливковый"></li>
         </ul>
         <p>Мужчинам также подойдёт классический чёрный костюм.</p>
         <p>Белый в этот день просим оставить для невесты.</p>
@@ -200,22 +195,27 @@
           <p id="thanks-note"></p>
           <p class="thanks-signature">С любовью,<br><span class="script">Александр и Арина</span></p>
         </div>
-        <img class="candelabrum" src="assets/brass-candelabrum.webp" alt="" loading="lazy">
+        <div class="guest-still-life" aria-hidden="true">
+          <img class="candelabrum" src="assets/brass-candelabrum.webp" alt="" loading="lazy">
+          <img class="guest-orchids" src="assets/ivory-orchids.webp" alt="" loading="lazy">
+        </div>
       </section>
 
-      <div class="satin-divider to-paper" aria-hidden="true"></div>
+      <div class="paper-transition" aria-hidden="true"></div>
       <section class="wishes" aria-labelledby="wishes-heading">
-        <div class="wishes-trim">
-          <h2 class="script" id="wishes-heading">Детали</h2>
-        </div>
+        <h2 class="script" id="wishes-heading">Детали</h2>
         <div class="wishes-sheet">
-          <h3>Вместо цветов — добро</h3>
-          <p>Самый ценный подарок для нас — это возможность делиться любовью.</p>
-          <p>Мы заботимся о бездомных животных, поэтому будем рады корму вместо цветов.</p>
-          <p>Весь корм отправится в приют к тем, кому так нужны забота и тепло. Спасибо, что разделяете с нами эту добрую традицию.</p>
-          <h3>Вечер для взрослых</h3>
-          <p>Нам очень хочется, чтобы вы разделили с нами этот день. Свадебный вечер мы задумали для взрослых, поэтому просим вас прийти без детей.</p>
-          <p>Знаем, что не всегда легко найти, с кем оставить ребёнка. Поэтому говорим об этом заранее. Если у вас не получится присоединиться, мы поймём.</p>
+          <section class="wish-note" aria-labelledby="shelter-heading">
+            <img src="assets/puppy-and-kitten.webp" width="300" height="281" alt="" loading="lazy">
+            <h3 id="shelter-heading">Вместо цветов — корм для приюта</h3>
+            <p>Если вам хочется прийти с цветами, мы будем рады, если вместо букета вы принесёте корм для собак или кошек. После свадьбы мы передадим его в приют.</p>
+          </section>
+          <section class="wish-note" aria-labelledby="adults-heading">
+            <img src="assets/girl-with-flowers.webp" width="215" height="300" alt="" loading="lazy">
+            <h3 id="adults-heading">Вечер для взрослых</h3>
+            <p>Мы задумали этот вечер для взрослых и просим вас прийти без детей. Говорим об этом заранее, чтобы у вас было время всё спланировать.</p>
+            <p>Если оставить ребёнка не с кем и приехать не получится, мы поймём.</p>
+          </section>
         </div>
         <div class="couple-pair">
           <img src="assets/couple-shore.webp" width="960" height="640" alt="Александр и Арина у моря" loading="lazy">
@@ -223,9 +223,11 @@
         </div>
       </section>
 
-      <div class="satin-divider to-cocoa" aria-hidden="true"></div>
+      <div class="farewell-trim" aria-hidden="true">
+        <img src="assets/pearl-strand.webp" alt="" loading="lazy">
+        <div class="satin-divider"></div>
+      </div>
       <section class="farewell" aria-labelledby="farewell-heading">
-        <div class="pearl-curtain" aria-hidden="true"></div>
         <div class="farewell-copy">
           <h2 class="script" id="farewell-heading">До встречи!</h2>
           <div class="countdown" role="timer" aria-label="Время до встречи гостей" data-event="2027-08-14T16:00:00+03:00">
@@ -234,12 +236,12 @@
             <div><span>—</span><small>минут</small></div>
             <div><span>—</span><small>секунд</small></div>
           </div>
-          <p class="farewell-greeting">С нетерпением ждём<br>вас на нашей свадьбе</p>
+          <p class="closing-note" id="closing-note">Мы уже представляем эту встречу: ваши улыбки, крепкие объятия и столько всего, что хочется разделить вместе</p>
           <p class="signature">С любовью,<br><span class="script">Александр и Арина</span></p>
         </div>
       </section>
 
-      <p class="closing-note" id="closing-note">Мы уже представляем эту встречу: ваши улыбки, крепкие объятия и столько всего, что хочется разделить вместе</p>
+      
     </div>
   </main>
 </body>

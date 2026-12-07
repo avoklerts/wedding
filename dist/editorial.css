@@ -16,14 +16,15 @@ main h2.script em { font: inherit; }
 .cover-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 63% 63%; }
 .cover::before { content:""; position:absolute; z-index:1; inset:0; pointer-events:none; background:linear-gradient(to bottom,#fbf3e7e0,transparent 45%); }
 .cover-heading { position: absolute; z-index: 1; inset: 8% 3% auto; color: var(--ink); }
-.cover-heading p { font: 400 clamp(3.2rem,15.5cqw,4.7rem)/1 var(--script-font); }
-.cover-heading h1 { font: 400 clamp(1.05rem,4.7cqw,1.35rem)/1.35 var(--title-font); }
+.cover-heading h1 { font: 400 clamp(2.6rem,12.7cqw,3.8rem)/1.12 var(--script-font); }
+.cover-heading time { display:block; margin-top:.4rem; font:400 clamp(1.05rem,4.7cqw,1.35rem)/1.35 var(--title-font); }
 .satin-divider { position: relative; isolation: isolate; height: 35cqw; margin: 0; background: var(--upper); pointer-events: none; }
 .satin-divider::before, .satin-divider::after { content: ""; position: absolute; inset: 0; }
 .satin-divider::before { bottom: -1px; background: var(--lower); clip-path: var(--wave-edge); }
 .satin-divider::after { background: url("assets/olive-satin.webp") center / 100% 100% no-repeat; filter: grayscale(1) sepia(.82) saturate(1.7) hue-rotate(339deg) brightness(.77); }
 .cover-wave { position:absolute; inset:auto 0 0; z-index:1; --lower:var(--field); transform: scaleX(-1); }
-.cover-pearl { z-index:2; }
+.day-plan + .satin-divider { height:21cqw; transform:scaleX(-1); }
+.day-plan + .satin-divider::before, .day-plan + .satin-divider::after { left:-16%; right:-4%; }
 .to-paper { --upper: var(--field); --lower: var(--paper); }
 .to-cocoa { --upper: var(--paper); --lower: var(--field); }
 .greeting, .guest-section, .farewell, .day-plan { background: var(--field); color: var(--ivory); }
@@ -41,14 +42,11 @@ main h2.script em { font: inherit; }
 .calendar .heart::before { background:var(--ivory); }
 .venue { padding: 8cqw 6% 11cqw; text-align:center; background:var(--paper); }
 .venue-postcard { margin: 6cqw 0 0; }
-.venue-illustration { display:block; width:100%; height:auto; aspect-ratio: 1.78; object-fit:cover; object-position:48% 54%; margin:0; }
+.venue-illustration { display:block; width:100%; height:auto; margin:0; filter:invert(1) sepia(.75) brightness(1.25); }
 .venue-name { margin: 1rem 0 0; font:400 clamp(2.15rem,9.5cqw,2.65rem)/1.07 var(--title-font); letter-spacing:-.055em; }
 .venue address { margin-top:.65rem; line-height:1.55; }
 .map-link { margin-top:1.25rem; padding:.65rem 1.65rem; color:var(--paper); background:var(--field); border:0; border-radius:.3rem; }
 .map-link:hover { background:#574035; }
-.guest-section::before, .guest-section::after {
-  content:""; position:absolute; pointer-events:none; width:27%; height:34cqw; background:url("assets/ivory-orchids.webp") center / contain no-repeat;
-}
 .day-plan { padding: 4cqw 4% 5cqw; }
 .plan-sheet { padding: 13cqw 13% 14cqw; color:var(--ink); background: url("assets/lace-stationery.webp") center / 100% 100% no-repeat; border-radius:0; box-shadow:none; }
 .plan-sheet::before { inset:7.5% 10%; border:1px dotted #a0856d; outline:none; }
@@ -74,8 +72,7 @@ main h2.script em { font: inherit; }
 .dress-code { padding-top:8cqw; }
 .swatches { margin:5cqw auto; gap:1.5%; justify-content:center; }
 .swatches li { width:14%; }
-.swatches .cream { --swatch:#eadebf; }
-.swatches .sage { --swatch:#a4b39b; }
+.swatches .chocolate-swatch { --swatch:var(--field); }
 .lookbook { padding:4cqw 0 0; }
 .guest-lineup { width:100%; display:block; height:auto; }
 .look-details summary { display:inline-flex; align-items:center; min-height:44px; color:var(--ink); text-decoration:underline; text-underline-offset:.2rem; cursor:pointer; }
@@ -83,30 +80,48 @@ main h2.script em { font: inherit; }
 .looks-nav button[aria-pressed="true"]::before { background:var(--field); }
 .looks-nav button[aria-pressed="true"]::after { background:var(--paper); }
 .guest-section { position:relative; isolation:isolate; overflow:hidden; padding:9cqw 7% 0; }
-.guest-section::before { left:-8%; bottom:2%; transform:rotate(30deg); z-index:-1; }
-.guest-section::after { right:-7%; bottom:5%; transform:scaleX(-1); z-index:-1; }
 .guest-disclosure { margin-top:1.5rem; }
 .guest-disclosure summary { display:inline-flex; cursor:pointer; padding:.7rem 2rem; border:1px solid var(--ivory); border-radius:.45rem; align-items:center; min-height:48px; color:var(--field); background:var(--ivory); }
 .guest-disclosure summary::-webkit-details-marker { display:none; }
 .guest-disclosure[open] summary { color:var(--ivory); background:transparent; }
 .guest-form { padding:1rem; margin:1.4rem 0 0; background:#30211b; }
-.candelabrum { display:block; width:31%; height:auto; margin:8cqw auto 0; }
-.wishes { padding:9cqw 8% 5cqw; text-align:center; }
-.wishes h2 { margin-bottom:6cqw; }
-.wishes h3 { margin-top:5cqw; padding-top:0; border:0; font-size:1.18rem; }
+.guest-still-life { position:relative; isolation:isolate; margin:4cqw -8.15% 0; height:56cqw; overflow:hidden; }
+.guest-still-life .candelabrum {
+  position:absolute; height:50cqw; width:auto; left:37%; bottom:0;
+  filter:grayscale(1) brightness(1.38) contrast(1.05) drop-shadow(0 2px 3px #20150f55);
+}
+.guest-orchids { position:absolute; width:26%; height:auto; bottom:22%; right:3%; transform:rotate(-28deg); }
+.guest-still-life::after {
+  content:""; position:absolute; inset:auto -10% -4cqw 26%; height:24cqw;
+  background:url("assets/olive-satin.webp") center / 100% 100% no-repeat;
+  filter:grayscale(1) sepia(.82) saturate(1.7) hue-rotate(339deg) brightness(.77);
+  mask-image:linear-gradient(to right,transparent,#000 22%); pointer-events:none;
+}
+.paper-transition { height:10cqw; background:var(--paper); }
+.paper-transition::before {
+  content:""; display:block; height:100%; background:var(--field);
+  border-bottom-right-radius:100% 100%;
+}
+.wishes { padding:9cqw 8% 5cqw; color:var(--ink); }
+.wishes h2 { margin:0 0 7cqw; text-align:center; }
+.wish-note { display:grid; grid-template-columns:3rem minmax(0,1fr); align-items:center; gap:0 1rem; text-align:left; }
+.wish-note + .wish-note { margin-top:1.55rem; padding-top:1.45rem; border-top:1px solid var(--hairline); }
+.wish-note img { display:block; width:3rem; height:3.3rem; object-fit:contain; mix-blend-mode:multiply; }
+.wishes .wish-note h3 { margin:0; padding:0; border:0; font:400 clamp(1.35rem,6.1cqw,1.65rem)/1.16 var(--title-font); }
+.wish-note p { grid-column:1/-1; margin:.8rem 0 0; line-height:1.55; }
 .couple-pair { display:flex; align-items:flex-start; gap:5%; margin-top:8cqw; }
-.couple-pair img { display:block; width:47.5%; aspect-ratio:3/4; object-fit:cover; object-position:55% 63%; }
+.couple-pair img { display:block; width:47.5%; height:auto; aspect-ratio:3/4; object-fit:cover; object-position:55% 63%; }
 .couple-pair img + img { margin-top:14cqw; }
 .farewell { padding:0 6% 6cqw; border:0; }
-.pearl-curtain { position:relative; height:37cqw; margin:-1px -7% 3cqw; overflow:hidden; }
-.pearl-curtain::before, .pearl-curtain::after {
-  content:""; position:absolute; width:80%; height:96cqw; bottom:7%; left:-13%;
-  background:url("assets/pearl-strand.webp") center bottom / 100% auto no-repeat; transform:rotate(-17deg);
+.farewell-trim { position:relative; isolation:isolate; overflow:hidden; height:49cqw; background:var(--field); }
+.farewell-trim img { position:absolute; width:57%; height:auto; left:24%; bottom:1cqw; transform:rotate(-8deg); }
+.farewell-trim .satin-divider { background:var(--paper); clip-path:polygon(0 0,100% 0,100% 47%,95% 40%,90% 36%,85% 35%,80% 36%,75% 40%,70% 44%,65% 50%,60% 55%,55% 61%,50% 66%,45% 71%,40% 75%,35% 78%,30% 79%,25% 78%,20% 75%,15% 70%,10% 60%,5% 49%,0 37%); }
+.farewell-trim::after {
+  content:""; position:absolute; inset:0 0 auto; height:35cqw;
+  background:url("assets/olive-satin.webp") center / 100% 100% no-repeat;
+  filter:grayscale(1) sepia(.82) saturate(1.7) hue-rotate(339deg) brightness(.77);
 }
-.pearl-curtain::after { left:40%; bottom:22%; transform:rotate(21deg); }
 .farewell .countdown { margin:5cqw auto; max-width:18rem; }
 .farewell .countdown span { font-size:1.55rem; }
 .farewell .signature { font:400 1.7rem/1.1 var(--script-font); }
-.celebration .closing-note { background:var(--field); color:var(--ivory); max-width:none; padding:6cqw 10% 12cqw; font:400 1.1rem/1.5 var(--body-font); }
-.desktop-letter { background:var(--paper); color:var(--ink); }
-.desktop-letter .dateline { display:flex; justify-content:space-between; border-bottom:1px solid #ba9e87; padding-bottom:.8rem; }
+.farewell .closing-note { color:var(--ivory); margin:1.4rem auto 1.65rem; max-width:32ch; padding:0; font:400 1.05rem/1.5 var(--body-font); }

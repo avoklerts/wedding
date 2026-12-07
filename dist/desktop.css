@@ -1,11 +1,15 @@
-.desktop-invitation { display: none; }
+.desktop-invitation { display:none; }
 @media (min-width: 900px) and (hover: hover) and (pointer: fine), (min-width: 1200px) {
-  body > main { display: none; }
-  .desktop-invitation { min-height: 100svh; display: grid; align-items: center; padding: 5vh 5vw; }
-  .desktop-stationery { margin: auto; width: min(1120px,100%); display: grid; grid-template-columns: 46% 54%; }
-  .desktop-photo img { display: block; width: 100%; height: 100%; max-height: 80svh; object-fit: cover; }
-  .desktop-letter { display: flex; flex-direction: column; justify-content: space-between; padding: 8% 10%; background: var(--paper); color: var(--ink); }
-  .desktop-letter .dateline { border-color: var(--hairline); }
-  .desktop-letter .display-names { margin: .65em 0; font-size: clamp(3rem,5.6vw,5.3rem); }
-  #desktop-message { font: 400 1.15rem/1.5 var(--body-font); }
+  body > main { display:none; }
+  .desktop-invitation { min-height:100svh; display:grid; place-items:center; background:#34251d; }
+  .desktop-stationery { width:min(100%,150svh); aspect-ratio:3/2; position:relative; isolation:isolate; container-type:inline-size; }
+  .desktop-stationery::before {
+    content:""; position:absolute; inset:0; z-index:-1;
+    background:url("assets/desktop-envelope.webp") center / cover no-repeat;
+    filter:sepia(.75) saturate(.85) hue-rotate(-12deg);
+  }
+  .desktop-letter { position:absolute; inset:29% 21% auto; text-align:center; color:var(--ink); }
+  .desktop-names { font-size:clamp(2rem,5.1cqw,5.25rem); line-height:1.08; }
+  .desktop-letter time { display:block; margin-top:.4cqw; font:400 clamp(.95rem,1.55cqw,1.65rem)/1.2 var(--title-font); }
+  #desktop-message { margin:1.8cqw 0 0; font:400 clamp(1rem,2cqw,2rem)/1.35 var(--body-font); }
 }
