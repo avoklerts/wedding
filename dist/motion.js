@@ -21,7 +21,7 @@ function landCalendarHeart(day) {
     }
     const travel = 1 - (1 - t) ** 2.4;
     const x = innerWidth / 2 + (rect.left + rect.width / 2 - innerWidth / 2) * travel;
-    const y = innerHeight / 2 + (rect.top + rect.height / 2 - innerHeight / 2) * travel;
+    const y = innerHeight / 2 + (rect.top + parseFloat(marker.top) - innerHeight / 2) * travel;
     const initialScale = Math.min(innerWidth * .95 / heart.offsetWidth, innerHeight * .93 / heart.offsetHeight);
     const scale = 1 + (initialScale - 1) * (1 - travel) ** 1.5;
     heart.style.transform = "translate(" + x + "px," + y + "px) translate(-50%,-50%) scale(" + scale + ")";
@@ -70,7 +70,7 @@ if ("IntersectionObserver" in window) {
   }, { threshold: .2 });
   const copy = document.querySelectorAll([
     "main h2", ".wishes h3", ".card-copy > p", ".venue-name", ".venue address", ".timeline li > div",
-    ".guest-still-life", ".couple-pair img", ".dress-code > p", ".wishes-sheet p", ".guest-intro p", ".farewell-copy > p", ".closing-note",
+    ".couple-pair img", ".dress-code > p", ".wishes-sheet p", ".guest-intro p", ".farewell-copy > p", ".closing-note",
     ".calendar", ".full-date", ".swatches", ".guest-lineup", ".wish-note img"
   ].join(", "));
   for (const element of copy) {
@@ -78,24 +78,3 @@ if ("IntersectionObserver" in window) {
     textObserver.observe(element);
   }
 }
-
-const silkPanels = document.querySelectorAll(".satin-divider");
-let frame = 0;
-function drawSilk() {
-  frame = 0;
-  for (const panel of silkPanels) {
-    const rect = panel.getBoundingClientRect();
-    const progress = panel.classList.contains("cover-wave")
-      ? window.scrollY / (innerHeight * .24)
-      : (innerHeight - rect.top) / (rect.height + innerHeight * .14);
-    panel.style.setProperty("--silk-progress", Math.min(1, Math.max(0, progress)).toFixed(3));
-  }
-}
-function scheduleSilk() {
-  if (!frame && !reducedMotion.matches) frame = requestAnimationFrame(drawSilk);
-}
-window.addEventListener("scroll", scheduleSilk, { passive: true });
-window.addEventListener("resize", scheduleSilk);
-window.addEventListener("pageshow", scheduleSilk);
-reducedMotion.addEventListener("change", scheduleSilk);
-scheduleSilk();

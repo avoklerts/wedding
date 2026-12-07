@@ -2,8 +2,8 @@
   const music = document.getElementById("invitation-music");
   const toggle = document.querySelector(".sound-switch");
   const desktop = matchMedia("(min-width: 900px) and (hover: hover) and (pointer: fine)");
-  const intro = document.querySelector(".ribbon-intro");
-  const openButton = intro.querySelector(".intro-open");
+  const intro = document.querySelector(".mobile-envelope");
+  const openButton = intro.querySelector(".wax-seal");
   let opened = false;
 
   function sync() {
@@ -29,14 +29,18 @@
     if (opened) return;
     opened = true;
     play();
-    intro.classList.add("opening");
+    window.scrollTo({top:0, behavior:"instant"});
+    intro.classList.add("is-unfolding");
     const finish = () => {
       if (intro.open) intro.close();
       updateViewport();
-      if (!desktop.matches && !location.hash) document.getElementById("couple-names").focus({preventScroll:true});
+      if (!desktop.matches) {
+        window.scrollTo({top:0, behavior:"instant"});
+        document.getElementById("couple-names").focus({preventScroll:true});
+      }
     };
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) finish();
-    else setTimeout(finish, 850);
+    else setTimeout(finish, 1000);
   }
   openButton.addEventListener("click", reveal);
   intro.addEventListener("cancel", event => { event.preventDefault(); reveal(); });

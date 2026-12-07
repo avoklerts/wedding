@@ -40,7 +40,7 @@ main h2.script em { font: inherit; }
 .calendar caption { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 .calendar td { height: 1.8rem; }
 .calendar .heart { color:var(--field); }
-.calendar .heart::before { background:var(--ivory); }
+.calendar .heart::before { top:calc(50% + 2px); width:2.2em; height:1.95em; background:var(--ivory); }
 .venue { padding: 8cqw 6% 11cqw; text-align:center; background:var(--paper); }
 .venue-postcard { margin: 6cqw 0 0; }
 .venue-illustration { display:block; width:100%; height:auto; margin:0; filter:invert(1) sepia(.75) brightness(1.25); }
@@ -83,10 +83,11 @@ main h2.script em { font: inherit; }
 .guest-disclosure[open] summary { color:var(--ivory); background:transparent; }
 .guest-form { padding:1rem; margin:1.4rem 0 0; background:#30211b; }
 .guest-still-life { position:relative; isolation:isolate; width:100cqw; height:72cqw; margin:1.75rem calc(50% - 50cqw) 0; }
-.guest-candles { position:absolute; width:44%; height:auto; right:22%; bottom:22cqw; filter:saturate(.55); }
-.guest-blossoms { position:absolute; width:19%; height:auto; left:73%; bottom:25cqw; transform:rotate(-18deg); }
-.guest-wave { position:absolute; inset:auto 0 0; height:34cqw; background:transparent; }
-.guest-wave.satin-divider::after { opacity:1; }
+.guest-candles { position:absolute; width:44%; height:auto; left:50%; transform:translateX(-50%); bottom:11cqw; filter:saturate(.55); }
+.guest-blossoms { position:absolute; width:19%; height:auto; left:73%; bottom:17cqw; transform:rotate(-18deg); }
+.guest-wave { position:absolute; inset:auto 0 0; height:34cqw; overflow:hidden; background:transparent; }
+.guest-wave::before, .guest-wave::after { right:-66.667%; }
+.farewell-wave { height:26cqw; }
 .wishes { padding:9cqw 8% 5cqw; color:var(--ink); }
 .wishes h2 { margin:0 0 7cqw; text-align:center; }
 .wish-note { display:grid; grid-template-columns:3rem minmax(0,1fr); align-items:center; gap:0 1rem; text-align:left; }
@@ -114,54 +115,121 @@ main h2.script em { font: inherit; }
 .sound-switch[aria-pressed="false"] .sound-on, .sound-switch[aria-pressed="true"] .sound-off { display:none; }
 .sound-switch:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
 
-html:has(.ribbon-intro[open]) { overflow:hidden; }
-.ribbon-intro {
-  position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none;
-  margin:0; padding:0; border:0; color:var(--ink); background:var(--field); overflow:auto;
+.mobile-envelope {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  color: var(--chocolate);
+  background: var(--cocoa);
+  overflow: auto;
+  overscroll-behavior: contain;
 }
-.ribbon-intro[open] { display:grid; place-items:center; }
-.ribbon-intro::backdrop { background:transparent; }
-.intro-card {
-  position:relative; isolation:isolate; display:grid; grid-template-rows:1fr auto auto 1fr;
-  align-items:center; justify-items:center; width:min(calc(100% - 2rem), 29rem); height:min(86%,40rem); min-height:16rem;
-  padding:clamp(.65rem,4svh,2.4rem) 0; overflow:hidden; transform:rotate(-1.5deg);
-  background:var(--paper) url("assets/vanilla-stock.webp") center / 100% 100% no-repeat;
-  box-shadow:0 12px 38px #21160f88;
+
+.mobile-envelope::backdrop { background: transparent; }
+html:has(.mobile-envelope[open]) { overflow: hidden; }
+
+
+.envelope-stage {
+  position: relative;
+  container-type: size;
+  width: min(100%, 430px);
+  height: max(100%, min(145vw, 624px));
+  margin-inline: auto;
+  overflow: hidden;
+  background: #f0dfc0;
 }
-.intro-card::before {
-  content:""; position:absolute; z-index:-1; inset:1rem;
-  border:1px solid #aa86624a; pointer-events:none;
+
+.envelope-art {
+  --paper: url("assets/mobile-envelope.webp");
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100%, 56.28cqh);
+  aspect-ratio: 941 / 1672;
+  background: var(--paper) center / cover no-repeat;
+  perspective: 1400px;
+  perspective-origin: 50% 20%;
 }
-.intro-label { align-self:start; margin:.8rem 0; font-size:.65rem; letter-spacing:.19em; text-transform:uppercase; }
-.intro-names { width:100%; padding-right:12%; font-size:clamp(3.2rem,min(18vw,11svh),5.4rem); line-height:.97; }
-.intro-names span { display:block; padding-left:26%; }
-.capital-a { font:italic .92em/1 var(--title-font); letter-spacing:-.05em; }
-@media (max-height:480px) and (orientation:landscape) {
-  .intro-card { width:min(65%,29rem); min-height:0; height:93%; padding:.35rem 0; }
-  .intro-card .intro-names { font-size:clamp(2rem,10svh,3rem); }
-  .intro-label,.intro-card time { margin:.4rem 0; }
-  .intro-open { margin:0; padding:0; }
-  .intro-silk { max-height:2.5rem; }
-  .intro-hint { margin-top:.15rem; }
+
+.envelope-flap, .envelope-pocket { position: absolute; inset: 0; }
+.envelope-pocket { display: none; }
+.is-unfolding, .is-unfolding .envelope-stage, .is-unfolding .envelope-art { background: transparent; }
+.is-unfolding .envelope-flap, .is-unfolding .envelope-pocket {
+  background: var(--paper) center / cover no-repeat;
 }
-.intro-open {
-  display:block; width:100%; padding:.85rem 0; margin:.5rem 0 0; border:0; color:inherit;
-  background:transparent; font:inherit; cursor:pointer;
+.is-unfolding .envelope-flap {
+  /* Follow the lace hem, then the round seal attached to its tip. */
+  clip-path: polygon(0 0, 100% 0, 100% 44%, 69% 61.5%, 68.5% 65%, 67% 68.8%, 63% 72%, 57% 74.4%, 50% 75.2%, 43% 74.4%, 37% 72%, 33% 69%, 30.5% 65%, 30% 61.5%, 0 44%);
+  transform-origin: 50% 0;
+  backface-visibility: hidden;
 }
-.intro-silk { display:block; position:relative; width:100%; aspect-ratio:1000/150; }
-.intro-silk::before, .intro-silk::after {
-  content:""; position:absolute; inset:0; background:url("assets/chocolate-ribbon.webp") center / 100% 100% no-repeat;
+.is-unfolding .envelope-pocket {
+  display: block;
+  clip-path: polygon(0 43%, 50% 71%, 100% 43%, 100% 100%, 0 100%);
 }
-.intro-silk::before { clip-path:polygon(0 0,68% 0,60% 100%,0 100%); }
-.intro-silk::after { clip-path:polygon(67.9% 0,100% 0,100% 100%,59.9% 100%); }
-.intro-hint { display:block; margin-top:1.35rem; font-size:.86rem; }
-.intro-card time { align-self:end; margin:1rem 0; font:400 1.12rem var(--title-font); }
-.intro-open:focus-visible { outline:1px dashed var(--mocha); outline-offset:-5px; }
-#couple-names:focus, .intro-names:focus { outline:none; }
+/* The patch reveals plain paper where the seal lifts away from the pocket. */
+.is-unfolding .envelope-pocket::after {
+  content: "";
+  position: absolute;
+  inset: 50% 28% 22%;
+  background: var(--paper) 50% 7% / 230% auto;
+  mask-image: radial-gradient(ellipse, black 62%, transparent 86%);
+}
+.envelope-monogram {
+  position: absolute;
+  inset: 13% 0 auto;
+  color: #b6a180;
+  text-shadow: 0 1px 0 #fff6df;
+  font-size: 15cqw;
+  line-height: 1;
+  letter-spacing: -.12em;
+  padding-right: .12em;
+}
+
+.envelope-prompt {
+  position: absolute;
+  outline: none;
+  inset: auto 0 49.5%;
+  width:min(92cqw,100%);
+  margin-inline:auto;
+  font-size: clamp(1rem, 4.7cqw, 1.28rem);
+  line-height: 1.22;
+}
+
+.wax-seal {
+  position: absolute;
+  left: 49.7%;
+  top: 63.2%;
+  transform: translate(-50%, -50%);
+  width: 39%;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wax-seal:focus-visible { outline: 2px solid var(--chocolate); outline-offset: 4px; }
+.envelope-signature { position: absolute; inset: auto 4% 7%; font-size: 4.6cqw; line-height: 1.25; }
+.envelope-signature .script { font-size: 8.6cqw; }
+#couple-names:focus { outline:none; }
 @media (prefers-reduced-motion:no-preference) {
-  .ribbon-intro.opening { animation:intro-dissolve .85s ease-in both; }
-  .ribbon-intro.opening .intro-silk::before { transform:translateX(-76%) rotate(-5deg); }
-  .ribbon-intro.opening .intro-silk::after { transform:translateX(54%) rotate(5deg); }
-  .intro-silk::before, .intro-silk::after { transition:transform .75s cubic-bezier(.45,.02,.72,.95); }
-  @keyframes intro-dissolve { 0%,32% { opacity:1; } 100% { opacity:0; } }
+  .is-unfolding .envelope-flap { animation:lift-flap .85s ease-in-out forwards; }
+  .is-unfolding .envelope-pocket { animation:lower-pocket .65s .35s ease-in both; }
+  .is-unfolding .envelope-signature, .is-unfolding .envelope-prompt { opacity:0; }
+  @keyframes lift-flap { to { transform:rotateX(125deg); } }
+  @keyframes lower-pocket { to { transform:translateY(100%); } }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .envelope-stage { width: min(100%, 64vh); height: 100%; }
+  .envelope-prompt { font-size: max(.8rem, 4.7cqw); }
 }
