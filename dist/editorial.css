@@ -16,7 +16,7 @@ main h2.script em { font: inherit; }
 .cover-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 63% 63%; }
 .cover::before { content:""; position:absolute; z-index:1; inset:0; pointer-events:none; background:linear-gradient(to bottom,#fbf3e7e0,transparent 45%); }
 .cover-heading { position: absolute; z-index: 1; inset: 5.5% 5% auto; color: var(--ink); }
-.cover-heading h1 { padding-right:11%; font:400 clamp(3rem,15.2cqw,4.3rem)/.98 var(--script-font); }
+.cover-heading h1 { padding-right:11%; font:400 min(19cqw,clamp(3rem,15.2cqw,4.3rem))/.98 var(--script-font); }
 .cover-heading h1 span { display:block; padding-left:25%; }
 .cover-heading time { display:block; margin-top:.65rem; font:400 clamp(1.05rem,4.7cqw,1.35rem)/1.35 var(--body-font); }
 .satin-divider { position: relative; isolation: isolate; height: 35cqw; margin: 0; background: var(--upper); pointer-events: none; }
@@ -81,6 +81,8 @@ main h2.script em { font: inherit; }
 .guest-disclosure summary::-webkit-details-marker { display:none; }
 .guest-disclosure[open] summary { color:var(--ivory); background:transparent; }
 .guest-form { padding:1rem; margin:1.4rem 0 0; background:#30211b; }
+.guest-form fieldset { min-inline-size:0; }
+.guest-form { overflow-wrap:anywhere; }
 .guest-still-life { position:relative; isolation:isolate; width:100cqw; height:72cqw; margin:1.75rem calc(50% - 50cqw) 0; }
 .guest-candles { position:absolute; width:56%; left:50%; transform:translateX(-50%); bottom:13.6cqw; }
 .guest-candles img { display:block; width:100%; height:auto; filter:saturate(.55); }
@@ -154,6 +156,20 @@ html:has(.record-intro[open]) { overflow:hidden; }
 .record-artist { font-size:.75rem; letter-spacing:.12em; }
 .record-hint { margin-top:clamp(1rem,3svh,2rem); color:#ead9c5; font-size:.9rem; line-height:1.5; }
 .record-open:focus-visible { outline:2px solid currentColor; outline-offset:6px; border-radius:3px; }
+/* Stack dense sections when enlarged text needs more room than the columns allow. */
+@container (max-width: 17em) {
+  .plan-sheet h2.script { font-size:min(2.45rem,15cqw); }
+  .timeline li > div { grid-template-columns:1fr; gap:.3rem; padding:.45rem 0; text-align:center; }
+  .timeline li div > span:last-child, .timeline time, .timeline .event-seal { grid-area:auto; overflow-wrap:anywhere; }
+  .timeline li::before, .timeline li::after { display:none; }
+  .wish-note { grid-template-columns:minmax(0,1fr); gap:.45rem; }
+  .wish-note h3, .guest-disclosure summary { overflow-wrap:anywhere; }
+  .guest-disclosure summary { max-width:100%; padding-inline:.7rem; }
+  .guest-form { padding-inline:.5rem; }
+  .companions, .guest-form .wine-styles { margin-inline-start:.5rem; }
+  .farewell .countdown { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:.6rem; }
+  .countdown div + div::before { display:none; }
+}
 @media (orientation:landscape) and (max-height:520px) {
   .record-scene { width:min(88%,43rem); padding:.75rem 0; }
   .record-heading { margin-bottom:.75rem; }
