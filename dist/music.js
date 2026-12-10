@@ -56,7 +56,7 @@
     intro.append(preview);
     Object.assign(preview.style, end);
     const timing = {duration:980, delay:130, easing:"cubic-bezier(.42,0,.2,1)", fill:"both"};
-    preview.animate([start, end], timing);
+    const expansion = preview.animate([start, end], timing);
     const heading = preview.querySelector(".cover-heading");
     heading.animate([{top:"16%"}, {top:getComputedStyle(cover.querySelector(".cover-heading")).top}], timing);
     const labelStyle = getComputedStyle(portrait.querySelector("img"));
@@ -64,9 +64,7 @@
       {transform:labelStyle.transform, objectPosition:labelStyle.objectPosition, transformOrigin:labelStyle.transformOrigin},
       {transform:"scale(1)", objectPosition:getComputedStyle(cover.querySelector(".cover-photo")).objectPosition, transformOrigin:"50% 50%"}
     ], timing);
-    return intro.animate([{opacity:1}, {opacity:0}], {
-      delay:timing.delay + timing.duration, duration:220, easing:"ease-out", fill:"both"
-    }).finished;
+    return expansion.finished;
   }
 
   async function reveal() {

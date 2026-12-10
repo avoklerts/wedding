@@ -135,7 +135,7 @@ html:has(.record-intro[open]) { overflow:hidden; }
 .record-heading p { font-size:clamp(2.4rem,min(11vw,7.2svh),3.7rem); line-height:1.15; }
 .record-heading time { font:400 1rem/1.5 var(--title-font); }
 #record-heading:focus, #couple-names:focus { outline:none; }
-.record-open { width:100%; display:grid; justify-items:center; align-items:center; gap:clamp(1.25rem,3.3svh,2.1rem); padding:0; border:0; background:none; color:inherit; font:inherit; cursor:pointer; }
+.record-open { width:100%; display:grid; justify-items:center; align-items:center; gap:clamp(1.25rem,3.3svh,2.1rem); padding:0; border:0; background:none; color:inherit; font:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
 .record-art { display:block; position:relative; width:min(93%,47svh); aspect-ratio:1.06; }
 .record-sleeve { position:absolute; left:2%; bottom:3%; width:78%; aspect-ratio:1; transform:rotate(-8deg);
   background:linear-gradient(125deg,#d9bc9944,#84675055),url("assets/vanilla-stock.webp") center / cover; box-shadow:0 5px 15px #1e130e66; }
@@ -162,6 +162,11 @@ html:has(.record-intro[open]) { overflow:hidden; }
   .record-art { width:min(100%,61svh); }
 }
 @media (prefers-reduced-motion:no-preference) {
+  .record-intro.is-playing .record-scene { animation:put-record-away 320ms ease-out 320ms both; }
+  @keyframes put-record-away {
+    from { opacity:1; }
+    to { opacity:0; visibility:hidden; }
+  }
   .record-intro.is-playing .record-grooves { animation:record-turn 1.2s cubic-bezier(.5,0,.84,.65) both; }
   @keyframes record-turn { to { transform:rotate(150deg); } }
 }
