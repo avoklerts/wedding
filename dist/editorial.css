@@ -6,7 +6,9 @@
   --mocha: #a48b79;
   --wave-edge: polygon(0 37%, 5% 49%, 10% 60%, 15% 70%, 20% 75%, 25% 78%, 30% 79%, 35% 78%, 40% 75%, 45% 71%, 50% 66%, 55% 61%, 60% 55%, 65% 50%, 70% 44%, 75% 40%, 80% 36%, 85% 35%, 90% 36%, 95% 40%, 100% 47%,100% 100%,0 100%);
 }
-body { background: var(--field); }
+/* Keep scrolling content on one surface while the mobile browser chrome moves. */
+html { height:100%; height:100dvh; overflow:hidden; }
+body { height:100%; overflow-y:auto; overscroll-behavior-y:none; background:var(--field); }
 main { background: var(--paper); color: var(--ink); }
 main h2.script, main h2.script:has(em) {
   font: 400 clamp(2.45rem,11.3cqw,3.55rem)/1.07 var(--script-font); color: inherit; letter-spacing: 0;
@@ -124,7 +126,7 @@ main h2.script em { font: inherit; }
 .sound-switch:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
 
 
-html:has(.record-intro[open]) { overflow:hidden; }
+body:has(> .record-intro[open]) { overflow-y:hidden; }
 .record-intro {
   position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none;
   margin:0; padding:0; border:0; color:var(--paper); overflow:auto;
