@@ -1,34 +1,21 @@
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 function landCalendarHeart(day) {
-  const finish = () => day.classList.remove("heart-waiting");
-  if (reducedMotion.matches) { finish(); return; }
+  day.classList.remove("heart-waiting");
+  if (reducedMotion.matches) return;
+  const rect = day.getBoundingClientRect();
   const marker = getComputedStyle(day, "::before");
-  const heart = document.createElement("div");
-  heart.className = "flying-heart";
-  heart.setAttribute("aria-hidden", "true");
-  Object.assign(heart.style, {
-    width:marker.width, height:marker.height, backgroundColor:marker.backgroundColor,
-    mask:marker.mask
-  });
-  document.body.append(heart);
-  const start = performance.now();
-  function draw(now) {
-    const t = Math.min(1, (now - start) / 1350);
-    const rect = day.getBoundingClientRect();
-    if (t >= 1 || reducedMotion.matches || document.hidden || !rect.width) {
-      heart.remove(); finish(); return;
-    }
-    const travel = 1 - (1 - t) ** 2.4;
-    const x = innerWidth / 2 + (rect.left + rect.width / 2 - innerWidth / 2) * travel;
-    const y = innerHeight / 2 + (rect.top + parseFloat(marker.top) - innerHeight / 2) * travel;
-    const initialScale = Math.min(innerWidth * .95 / heart.offsetWidth, innerHeight * .93 / heart.offsetHeight);
-    const scale = 1 + (initialScale - 1) * (1 - travel) ** 1.5;
-    heart.style.transform = "translate(" + x + "px," + y + "px) translate(-50%,-50%) scale(" + scale + ")";
-    heart.style.opacity = Math.min(1, t * 9) * (.8 + .2 * t);
-    requestAnimationFrame(draw);
-  }
-  requestAnimationFrame(draw);
+  day.style.setProperty("--heart-x", (innerWidth / 2 - rect.left - rect.width / 2) + "px");
+  day.style.setProperty("--heart-y", (innerHeight / 2 - rect.top - parseFloat(marker.top)) + "px");
+  day.style.setProperty("--heart-scale", Math.min(innerWidth * .95 / parseFloat(marker.width), innerHeight * .93 / parseFloat(marker.height)));
+  day.classList.add("heart-landing");
+  const finish = () => {
+    day.classList.remove("heart-landing");
+    day.removeEventListener("animationend", finish);
+    day.removeEventListener("animationcancel", finish);
+  };
+  day.addEventListener("animationend", finish);
+  day.addEventListener("animationcancel", finish);
 }
 
 if ("IntersectionObserver" in window) {
@@ -71,7 +58,7 @@ if ("IntersectionObserver" in window) {
   const copy = document.querySelectorAll([
     "main h2", ".wishes h3", ".card-copy > p", ".venue-name", ".venue address", ".map-link", ".timeline li",
     ".couple-pair img", ".dress-code > p", ".wishes-sheet p", ".guest-intro p", ".farewell-copy > p", ".closing-note",
-    ".calendar", ".full-date", ".swatches", ".guest-lineup", ".wish-note img", ".guest-disclosure summary", ".countdown"
+    ".calendar th", ".full-date", ".swatches", ".guest-lineup", ".wish-note img", ".guest-disclosure summary", ".countdown"
   ].join(", "));
   for (const element of copy) {
     element.classList.add("text-waiting");

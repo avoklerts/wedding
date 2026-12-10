@@ -18,7 +18,7 @@ main h2.script em { font: inherit; }
 .cover-heading { position: absolute; z-index: 1; inset: 5.5% 5% auto; color: var(--ink); }
 .cover-heading h1 { padding-right:11%; font:400 clamp(3rem,15.2cqw,4.3rem)/.98 var(--script-font); }
 .cover-heading h1 span { display:block; padding-left:25%; }
-.cover-heading time { display:block; margin-top:.65rem; font:400 clamp(1.05rem,4.7cqw,1.35rem)/1.35 var(--title-font); }
+.cover-heading time { display:block; margin-top:.65rem; font:400 clamp(1.05rem,4.7cqw,1.35rem)/1.35 var(--body-font); }
 .satin-divider { position: relative; isolation: isolate; height: 35cqw; margin: 0; background: var(--upper); pointer-events: none; }
 .satin-divider::before, .satin-divider::after { content: ""; position: absolute; inset: 0; }
 .satin-divider::before { bottom: -1px; background: var(--lower); clip-path: var(--wave-edge); }
@@ -133,7 +133,7 @@ html:has(.record-intro[open]) { overflow:hidden; }
 .record-scene { width:min(93%,29rem); text-align:center; padding:1.4rem 0; }
 .record-heading { margin:0 0 clamp(1.4rem,5.5svh,3.8rem); }
 .record-heading p { font-size:clamp(2.4rem,min(11vw,7.2svh),3.7rem); line-height:1.15; }
-.record-heading time { font:400 1rem/1.5 var(--title-font); }
+.record-heading time { font:400 1rem/1.5 var(--body-font); }
 #record-heading:focus, #couple-names:focus { outline:none; }
 .record-open { width:100%; display:grid; justify-items:center; align-items:center; gap:clamp(1.25rem,3.3svh,2.1rem); padding:0; border:0; background:none; color:inherit; font:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
 .record-art { display:block; position:relative; width:min(93%,47svh); aspect-ratio:1.06; }
