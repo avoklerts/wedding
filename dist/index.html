@@ -40,6 +40,7 @@
         <p class="desktop-names script">Александр и Арина</p>
         <time datetime="2027-08-14">14 августа 2027</time>
         <h1 id="desktop-message">Пожалуйста, откройте приглашение<br>с мобильного телефона</h1>
+        <img class="desktop-qr" width="444" height="444" alt="QR-код для открытия приглашения на телефоне" src="assets/invitation-qr.png">
       </div>
     </div>
   </div>
@@ -174,12 +175,32 @@
         </div>
       </div>
 
+      <section class="wishes" aria-labelledby="wishes-heading">
+        <h2 class="script" id="wishes-heading">Детали</h2>
+        <div class="wishes-sheet">
+          <section class="wish-note" aria-labelledby="shelter-heading">
+            <img src="assets/puppy-and-kitten.webp" width="300" height="281" alt="" loading="lazy">
+            <h3 id="shelter-heading">Вместо цветов — корм для приюта</h3>
+            <p>Если вам хочется прийти с цветами, мы будем рады, если вместо букета вы принесёте корм для собак или кошек. После свадьбы мы передадим его в приют.</p>
+          </section>
+          <section class="wish-note" aria-labelledby="adults-heading">
+            <img src="assets/girl-with-flowers.webp" width="215" height="300" alt="" loading="lazy">
+            <h3 id="adults-heading">Вечер для взрослых</h3>
+            <p>Мы задумали этот вечер для взрослых и просим вас прийти без детей. Говорим об этом заранее, чтобы у вас было время всё спланировать.</p>
+            <p>Если оставить ребёнка не с кем и приехать не получится, мы поймём.</p>
+          </section>
+        </div>
+        <div class="couple-pair">
+          <img src="assets/couple-shore.webp" width="960" height="640" alt="Александр и Арина у моря" loading="lazy">
+          <img src="assets/couple.webp" width="680" height="884" alt="Александр обнимает Арину" loading="lazy">
+        </div>
+      </section>
+
       <div class="satin-divider to-cocoa" aria-hidden="true"></div>
       <section class="guest-section" id="guest" aria-labelledby="guest-heading">
         <h2 class="script" id="guest-heading">Анкета <em>гостя</em></h2>
         <div class="guest-intro">
-          <p>Мы будем рады видеть Вас<br>в кругу наших гостей!</p>
-          <p>И просим подтвердить присутствие<br>до <time datetime="2027-08-01">01.08.27</time>, заполнив форму ниже.</p>
+          <p>Будем рады видеть вас на нашей свадьбе! Пожалуйста, ответьте до <time datetime="2027-08-01">1 августа</time>, чтобы мы успели всё подготовить.</p>
         </div>
         <details class="guest-disclosure">
           <summary>Заполнить анкету</summary>
@@ -231,9 +252,9 @@
               <label><input type="radio" name="lodging" value="no"> Нет</label>
             </fieldset>
             <fieldset>
-              <legend>5. Нужен ли вам трансфер до места праздника?</legend>
-              <label><input type="radio" name="transfer" value="yes" required> Да</label>
-              <label><input type="radio" name="transfer" value="no"> Нет</label>
+              <legend>5. Поедете с нами на автобусе из Калуги в 15:00?</legend>
+              <label><input type="radio" name="transfer" value="yes" required> Да, поеду на автобусе</label>
+              <label><input type="radio" name="transfer" value="no"> Доберусь самостоятельно</label>
             </fieldset>
           </div>
           <button type="submit">Отправить ответ</button>
@@ -247,32 +268,10 @@
         </div>
         <div class="guest-still-life" aria-hidden="true">
           <div class="guest-candles"><img src="assets/silver-tapers.webp" width="440" height="451" alt="" loading="lazy"></div>
-          <div class="satin-divider guest-wave to-paper"></div>
+          <div class="satin-divider guest-wave"></div>
         </div>
       </section>
 
-      <section class="wishes" aria-labelledby="wishes-heading">
-        <h2 class="script" id="wishes-heading">Детали</h2>
-        <div class="wishes-sheet">
-          <section class="wish-note" aria-labelledby="shelter-heading">
-            <img src="assets/puppy-and-kitten.webp" width="300" height="281" alt="" loading="lazy">
-            <h3 id="shelter-heading">Вместо цветов — корм для приюта</h3>
-            <p>Если вам хочется прийти с цветами, мы будем рады, если вместо букета вы принесёте корм для собак или кошек. После свадьбы мы передадим его в приют.</p>
-          </section>
-          <section class="wish-note" aria-labelledby="adults-heading">
-            <img src="assets/girl-with-flowers.webp" width="215" height="300" alt="" loading="lazy">
-            <h3 id="adults-heading">Вечер для взрослых</h3>
-            <p>Мы задумали этот вечер для взрослых и просим вас прийти без детей. Говорим об этом заранее, чтобы у вас было время всё спланировать.</p>
-            <p>Если оставить ребёнка не с кем и приехать не получится, мы поймём.</p>
-          </section>
-        </div>
-        <div class="couple-pair">
-          <img src="assets/couple-shore.webp" width="960" height="640" alt="Александр и Арина у моря" loading="lazy">
-          <img src="assets/couple.webp" width="680" height="884" alt="Александр обнимает Арину" loading="lazy">
-        </div>
-      </section>
-
-      <div class="satin-divider farewell-wave to-cocoa" aria-hidden="true"></div>
       <section class="farewell" aria-labelledby="farewell-heading">
         <div class="farewell-copy">
           <h2 class="script" id="farewell-heading">До встречи!</h2>

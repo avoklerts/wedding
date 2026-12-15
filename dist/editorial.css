@@ -103,7 +103,7 @@ main h2.script em { font: inherit; }
 }
 .guest-wave { position:absolute; inset:auto 0 0; height:34cqw; overflow:hidden; background:transparent; }
 .guest-wave::before, .guest-wave::after { right:-66.667%; }
-.farewell-wave { height:26cqw; }
+.guest-wave { --lower:var(--field); }
 .wishes { padding:9cqw 8% 5cqw; color:var(--ink); }
 .wishes h2 { margin:0 0 7cqw; text-align:center; }
 .wish-note { display:grid; grid-template-columns:3rem minmax(0,1fr); align-items:center; gap:0 1rem; text-align:left; }
