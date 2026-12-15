@@ -58,7 +58,7 @@ if ("IntersectionObserver" in window) {
     observer.observe(target);
   }
 
-  const copySelector = "main h2, .wishes h3, .venue-name, .record-heading p, .desktop-names, .card-copy > p, .venue address, .dress-code > p, .wishes-sheet p, .guest-intro p, .farewell-copy > p, #desktop-message";
+  const copySelector = "main h2, .wishes h3, .venue-name, .desktop-names, .card-copy > p, .venue address, .dress-code > p, .wishes-sheet p, .guest-intro p, .farewell-copy > p, #desktop-message";
   const textObserver = new IntersectionObserver(entries => {
     const visible = entries.filter(entry => entry.isIntersecting)
       .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);

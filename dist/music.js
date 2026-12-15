@@ -30,62 +30,14 @@
     if (intro.open && window.scrollY) window.scrollTo({top:0, behavior:"instant"});
   }
 
-  function expandCover() {
-    const portrait = intro.querySelector(".record-portrait");
-    const cover = document.querySelector("main .cover");
-    const from = portrait.getBoundingClientRect();
-    const to = cover.getBoundingClientRect();
-    const preview = cover.cloneNode(true);
-    preview.classList.add("expanding-cover");
-    preview.inert = true;
-    preview.removeAttribute("aria-labelledby");
-    preview.setAttribute("aria-hidden", "true");
-    preview.querySelector("h1").removeAttribute("id");
-    // Scale the real cover's typography with the expanding label, including its mobile font limits.
-    const relativeSize = value => (parseFloat(value) / to.width * 100) + "cqw";
-    const dateStyle = getComputedStyle(cover.querySelector("time"));
-    preview.querySelector("h1").style.fontSize = relativeSize(getComputedStyle(cover.querySelector("h1")).fontSize);
-    const date = preview.querySelector("time");
-    date.style.fontSize = relativeSize(dateStyle.fontSize);
-    date.style.marginTop = relativeSize(dateStyle.marginTop);
-    const frame = rect => ({
-      top:rect.top + "px", left:rect.left + "px", width:rect.width + "px", height:rect.height + "px"
-    });
-    const start = {...frame(from), borderRadius:"50%"};
-    const end = {...frame(to), borderRadius:"0%"};
-    intro.append(preview);
-    Object.assign(preview.style, end);
-    const timing = {duration:1300, delay:115, easing:"cubic-bezier(.42,0,.25,1)", fill:"both"};
-    const expansion = preview.animate([start, end], timing);
-    const heading = preview.querySelector(".cover-heading");
-    heading.animate([{top:"16%"}, {top:getComputedStyle(cover.querySelector(".cover-heading")).top}], timing);
-    const labelStyle = getComputedStyle(portrait.querySelector("img"));
-    preview.querySelector(".cover-photo").animate([
-      {transform:labelStyle.transform, objectPosition:labelStyle.objectPosition, transformOrigin:labelStyle.transformOrigin},
-      {transform:"scale(1)", objectPosition:getComputedStyle(cover.querySelector(".cover-photo")).objectPosition, transformOrigin:"50% 50%"}
-    ], timing);
-    return expansion.finished;
-  }
-
-  async function reveal() {
+  function reveal() {
     if (opened) return;
     opened = true;
     play();
+    intro.close();
+    updateViewport();
     window.scrollTo({top:0, behavior:"instant"});
-    intro.classList.add("is-playing");
-    try {
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && intro.animate) {
-        await expandCover();
-      }
-    } finally {
-      if (intro.open) intro.close();
-      intro.querySelector(".expanding-cover")?.remove();
-      updateViewport();
-      if (!desktop.matches) {
-        window.scrollTo({top:0, behavior:"instant"});
-        document.getElementById("couple-names").focus({preventScroll:true});
-      }
-    }
+    document.getElementById("couple-names").focus({preventScroll:true});
   }
   openButton.addEventListener("click", reveal);
   intro.addEventListener("cancel", event => { event.preventDefault(); reveal(); });
