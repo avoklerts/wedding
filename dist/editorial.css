@@ -76,7 +76,13 @@ main h2.script em { font: inherit; }
 .swatches li { width:14%; }
 .swatches .chocolate-swatch { --swatch:var(--field); }
 .lookbook { padding:4cqw 0 0; }
-.guest-lineup { width:100%; display:block; height:auto; }
+.guest-lineup { position:relative; width:100%; aspect-ratio:1100/597; }
+.guest-lineup span {
+  position:absolute; top:0; left:calc(var(--left) * 100% / 1100);
+  width:calc(248 * 100% / 1100); height:100%;
+  background:url("assets/guest-lineup.webp") no-repeat;
+  background-size:700% 100%; background-position:calc(var(--index) * 100% / 6) center;
+}
 .guest-section { padding:9cqw 7% 0; }
 .guest-disclosure { margin-top:1.5rem; }
 .guest-disclosure summary { display:inline-flex; cursor:pointer; padding:.7rem 2rem; border:1px solid var(--ivory); border-radius:.45rem; align-items:center; min-height:48px; color:var(--field); background:var(--ivory); }

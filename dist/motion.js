@@ -19,7 +19,7 @@ function landCalendarHeart(day) {
 }
 
 if ("IntersectionObserver" in window) {
-  const targets = document.querySelectorAll(".venue-illustration, .heart");
+  const targets = document.querySelectorAll(".venue-illustration, .heart, .guest-lineup");
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
@@ -30,23 +30,25 @@ if ("IntersectionObserver" in window) {
         landCalendarHeart(target);
         continue;
       }
-      if (entry.intersectionRatio < .35) continue;
+      if (entry.intersectionRatio < .2) continue;
       observer.unobserve(target);
-      const reveal = () => {
-        target.classList.remove("illustration-waiting");
-        if (!reducedMotion.matches && target.naturalWidth) {
-          target.parentElement.classList.add("drawing-pavilion");
-        }
-      };
-      if (target.complete) reveal();
-      else {
-        target.addEventListener("load", reveal, { once: true });
-        target.addEventListener("error", reveal, { once: true });
+      if (target.matches(".guest-lineup")) {
+        target.classList.replace("lineup-waiting", "lineup-arriving");
+        continue;
+      }
+      target.classList.remove("illustration-waiting");
+      if (!reducedMotion.matches) {
+        const drawing = target.parentElement;
+        drawing.classList.add("drawing-pavilion");
+        const showShading = () => drawing.classList.add("pavilion-loaded");
+        if (target.naturalWidth && target.complete) showShading();
+        else target.addEventListener("load", showShading, { once:true });
       }
     }
-  }, { threshold: [.35, .9] });
+  }, { threshold: [.2, .9] });
   for (const target of targets) {
     if (target.matches(".heart")) target.classList.add("heart-waiting");
+    else if (target.matches(".guest-lineup")) target.classList.add("lineup-waiting");
     else target.classList.add("illustration-waiting");
     observer.observe(target);
   }
@@ -64,7 +66,7 @@ if ("IntersectionObserver" in window) {
   const copy = document.querySelectorAll([
     "main h2", ".wishes h3", ".card-copy > p", ".venue-name", ".venue address", ".map-link", ".timeline li",
     ".couple-pair img", ".dress-code > p", ".wishes-sheet p", ".guest-intro p", ".farewell-copy > p", ".closing-note",
-    ".calendar th", ".full-date", ".swatches", ".guest-lineup", ".wish-note img", ".guest-disclosure summary", ".countdown"
+    ".calendar th", ".full-date", ".swatches", ".wish-note img", ".guest-disclosure summary", ".countdown"
   ].join(", "));
   for (const element of copy) {
     element.classList.add("text-waiting");
