@@ -13,8 +13,6 @@ const types = {
 };
 const entries = await readdir(dist, { withFileTypes: true });
 const files = new Set(entries.filter(entry => entry.isFile()).map(entry => entry.name));
-files.add("assets/monogram.svg");
-files.add("assets/monogram-180.png");
 files.add("assets/font-license.txt");
 files.add("assets/mulish-license.txt");
 files.add("assets/spectral-license.txt");
