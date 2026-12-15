@@ -55,7 +55,7 @@
     const end = {...frame(to), borderRadius:"0%"};
     intro.append(preview);
     Object.assign(preview.style, end);
-    const timing = {duration:1150, delay:100, easing:"cubic-bezier(.42,0,.25,1)", fill:"both"};
+    const timing = {duration:1300, delay:115, easing:"cubic-bezier(.42,0,.25,1)", fill:"both"};
     const expansion = preview.animate([start, end], timing);
     const heading = preview.querySelector(".cover-heading");
     heading.animate([{top:"16%"}, {top:getComputedStyle(cover.querySelector(".cover-heading")).top}], timing);

@@ -7,7 +7,7 @@ function revealCopy(element) {
   // Keep each word shaped as one run, especially the joined strokes in Great Vibes.
   const chunks = nodes.map(node => node.data.split(/(\s+)/u));
   const count = chunks.flat().filter(chunk => chunk.trim()).length;
-  const step = Math.min(85, 720 / Math.max(1, count - 1));
+  const step = Math.min(100, 1100 / Math.max(1, count - 1));
   let index = 0;
   nodes.forEach((node, i) => {
     const fragment = document.createDocumentFragment();
@@ -96,7 +96,7 @@ if ("IntersectionObserver" in window) {
       if (!reducedMotion.matches && target.matches(byWord)) {
         revealCopy(target);
       } else {
-        target.style.setProperty("--text-delay", Math.min(index * 90, 180) + "ms");
+        target.style.setProperty("--text-delay", Math.min(index * 100, 240) + "ms");
         target.classList.replace("text-waiting", "text-arriving");
       }
     });
