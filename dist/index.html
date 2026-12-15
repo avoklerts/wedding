@@ -121,7 +121,13 @@
         <figcaption class="venue-name" lang="en">Gilivki Village</figcaption>
       </figure>
       <address>Калужская область, Ферзиковский район,<br>деревня Жиливки, дом 9</address>
-      <a class="map-link" href="https://yandex.ru/maps/org/rezidentsiya_gilivki_village/111676878284/" target="_blank" rel="noopener noreferrer">Открыть карту</a>
+      <figure class="location-map">
+        <a href="https://yandex.ru/maps/org/rezidentsiya_gilivki_village/111676878284/" target="_blank" rel="noopener noreferrer">
+          <img src="assets/gilivki-map.webp" width="1080" height="564" loading="lazy" decoding="async" alt="Открыть в Яндекс Картах расположение Gilivki Village у деревни Жиливки">
+        </a>
+        <figcaption>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></figcaption>
+      </figure>
+      <a class="map-link" href="https://yandex.ru/maps/?rtext=~54.590124%2C36.845713&amp;rtt=auto" target="_blank" rel="noopener noreferrer">Построить маршрут</a>
     </section>
 
     <div class="celebration">
@@ -131,7 +137,14 @@
           <h2 class="script" id="plan-heading">Тайминг</h2>
           <ol class="timeline">
             <li>
-              <div><span class="event-seal" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 29V13q0-5 5-5h19q5 0 5 5v16q0 4-4 4H13q-4 0-4-4ZM10 15h27M10 24h27M16 33v4m15-4v4M14 28h3m12 0h3"/></svg></span><time datetime="2027-08-14T15:00:00+03:00">15:00</time><span>Трансфер из Калуги</span></div>
+              <div><span class="event-seal" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 29V13q0-5 5-5h19q5 0 5 5v16q0 4-4 4H13q-4 0-4-4ZM10 15h27M10 24h27M16 33v4m15-4v4M14 28h3m12 0h3"/></svg></span><time datetime="2027-08-14T15:00:00+03:00">15:00</time><span>Трансфер из Калуги<small>ул. Кирова, 25</small></span></div>
+              <figure class="location-map pickup-map">
+                <a href="https://yandex.ru/maps/?rtext=~54.514755%2C36.259365&amp;rtt=pd" target="_blank" rel="noopener noreferrer">
+                  <img src="assets/kaluga-pickup-map.webp" width="1080" height="564" loading="lazy" decoding="async" alt="Место посадки у дома 25 на улице Кирова в Калуге">
+                  <span>Маршрут к автобусу</span>
+                </a>
+                <figcaption>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></figcaption>
+              </figure>
             </li>
             <li>
               <div><span class="event-seal" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M29 25a10 10 0 1 1-20 0 10 10 0 1 1 20 0Zm10-4a9 9 0 1 1-18 0 9 9 0 1 1 18 0Z"/></svg></span><time datetime="2027-08-14T16:30:00+03:00">16:30</time><span>Свадебная церемония</span></div>
@@ -253,6 +266,7 @@
             </fieldset>
             <fieldset>
               <legend>5. Поедете с нами на автобусе из Калуги в 15:00?</legend>
+              <p class="form-hint">Место посадки — ул. Кирова, 25.</p>
               <label><input type="radio" name="transfer" value="yes" required> Да, поеду на автобусе</label>
               <label><input type="radio" name="transfer" value="no"> Доберусь самостоятельно</label>
             </fieldset>

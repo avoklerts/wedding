@@ -48,10 +48,15 @@ main h2.script em { font: inherit; }
 .venue-name { margin:1rem 0 0; font:400 clamp(2.5rem,11cqw,3rem)/1.15 var(--script-font); letter-spacing:normal; }
 .venue address { margin-top:.65rem; line-height:1.55; }
 .map-link { margin-top:1.25rem; padding:.65rem 1.65rem; color:var(--paper); background:var(--field); border:0; border-radius:.3rem; }
+.location-map { position:relative; margin:1.15rem auto 0; max-width:27rem; border:1px solid #c9b297; border-radius:.45rem; overflow:hidden; }
+.location-map > a, .location-map img { display:block; width:100%; height:auto; }
+.location-map figcaption { position:absolute; right:0; bottom:0; padding:.1rem .35rem; background:var(--paper); color:var(--ink); font:400 .75rem/1.45 var(--body-font); }
+.location-map figcaption a { color:inherit; }
+.location-map > a:focus-visible { outline:2px solid var(--ink); outline-offset:-3px; }
 .map-link:hover { background:#574035; }
 .day-plan { padding: 4cqw 4% 5cqw; }
 .plan-sheet { padding: 13cqw 13% 14cqw; color:var(--ink); background: url("assets/lace-stationery.webp") center / 100% 100% no-repeat; border-radius:0; box-shadow:none; }
-.plan-sheet::before { inset:7.5% 10%; border:1px dotted #a0856d; outline:none; }
+.plan-sheet::before { inset:9cqw 10%; border:1px dotted #a0856d; outline:none; }
 .timeline { margin-top:1.25rem; text-align:left; }
 .timeline li, .timeline li + li, .timeline li:nth-child(even) { position:relative; width:100%; padding:0; margin:0; }
 .timeline li > div {
@@ -65,12 +70,18 @@ main h2.script em { font: inherit; }
 .timeline li::before {
   content:""; position:absolute; inset:0 auto 0 3.65rem; width:1px; background:#b89e8a;
 }
-.timeline li:first-child::before { top:50%; }
+.timeline li:first-child::before, .timeline li:first-child::after { top:1.925rem; }
 .timeline li:last-child::before { bottom:50%; }
 .timeline li::after {
   content:""; position:absolute; top:50%; left:3.65rem; width:6px; height:6px;
   transform:translate(-2.5px,-50%); border-radius:50%; background:#885f48;
 }
+.timeline small { display:block; font-size:.88rem; margin-top:.2rem; }
+.pickup-map { margin:.4rem 0 .85rem; border-color:#6e5343; background:var(--field); color:var(--ivory); text-align:center; }
+.pickup-map > a { color:inherit; text-decoration:none; }
+.pickup-map > a:focus-visible { outline-color:var(--ivory); }
+.pickup-map > a span { margin:0; padding:.65rem .3rem; font-size:.9rem; }
+.pickup-map figcaption { top:0; bottom:auto; background:var(--field); color:var(--ivory); }
 .dress-code { padding-top:8cqw; }
 .swatches { margin:5cqw auto; gap:1.5%; justify-content:center; }
 .swatches li { width:14%; }
