@@ -54,9 +54,9 @@ main h2.script em { font: inherit; }
 .location-map figcaption a { color:inherit; }
 .location-map > a:focus-visible { outline:2px solid var(--ink); outline-offset:-3px; }
 .map-link:hover { background:#574035; }
-.day-plan { padding: 4cqw 4% 5cqw; }
-.plan-sheet { padding: 13cqw 13% 14cqw; color:var(--ink); background: url("assets/lace-stationery.webp") center / 100% 100% no-repeat; border-radius:0; box-shadow:none; }
-.plan-sheet::before { inset:9cqw 10%; border:1px dotted #a0856d; outline:none; }
+.day-plan { padding:4cqw 1% 5cqw; }
+.plan-sheet { padding:calc(3.4rem + 11cqw) 13% 16cqw; color:var(--ink); background: url("assets/lace-stationery.webp") center / 100% 100% no-repeat; border-radius:0; box-shadow:none; }
+.plan-sheet::before { inset:calc(1.3rem + 10cqw) 10% 10cqw; border:1px dotted #a0856d; outline:none; }
 .timeline { margin-top:1.25rem; text-align:left; }
 .timeline li, .timeline li + li, .timeline li:nth-child(even) { position:relative; width:100%; padding:0; margin:0; }
 .timeline li > div {
