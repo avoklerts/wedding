@@ -16,7 +16,12 @@
     to { opacity: 1; translate: 0 0; }
   }
 
-  .illustration-arriving { animation: invitation-appear .9s ease-out backwards; }
+  .illustration-waiting { opacity:0; }
+  .illustration-arriving {
+    mask-size:280% 100%;
+    mask-repeat:no-repeat;
+    animation:venue-ink 1.65s cubic-bezier(.33,.06,.22,1);
+  }
   .chandelier {
     transform-origin: 50% 0;
     animation: chandelier-sway 3.2s ease-in-out -1.6s infinite alternate;
@@ -30,9 +35,10 @@
     12% { opacity:.9; }
     to { opacity:1; transform:translate(-50%, -50%) translate(0, 0) scale(1); }
   }
-  @keyframes invitation-appear {
-    from { opacity: 0; translate: 0 .65rem; }
-    to { opacity: 1; translate: 0 0; }
+  @keyframes venue-ink {
+    from, to { mask-image:linear-gradient(99deg, #000 43%, transparent 57%); }
+    from { mask-position:100% 0; }
+    to { mask-position:0 0; }
   }
   @keyframes chandelier-sway {
     from { rotate: -2.2deg; }

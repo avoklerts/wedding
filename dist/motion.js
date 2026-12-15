@@ -30,18 +30,24 @@ if ("IntersectionObserver" in window) {
         landCalendarHeart(target);
         continue;
       }
+      if (entry.intersectionRatio < .35) continue;
       observer.unobserve(target);
       const reveal = () => {
-        if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+        target.classList.remove("illustration-waiting");
+        if (!reducedMotion.matches && target.naturalWidth) {
           target.classList.add("illustration-arriving");
         }
       };
       if (target.complete) reveal();
-      else target.addEventListener("load", reveal, { once: true });
+      else {
+        target.addEventListener("load", reveal, { once: true });
+        target.addEventListener("error", reveal, { once: true });
+      }
     }
-  }, { threshold: [.12, .9] });
+  }, { threshold: [.35, .9] });
   for (const target of targets) {
     if (target.matches(".heart")) target.classList.add("heart-waiting");
+    else target.classList.add("illustration-waiting");
     observer.observe(target);
   }
 
