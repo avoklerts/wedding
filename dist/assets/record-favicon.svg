@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <style>
+    .backing { opacity:0 }
+    @media (prefers-color-scheme:dark) {
+      .backing { opacity:1 }
+      .record { transform:translate(6px,6px) scale(.8125) }
+    }
+  </style>
+  <rect class="backing" x="1" y="1" width="62" height="62" rx="15" fill="#f7ead1"/>
+  <g class="record">
+    <circle cx="32" cy="32" r="30" fill="#392922"/>
+  <g fill="none" stroke="#b8997c" stroke-width="2" stroke-linecap="round">
+    <path d="M10 31a23 23 0 0 1 17-21M15 31a18 18 0 0 1 11-16M54 33a22 22 0 0 1-17 20"/>
+  </g>
+  <circle cx="32" cy="32" r="11" fill="#f7ead1"/>
+  <circle cx="32" cy="32" r="3" fill="#392922"/>
+  </g>
+</svg>
