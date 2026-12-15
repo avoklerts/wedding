@@ -1,5 +1,38 @@
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
+function revealCopy(element, letters) {
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) nodes.push(node);
+  const chunks = nodes.map(node => letters ? Array.from(node.data) : node.data.split(/(\s+)/u));
+  const count = chunks.flat().filter(chunk => chunk.trim()).length;
+  const step = Math.min(letters ? 58 : 115, 1600 / Math.max(1, count - 1));
+  let index = 0;
+  nodes.forEach((node, i) => {
+    const fragment = document.createDocumentFragment();
+    for (const chunk of chunks[i]) {
+      if (!chunk.trim()) { fragment.append(chunk); continue; }
+      const piece = document.createElement("reveal-piece");
+      piece.style.setProperty("--piece-delay", Math.round(index++ * step) + "ms");
+      piece.textContent = chunk;
+      fragment.append(piece);
+    }
+    node.replaceWith(fragment);
+  });
+  element.classList.remove("text-waiting");
+  // Restore ordinary text after the reveal, including native kerning and selection.
+  const pieces = element.querySelectorAll("reveal-piece");
+  const finish = () => {
+    for (const piece of pieces) piece.replaceWith(piece.textContent);
+    element.normalize();
+  };
+  const last = pieces[pieces.length - 1];
+  if (last) {
+    last.addEventListener("animationend", finish, {once:true});
+    last.addEventListener("animationcancel", finish, {once:true});
+  }
+}
+
 function landCalendarHeart(day) {
   day.classList.remove("heart-waiting");
   if (reducedMotion.matches) return;
@@ -53,19 +86,23 @@ if ("IntersectionObserver" in window) {
     observer.observe(target);
   }
 
-  // Stagger text entering together without making later sections wait.
+  const byLetter = "main h2, .wishes h3, .venue-name, .record-heading p, .desktop-names";
+  const byWord = ".card-copy > p, .venue address, .dress-code > p, .wishes-sheet p, .guest-intro p, .farewell-copy > p, #desktop-message";
   const textObserver = new IntersectionObserver(entries => {
     const visible = entries.filter(entry => entry.isIntersecting)
       .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
     visible.forEach(({ target }, index) => {
       textObserver.unobserve(target);
-      target.style.setProperty("--text-delay", Math.min(index * 85, 340) + "ms");
-      target.classList.replace("text-waiting", "text-arriving");
+      if (!reducedMotion.matches && target.matches(byLetter + ", " + byWord)) {
+        revealCopy(target, target.matches(byLetter));
+      } else {
+        target.style.setProperty("--text-delay", Math.min(index * 120, 360) + "ms");
+        target.classList.replace("text-waiting", "text-arriving");
+      }
     });
   }, { rootMargin: "0px 0px -24px 0px", threshold: .1 });
   const copy = document.querySelectorAll([
-    "main h2", ".wishes h3", ".card-copy > p", ".venue-name", ".venue address", ".map-link", ".timeline li",
-    ".couple-pair img", ".dress-code > p", ".wishes-sheet p", ".guest-intro p", ".farewell-copy > p", ".closing-note",
+    byLetter, byWord, ".map-link", ".timeline li", ".couple-pair img", ".guest-candles",
     ".calendar th", ".full-date", ".swatches", ".wish-note img", ".guest-disclosure summary", ".countdown"
   ].join(", "));
   for (const element of copy) {

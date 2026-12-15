@@ -155,7 +155,7 @@ html:has(.record-intro[open]) { overflow:hidden; }
 .record-portrait img { object-position:60% 68%; transform:scale(1.62); transform-origin:60% 62%; }
 .expanding-cover { position:fixed; z-index:2; container-type:inline-size; pointer-events:none; }
 .expanding-cover::before, .expanding-cover .cover-heading, .expanding-cover .cover-wave {
-  animation:cover-details-in 280ms ease-out 440ms both;
+  animation:cover-details-in 650ms ease-in-out 510ms both;
 }
 @keyframes cover-details-in { from { opacity:0; } to { opacity:1; } }
 .expanding-cover .cover-heading :is(h1,time) { animation:none; }
@@ -186,11 +186,11 @@ html:has(.record-intro[open]) { overflow:hidden; }
   .record-art { width:min(100%,61svh); }
 }
 @media (prefers-reduced-motion:no-preference) {
-  .record-intro.is-playing .record-scene { animation:put-record-away 320ms ease-out 320ms both; }
+  .record-intro.is-playing .record-scene { animation:put-record-away 540ms ease-out 350ms both; }
   @keyframes put-record-away {
     from { opacity:1; }
     to { opacity:0; visibility:hidden; }
   }
-  .record-intro.is-playing .record-grooves { animation:record-turn 1.2s cubic-bezier(.5,0,.84,.65) both; }
+  .record-intro.is-playing .record-grooves { animation:record-turn 1.6s ease-in-out both; }
   @keyframes record-turn { to { transform:rotate(150deg); } }
 }
