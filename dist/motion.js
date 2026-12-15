@@ -1,12 +1,13 @@
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-function revealCopy(element, letters) {
+function revealCopy(element) {
   const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
   const nodes = [];
   for (let node = walker.nextNode(); node; node = walker.nextNode()) nodes.push(node);
-  const chunks = nodes.map(node => letters ? Array.from(node.data) : node.data.split(/(\s+)/u));
+  // Keep each word shaped as one run, especially the joined strokes in Great Vibes.
+  const chunks = nodes.map(node => node.data.split(/(\s+)/u));
   const count = chunks.flat().filter(chunk => chunk.trim()).length;
-  const step = Math.min(letters ? 58 : 115, 1600 / Math.max(1, count - 1));
+  const step = Math.min(85, 720 / Math.max(1, count - 1));
   let index = 0;
   nodes.forEach((node, i) => {
     const fragment = document.createDocumentFragment();
@@ -86,23 +87,22 @@ if ("IntersectionObserver" in window) {
     observer.observe(target);
   }
 
-  const byLetter = "main h2, .wishes h3, .venue-name, .record-heading p, .desktop-names";
-  const byWord = ".card-copy > p, .venue address, .dress-code > p, .wishes-sheet p, .guest-intro p, .farewell-copy > p, #desktop-message";
+  const byWord = "main h2, .wishes h3, .venue-name, .record-heading p, .desktop-names, .card-copy > p, .venue address, .dress-code > p, .wishes-sheet p, .guest-intro p, .farewell-copy > p, #desktop-message";
   const textObserver = new IntersectionObserver(entries => {
     const visible = entries.filter(entry => entry.isIntersecting)
       .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
     visible.forEach(({ target }, index) => {
       textObserver.unobserve(target);
-      if (!reducedMotion.matches && target.matches(byLetter + ", " + byWord)) {
-        revealCopy(target, target.matches(byLetter));
+      if (!reducedMotion.matches && target.matches(byWord)) {
+        revealCopy(target);
       } else {
-        target.style.setProperty("--text-delay", Math.min(index * 120, 360) + "ms");
+        target.style.setProperty("--text-delay", Math.min(index * 90, 180) + "ms");
         target.classList.replace("text-waiting", "text-arriving");
       }
     });
   }, { rootMargin: "0px 0px -24px 0px", threshold: .1 });
   const copy = document.querySelectorAll([
-    byLetter, byWord, ".map-link", ".timeline li", ".couple-pair img", ".guest-candles",
+    byWord, ".map-link", ".timeline li", ".couple-pair img", ".guest-candles",
     ".calendar th", ".full-date", ".swatches", ".wish-note img", ".guest-disclosure summary", ".countdown"
   ].join(", "));
   for (const element of copy) {
