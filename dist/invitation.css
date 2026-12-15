@@ -25,11 +25,11 @@
 :root {
   --title-font: "Spectral", Georgia, serif;
   --script-font: "Great Vibes", "Monotype Corsiva", cursive;
-  --paper: #f2ece1;
+  --paper: var(--vanilla);
   --hairline: #b6a897;
   --body-font: "Mulish", Arial, sans-serif;
   --cocoa: #30221e;
-  --vanilla: #f5ecdf;
+  --vanilla: #f7ead1;
   --chocolate: #49332c;
   --silk-tone: url(#chocolate-satin);
   --ink: #413421;
@@ -135,7 +135,7 @@ main h2.script em { font: 400 1.44em/.92 var(--script-font); letter-spacing: 0; 
   min-width: 1.75em;
   min-height: 1.55em;
   place-items: center;
-  color: #fff8e4;
+  color: var(--vanilla);
   font-size: .94em;
 }
 .heart::before {

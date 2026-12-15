@@ -35,7 +35,7 @@ if ("IntersectionObserver" in window) {
       const reveal = () => {
         target.classList.remove("illustration-waiting");
         if (!reducedMotion.matches && target.naturalWidth) {
-          target.classList.add("illustration-arriving");
+          target.parentElement.classList.add("drawing-pavilion");
         }
       };
       if (target.complete) reveal();

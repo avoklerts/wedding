@@ -17,11 +17,20 @@
   }
 
   .illustration-waiting { opacity:0; }
-  .illustration-arriving {
-    mask-size:280% 100%;
-    mask-repeat:no-repeat;
-    animation:venue-ink 1.65s cubic-bezier(.33,.06,.22,1);
+  .drawing-pavilion .venue-lines {
+    display:block; position:absolute; inset:0; width:100%; height:100%;
+    color:var(--ink); pointer-events:none;
+    animation:pavilion-finish .65s ease-in 1.65s both;
   }
+  .drawing-pavilion .venue-lines path {
+    stroke-dasharray:1; animation:draw-contour 1s ease-in-out var(--stroke-delay,0s) backwards;
+  }
+  .venue-windows { --stroke-delay:.45s; }
+  .venue-water { --stroke-delay:.95s; }
+  .drawing-pavilion .venue-illustration { animation:pavilion-shading .95s ease-out 1.35s backwards; }
+  @keyframes draw-contour { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+  @keyframes pavilion-finish { from { opacity:1; } to { opacity:0; visibility:hidden; } }
+  @keyframes pavilion-shading { from { opacity:0; } to { opacity:1; } }
   .chandelier {
     transform-origin: 50% 0;
     animation: chandelier-sway 3.2s ease-in-out -1.6s infinite alternate;
@@ -34,11 +43,6 @@
     from { opacity:0; transform:translate(-50%, -50%) translate(var(--heart-x), var(--heart-y)) scale(var(--heart-scale)); }
     12% { opacity:.9; }
     to { opacity:1; transform:translate(-50%, -50%) translate(0, 0) scale(1); }
-  }
-  @keyframes venue-ink {
-    from, to { mask-image:linear-gradient(99deg, #000 43%, transparent 57%); }
-    from { mask-position:100% 0; }
-    to { mask-position:0 0; }
   }
   @keyframes chandelier-sway {
     from { rotate: -2.2deg; }

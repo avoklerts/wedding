@@ -27,7 +27,7 @@
   }
 
   function keepCoverAtTop() {
-    if (intro.open && document.body.scrollTop) document.body.scrollTo({top:0, behavior:"instant"});
+    if (intro.open && window.scrollY) window.scrollTo({top:0, behavior:"instant"});
   }
 
   function expandCover() {
@@ -71,7 +71,7 @@
     if (opened) return;
     opened = true;
     play();
-    document.body.scrollTo({top:0, behavior:"instant"});
+    window.scrollTo({top:0, behavior:"instant"});
     intro.classList.add("is-playing");
     try {
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches && intro.animate) {
@@ -82,7 +82,7 @@
       intro.querySelector(".expanding-cover")?.remove();
       updateViewport();
       if (!desktop.matches) {
-        document.body.scrollTo({top:0, behavior:"instant"});
+        window.scrollTo({top:0, behavior:"instant"});
         document.getElementById("couple-names").focus({preventScroll:true});
       }
     }
@@ -96,7 +96,6 @@
   for (const event of ["playing", "pause", "ended"]) music.addEventListener(event, sync);
   desktop.addEventListener("change", updateViewport);
   window.addEventListener("pageshow", keepCoverAtTop);
-  document.body.addEventListener("scroll", keepCoverAtTop, {passive:true});
   document.addEventListener("visibilitychange", () => { if (document.hidden) music.pause(); });
   window.addEventListener("pagehide", () => music.pause());
   sync();
