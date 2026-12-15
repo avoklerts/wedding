@@ -1,39 +1,5 @@
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-function revealCopy(element) {
-  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
-  const nodes = [];
-  for (let node = walker.nextNode(); node; node = walker.nextNode()) nodes.push(node);
-  // Keep each word shaped as one run, especially the joined strokes in Great Vibes.
-  const chunks = nodes.map(node => node.data.split(/(\s+)/u));
-  const count = chunks.flat().filter(chunk => chunk.trim()).length;
-  const step = Math.min(100, 1100 / Math.max(1, count - 1));
-  let index = 0;
-  nodes.forEach((node, i) => {
-    const fragment = document.createDocumentFragment();
-    for (const chunk of chunks[i]) {
-      if (!chunk.trim()) { fragment.append(chunk); continue; }
-      const piece = document.createElement("reveal-piece");
-      piece.style.setProperty("--piece-delay", Math.round(index++ * step) + "ms");
-      piece.textContent = chunk;
-      fragment.append(piece);
-    }
-    node.replaceWith(fragment);
-  });
-  element.classList.remove("text-waiting");
-  // Restore ordinary text after the reveal, including native kerning and selection.
-  const pieces = element.querySelectorAll("reveal-piece");
-  const finish = () => {
-    for (const piece of pieces) piece.replaceWith(piece.textContent);
-    element.normalize();
-  };
-  const last = pieces[pieces.length - 1];
-  if (last) {
-    last.addEventListener("animationend", finish, {once:true});
-    last.addEventListener("animationcancel", finish, {once:true});
-  }
-}
-
 function landCalendarHeart(day) {
   day.classList.remove("heart-waiting");
   if (reducedMotion.matches) return;
@@ -53,7 +19,7 @@ function landCalendarHeart(day) {
 }
 
 if ("IntersectionObserver" in window) {
-  const targets = document.querySelectorAll(".venue-illustration, .heart, .guest-lineup");
+  const targets = document.querySelectorAll(".venue-illustration, .heart, .guest-lineup, .swatches");
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
@@ -66,7 +32,7 @@ if ("IntersectionObserver" in window) {
       }
       if (entry.intersectionRatio < .2) continue;
       observer.unobserve(target);
-      if (target.matches(".guest-lineup")) {
+      if (target.matches(".guest-lineup, .swatches")) {
         target.classList.replace("lineup-waiting", "lineup-arriving");
         continue;
       }
@@ -82,28 +48,29 @@ if ("IntersectionObserver" in window) {
   }, { threshold: [.2, .9] });
   for (const target of targets) {
     if (target.matches(".heart")) target.classList.add("heart-waiting");
-    else if (target.matches(".guest-lineup")) target.classList.add("lineup-waiting");
+    else if (target.matches(".guest-lineup, .swatches")) {
+      if (target.matches(".swatches")) {
+        Array.from(target.children).forEach((swatch, index) => swatch.style.setProperty("--index", index));
+      }
+      target.classList.add("lineup-waiting");
+    }
     else target.classList.add("illustration-waiting");
     observer.observe(target);
   }
 
-  const byWord = "main h2, .wishes h3, .venue-name, .record-heading p, .desktop-names, .card-copy > p, .venue address, .dress-code > p, .wishes-sheet p, .guest-intro p, .farewell-copy > p, #desktop-message";
+  const copySelector = "main h2, .wishes h3, .venue-name, .record-heading p, .desktop-names, .card-copy > p, .venue address, .dress-code > p, .wishes-sheet p, .guest-intro p, .farewell-copy > p, #desktop-message";
   const textObserver = new IntersectionObserver(entries => {
     const visible = entries.filter(entry => entry.isIntersecting)
       .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
     visible.forEach(({ target }, index) => {
       textObserver.unobserve(target);
-      if (!reducedMotion.matches && target.matches(byWord)) {
-        revealCopy(target);
-      } else {
-        target.style.setProperty("--text-delay", Math.min(index * 100, 240) + "ms");
-        target.classList.replace("text-waiting", "text-arriving");
-      }
+      target.style.setProperty("--text-delay", Math.min(index * 180, 420) + "ms");
+      target.classList.replace("text-waiting", "text-arriving");
     });
   }, { rootMargin: "0px 0px -24px 0px", threshold: .1 });
   const copy = document.querySelectorAll([
-    byWord, ".map-link", ".timeline li", ".couple-pair img", ".guest-candles",
-    ".calendar th", ".full-date", ".swatches", ".wish-note img", ".guest-disclosure summary", ".countdown"
+    copySelector, ".map-link", ".timeline li", ".couple-pair img", ".guest-candles",
+    ".calendar thead", ".full-date", ".wish-note img", ".guest-disclosure summary", ".countdown"
   ].join(", "));
   for (const element of copy) {
     element.classList.add("text-waiting");

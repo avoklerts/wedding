@@ -1,14 +1,15 @@
 @media screen and (prefers-reduced-motion: no-preference) {
-  .cover-heading h1 { animation:text-rise 1.3s ease-out backwards; }
-  .cover-heading time, .desktop-letter time { animation:text-rise 1.05s ease-out .15s backwards; }
+  .cover-heading h1 { animation:text-rise 1.75s ease-in-out backwards; }
+  .cover-heading time, .desktop-letter time { animation:text-rise 1.55s ease-in-out .15s backwards; }
   .text-waiting { opacity: 0; }
-  .text-arriving { animation:text-rise .95s ease-out var(--text-delay,0ms) backwards; }
-  reveal-piece { animation:soft-appear .72s ease-in-out var(--piece-delay) backwards; }
+  .text-arriving { animation:text-rise 1.65s ease-in-out var(--text-delay,0ms) backwards; }
+  .swatches.lineup-waiting li { opacity:0; }
+  .swatches.lineup-arriving li { animation:soft-appear 1.15s ease-in-out calc(var(--index) * 320ms) backwards; }
   @keyframes soft-appear { from { opacity:0; } to { opacity:1; } }
   .guest-disclosure[open] .guest-form,
   .guest-preferences:not([hidden]) > fieldset,
   .companions:not([hidden]), .wine-styles:not([hidden]), .guest-thanks:not([hidden]) {
-    animation:soft-appear .72s ease-in-out var(--question-delay,0s) backwards;
+    animation:soft-appear 1.05s ease-in-out var(--question-delay,0s) backwards;
   }
   .guest-preferences > fieldset:nth-child(2) { --question-delay:.1s; }
   .guest-preferences > fieldset:nth-child(3) { --question-delay:.2s; }
@@ -18,24 +19,24 @@
     .guest-disclosure { interpolate-size:allow-keywords; }
     .guest-disclosure::details-content {
       block-size:0; overflow:clip;
-      transition:block-size .55s ease-in-out, content-visibility .55s allow-discrete;
+      transition:block-size .8s ease-in-out, content-visibility .8s allow-discrete;
     }
     .guest-disclosure[open]::details-content { block-size:auto; }
     .guest-preferences:not([hidden]), .companions:not([hidden]), .wine-styles:not([hidden]) {
-      animation:question-open .55s ease-in-out;
+      animation:question-open .8s ease-in-out;
     }
     @keyframes question-open {
       from { block-size:0; opacity:0; overflow:clip; }
       to { block-size:auto; opacity:1; overflow:clip; }
     }
   }
-  img.text-arriving, .guest-candles.text-arriving { animation:soft-appear 1.3s ease-in-out var(--text-delay,0ms) backwards; }
+  img.text-arriving, .guest-candles.text-arriving { animation:soft-appear 1.75s ease-in-out var(--text-delay,0ms) backwards; }
   .text-waiting:focus-visible, .text-arriving:focus-visible { opacity:1; animation:none; }
   .timeline .text-waiting { opacity:1; }
   .timeline .text-waiting::after, .timeline .text-waiting > div { opacity:0; }
   .timeline .text-arriving { animation:none; }
   .timeline .text-arriving::after { animation:timeline-dot .55s ease-out var(--text-delay) backwards; }
-  .timeline .text-arriving > div { animation:text-rise .95s ease-out calc(var(--text-delay) + 100ms) backwards; }
+  .timeline .text-arriving > div { animation:text-rise 1.65s ease-in-out calc(var(--text-delay) + 100ms) backwards; }
   @keyframes timeline-dot { from { opacity:0; } to { opacity:1; } }
   @keyframes text-rise {
     from { opacity: 0; translate: 0 3px; }
@@ -44,18 +45,18 @@
 
   .illustration-waiting { opacity:0; }
   .lineup-waiting span { opacity:0; }
-  .lineup-arriving span { animation:soft-appear .82s ease-in-out calc(var(--index) * 170ms) backwards; }
+  .lineup-arriving span { animation:soft-appear 1.15s ease-in-out calc(var(--index) * 245ms) backwards; }
   .drawing-pavilion .venue-lines {
     display:block; position:absolute; inset:0; width:100%; height:100%;
     color:var(--ink); pointer-events:none;
   }
-  .drawing-pavilion.pavilion-loaded .venue-lines { animation:pavilion-finish .6s ease-in 1.45s both; }
+  .drawing-pavilion.pavilion-loaded .venue-lines { animation:pavilion-finish .75s ease-in 1.8s both; }
   .drawing-pavilion .venue-lines path {
-    stroke-dasharray:1; animation:draw-contour 1.18s ease-out var(--stroke-delay,0s) backwards;
+    stroke-dasharray:1; animation:draw-contour 1.6s ease-out var(--stroke-delay,0s) backwards;
   }
   .venue-windows { --stroke-delay:.3s; }
   .venue-water { --stroke-delay:.6s; }
-  .drawing-pavilion.pavilion-loaded .venue-illustration { animation:pavilion-shading 1.67s ease-in-out .38s backwards; }
+  .drawing-pavilion.pavilion-loaded .venue-illustration { animation:pavilion-shading 2.15s ease-in-out .4s backwards; }
   @keyframes draw-contour { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
   @keyframes pavilion-finish { from { opacity:1; } to { opacity:0; visibility:hidden; } }
   @keyframes pavilion-shading { from { opacity:0; } to { opacity:1; } }
@@ -65,8 +66,10 @@
   }
   .heart-waiting::before { opacity: 0; }
   .calendar .heart-waiting { color:var(--ivory); }
-  .heart-landing { z-index:1; }
-  .heart-landing::before { pointer-events:none; animation:heart-land 1.78s cubic-bezier(.25,.55,.3,1); }
+  .heart-landing { z-index:1; background-color:var(--field); }
+  /* The numeral changes contrast exactly where the moving heart passes behind it. */
+  .heart-landing > span { color:var(--ivory); mix-blend-mode:difference; }
+  .heart-landing::before { pointer-events:none; animation:heart-land 2.2s cubic-bezier(.25,.55,.3,1); }
   @keyframes heart-land {
     from { opacity:0; transform:translate(-50%, -50%) translate(var(--heart-x), var(--heart-y)) scale(var(--heart-scale)); }
     12% { opacity:.9; }
