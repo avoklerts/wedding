@@ -4,7 +4,8 @@
   .desktop-invitation {
     --scene-width:min(100vw,max(560px,150svh));
     min-height:100svh; display:grid; place-items:center;
-    position:relative; isolation:isolate; background:#34251d;
+    position:relative; isolation:isolate;
+    background:#34251d url("assets/cocoa-envelope.webp") center / cover no-repeat;
   }
   .desktop-invitation::before {
     content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
