@@ -38,8 +38,8 @@ main h2.script em { font: inherit; }
 .calendar { width: 100%; margin-top: .9rem; font-variant-numeric: tabular-nums; }
 .calendar caption { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 .calendar td { height: 1.8rem; }
-.calendar .heart { color:var(--field); }
-.calendar .heart::before { top:calc(50% + 2px); width:2.2em; height:1.95em; background:var(--ivory); }
+.calendar .heart { --heart-width:2.2em; --heart-height:1.95em; --heart-offset:2px; color:var(--field); }
+.calendar .heart::before { top:calc(50% + var(--heart-offset)); width:var(--heart-width); height:var(--heart-height); background:var(--ivory); }
 .venue { padding: 8cqw 6% 11cqw; text-align:center; background:var(--paper); }
 .venue-postcard { margin: 6cqw 0 0; }
 .venue-drawing { position:relative; }
@@ -91,7 +91,7 @@ main h2.script em { font: inherit; }
 .guest-lineup span {
   position:absolute; top:0; left:calc(var(--left) * 100% / 1100);
   width:calc(248 * 100% / 1100); height:100%;
-  background:url("assets/guest-lineup.webp?v=summer-looks") no-repeat;
+  background:url("assets/guest-lineup.webp?v=wardrobe") no-repeat;
   background-size:700% 100%; background-position:calc(var(--index) * 100% / 6) center;
 }
 .guest-section { padding:9cqw 7% 0; }

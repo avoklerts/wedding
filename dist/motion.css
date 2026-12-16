@@ -66,10 +66,24 @@
   }
   .heart-waiting::before { opacity: 0; }
   .calendar .heart-waiting { color:var(--ivory); }
-  .heart-landing { z-index:1; background-color:var(--field); }
-  /* The numeral changes contrast exactly where the moving heart passes behind it. */
-  .heart-landing > span { color:var(--ivory); mix-blend-mode:difference; }
-  .heart-landing::before { pointer-events:none; animation:heart-land 2.2s cubic-bezier(.25,.55,.3,1); }
+  .calendar .heart-landing { z-index:1; color:var(--ivory); --flight:2.2s cubic-bezier(.25,.55,.3,1); }
+  .heart-landing::before { pointer-events:none; animation:heart-land var(--flight); }
+  /* Reveal chocolate ink only on the part of the number already covered by the heart. */
+  .heart-landing::after {
+    content:attr(data-day); position:absolute; inset:0; display:grid; place-items:center;
+    color:var(--field); pointer-events:none;
+    mask:var(--heart-shape) 50% calc(50% + var(--heart-offset)) / var(--heart-width) var(--heart-height) no-repeat;
+    animation:heart-ink var(--flight);
+  }
+  @keyframes heart-ink {
+    from {
+      opacity:0;
+      mask-size:calc(var(--heart-width) * var(--heart-scale)) calc(var(--heart-height) * var(--heart-scale));
+      mask-position:calc(50% + var(--heart-x)) calc(50% + var(--heart-offset) + var(--heart-y));
+    }
+    12% { opacity:.9; }
+    to { opacity:1; mask-size:var(--heart-width) var(--heart-height); mask-position:50% calc(50% + var(--heart-offset)); }
+  }
   @keyframes heart-land {
     from { opacity:0; transform:translate(-50%, -50%) translate(var(--heart-x), var(--heart-y)) scale(var(--heart-scale)); }
     12% { opacity:.9; }

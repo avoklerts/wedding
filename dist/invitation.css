@@ -129,6 +129,7 @@ main h2.script em { font: 400 1.44em/.92 var(--script-font); letter-spacing: 0; 
 .calendar th { text-transform: uppercase; font-weight: 400; font-size: .875rem; }
 .calendar td { height: 2.8rem; }
 .heart {
+  --heart-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 32'%3E%3Cpath d='M18 31C15 28 1 19 1 10A9 9 0 0 1 18 5 9 9 0 0 1 35 10C35 19 21 29 18 31Z'/%3E%3C/svg%3E");
   position: relative;
   isolation: isolate;
   display: inline-grid;
@@ -148,7 +149,7 @@ main h2.script em { font: 400 1.44em/.92 var(--script-font); letter-spacing: 0; 
   height: 1.8em;
   transform: translate(-50%, -50%);
   background-color: #785344;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 32'%3E%3Cpath d='M18 31C15 28 1 19 1 10A9 9 0 0 1 18 5 9 9 0 0 1 35 10C35 19 21 29 18 31Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: var(--heart-shape) center / contain no-repeat;
 }
 .venue { padding: 14cqw 7%; }
 .venue-illustration { display: block; width: 100%; height: auto; margin: 7cqw auto; }
