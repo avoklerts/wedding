@@ -91,7 +91,7 @@ main h2.script em { font: inherit; }
 .guest-lineup span {
   position:absolute; top:0; left:calc(var(--left) * 100% / 1100);
   width:calc(248 * 100% / 1100); height:100%;
-  background:url("assets/guest-lineup.webp") no-repeat;
+  background:url("assets/guest-lineup.webp?v=summer-looks") no-repeat;
   background-size:700% 100%; background-position:calc(var(--index) * 100% / 6) center;
 }
 .guest-section { padding:9cqw 7% 0; }
