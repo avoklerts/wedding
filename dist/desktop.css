@@ -1,12 +1,20 @@
 .desktop-invitation { display:none; }
 @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
   body > main { display:none; }
-  .desktop-invitation { min-height:100svh; display:grid; place-items:center; background:#34251d; }
-  .desktop-stationery { width:min(100%,max(560px,150svh)); aspect-ratio:3/2; position:relative; isolation:isolate; container-type:inline-size; }
-  .desktop-stationery::before {
-    content:""; position:absolute; inset:0; z-index:-1;
-    background:url("assets/cocoa-envelope.webp") center / contain no-repeat;
+  .desktop-invitation {
+    --scene-width:min(100vw,max(560px,150svh));
+    min-height:100svh; display:grid; place-items:center;
+    position:relative; isolation:isolate; background:#34251d;
   }
+  .desktop-invitation::before {
+    content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    /* Preserve the centre of the 3:2 photograph. Only its outer fabric fills the extra space. */
+    border-image-source:url("assets/cocoa-envelope.webp");
+    border-image-slice:5% 12% fill;
+    border-image-width:calc(50% - var(--scene-width) * .30) calc(50% - var(--scene-width) * .38);
+    border-image-repeat:stretch;
+  }
+  .desktop-stationery { width:min(100%,var(--scene-width)); aspect-ratio:3/2; position:relative; container-type:inline-size; }
   .desktop-letter { position:absolute; inset:45.5% 18% auto; transform:translateY(-50%); text-align:center; color:var(--ink); }
   .desktop-names { font-size:clamp(2rem,5.1cqw,5.25rem); line-height:1.08; }
   .desktop-letter time { display:block; margin-top:.4cqw; font:400 clamp(.95rem,1.55cqw,1.65rem)/1.2 var(--body-font); }
