@@ -59,21 +59,40 @@ if ("IntersectionObserver" in window) {
   }
 
   const copySelector = "main h2, .wishes h3, .venue-name, .desktop-names, .card-copy > p, .venue address, .dress-code > p, .wishes-sheet p, .guest-intro p, .farewell-copy > p, #desktop-message";
-  const textObserver = new IntersectionObserver(entries => {
-    const visible = entries.filter(entry => entry.isIntersecting)
+  function revealCopy(entries, observer) {
+    const visible = entries.filter(entry => entry.isIntersecting && entry.intersectionRatio >= observer.thresholds[0])
       .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
     visible.forEach(({ target }, index) => {
-      textObserver.unobserve(target);
+      observer.unobserve(target);
       target.style.setProperty("--text-delay", Math.min(index * 180, 420) + "ms");
       target.classList.replace("text-waiting", "text-arriving");
     });
-  }, { rootMargin: "0px 0px -24px 0px", threshold: .1 });
+  }
+  const textObserver = new IntersectionObserver(revealCopy, { rootMargin: "0px 0px -24px 0px", threshold: .1 });
   const copy = document.querySelectorAll([
-    copySelector, ".map-link", ".timeline li", ".couple-pair img", ".guest-candles",
-    ".calendar thead", ".full-date", ".wish-note img", ".guest-disclosure summary", ".countdown", ".pickup-map"
+    copySelector, ".map-link", ".couple-pair img", ".guest-candles",
+    ".calendar thead", ".full-date", ".wish-note img", ".guest-disclosure summary", ".countdown"
   ].join(", "));
   for (const element of copy) {
+    if (element.closest(".day-plan")) continue;
     element.classList.add("text-waiting");
     textObserver.observe(element);
   }
+
+  // Observe the transfer text separately from its much taller map.
+  const planItems = document.querySelectorAll("#plan-heading, .timeline li > div, .pickup-map");
+  for (const item of planItems) item.classList.add("text-waiting");
+  let planObserver;
+  function observePlan() {
+    planObserver?.disconnect();
+    const bottomInset = Math.round(document.documentElement.clientHeight * .28);
+    planObserver = new IntersectionObserver(revealCopy, {
+      rootMargin: `0px 0px -${bottomInset}px 0px`, threshold: .25
+    });
+    for (const item of planItems) {
+      if (item.classList.contains("text-waiting")) planObserver.observe(item);
+    }
+  }
+  observePlan();
+  window.addEventListener("resize", observePlan);
 }

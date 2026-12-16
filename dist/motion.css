@@ -32,14 +32,8 @@
   }
   img.text-arriving, .guest-candles.text-arriving { animation:soft-appear 1.75s ease-in-out var(--text-delay,0ms) backwards; }
   .text-waiting:focus-visible, .text-arriving:focus-visible { opacity:1; animation:none; }
-  .timeline li.text-waiting { opacity:1; }
-  .timeline li.text-waiting::after, .timeline li.text-waiting > div { opacity:0; }
-  .timeline li.text-arriving { animation:none; }
-  .timeline li.text-arriving::after { animation:timeline-dot .55s ease-out var(--text-delay) backwards; }
-  .timeline li.text-arriving > div { animation:text-rise 1.65s ease-in-out calc(var(--text-delay) + 100ms) backwards; }
   .pickup-map.text-arriving { animation:soft-appear 1.6s ease-in-out var(--text-delay,0ms) backwards; }
   .pickup-map:focus-within { opacity:1; animation:none; }
-  @keyframes timeline-dot { from { opacity:0; } to { opacity:1; } }
   @keyframes text-rise {
     from { opacity: 0; translate: 0 3px; }
     to { opacity: 1; translate: 0 0; }
