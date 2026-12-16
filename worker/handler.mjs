@@ -104,8 +104,11 @@ async function saveResponse(request, env, ctx) {
         return json(409, { saved: false });
       }
     }
-    ctx.waitUntil(deliverPending(env));
-    return json(200, { saved: true });
+    const delivery = await env.DB.prepare(
+      "SELECT telegram_retry_at IS NULL AS delivered FROM guest_responses WHERE submission_id = ?"
+    ).bind(data.id).first();
+    if (!delivery.delivered) ctx.waitUntil(deliverPending(env));
+    return json(200, { saved: true, telegramDelivered: Boolean(delivery.delivered) });
   } catch {
     return json(503, { saved: false });
   }

@@ -76,6 +76,19 @@
 .guest-form :focus-visible { outline: 2px solid var(--vanilla); outline-offset: 3px; }
 .guest-form .form-message { margin: 0; text-align: center; }
 .guest-form .form-message:not(:empty) { margin-top: 1rem; }
+.guest-form .guest-field-error {
+  width: fit-content;
+  margin: .45rem 0 .65rem;
+  padding: .5rem .85rem;
+  border-inline-start: 2px solid #d6b691;
+  border-radius: 0 .4rem .4rem 0;
+  background: #48362c;
+  color: var(--vanilla);
+  font-size: .9rem;
+  line-height: 1.45;
+  text-align: start;
+}
+.guest-form input[aria-invalid="true"] { border-color: #d6b691; scroll-margin-block: 4rem; }
 .farewell { position: relative; isolation: isolate; overflow: hidden; padding: 15cqw 7% 11cqw; border-top: 1px solid #e8dcc74d; }
 .farewell::before { height: 100%; opacity: .45; }
 .countdown {

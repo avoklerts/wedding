@@ -32,6 +32,49 @@ const nameField = document.getElementById("guest-name");
 const companionField = document.getElementById("companions");
 const preferences = form.querySelector(".guest-preferences");
 const wines = form.querySelectorAll('input[name="drinks"][aria-controls]');
+const fieldMessages = {
+  name: "Подскажите, пожалуйста, ваши фамилию и имя.",
+  attendance: "Отметьте, пожалуйста, сможете ли вы прийти.",
+  party: "Уточните, придёте вы одни или с гостями.",
+  companions: "Впишите имена тех, кто придёт вместе с вами.",
+  lodging: "Подскажите, понадобится ли вам ночлег.",
+  transfer: "Отметьте, поедете ли вы на нашем автобусе."
+};
+form.noValidate = true;
+
+function validateFields(showNew) {
+  let firstMissing;
+  for (const [name, message] of Object.entries(fieldMessages)) {
+    const controls = [...form.querySelectorAll('input[name="' + name + '"]')];
+    const first = controls[0];
+    const radio = first.type === "radio";
+    const id = "guest-hint-" + name;
+    let hint = document.getElementById(id);
+    const missing = first.required && !first.matches(":disabled") &&
+      (radio ? !controls.some(control => control.checked) : !first.value.trim());
+    if (missing && (showNew || hint)) {
+      firstMissing ??= first;
+      if (hint) continue;
+      hint = document.createElement("p");
+      hint.className = "guest-field-error";
+      hint.id = id;
+      hint.textContent = message;
+      const anchor = radio ? first.closest("fieldset").querySelector("legend") : first;
+      anchor.after(hint);
+      for (const control of controls) {
+        control.setAttribute("aria-invalid", "true");
+        control.setAttribute("aria-describedby", id);
+      }
+    } else if (hint) {
+      hint.remove();
+      for (const control of controls) {
+        control.removeAttribute("aria-invalid");
+        control.removeAttribute("aria-describedby");
+      }
+    }
+  }
+  return firstMissing;
+}
 function updateQuestions() {
   const attending = form.elements.attendance.value === "yes";
   const together = attending && form.elements.party.value === "together";
@@ -46,29 +89,27 @@ function updateQuestions() {
     group.disabled = group.hidden;
   }
 }
-form.addEventListener("change", updateQuestions);
+form.addEventListener("change", () => {
+  updateQuestions();
+  validateFields(false);
+});
+form.addEventListener("input", () => validateFields(false));
 updateQuestions();
 let pending;
 try { pending = JSON.parse(sessionStorage.getItem("wedding-rsvp-pending")); } catch {}
-nameField.addEventListener("input", () => nameField.setCustomValidity(""));
-companionField.addEventListener("input", () => companionField.setCustomValidity(""));
 form.addEventListener("submit", async event => {
   event.preventDefault();
   if (submitButton.disabled) return;
-  const name = nameField.value.trim();
-  if (!name) {
-    nameField.setCustomValidity("Пожалуйста, укажите фамилию и имя.");
-    nameField.reportValidity();
+  const missing = validateFields(true);
+  if (missing) {
+    statusMessage.textContent = "";
+    missing.focus();
     return;
   }
+  const name = nameField.value.trim();
   const values = new FormData(form);
   const party = values.get("attendance") === "no" ? "no" : values.get("party");
   const companions = party === "together" ? companionField.value.trim() : "";
-  if (party === "together" && !companions) {
-    companionField.setCustomValidity("Пожалуйста, укажите, кто придёт с вами.");
-    companionField.reportValidity();
-    return;
-  }
   const answers = { version: 2, name, party, companions, drinks: values.getAll("drinks"),
     lodging: values.get("lodging"), transfer: values.get("transfer") };
   for (const wine of wines) {
