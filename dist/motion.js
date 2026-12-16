@@ -70,7 +70,7 @@ if ("IntersectionObserver" in window) {
   }, { rootMargin: "0px 0px -24px 0px", threshold: .1 });
   const copy = document.querySelectorAll([
     copySelector, ".map-link", ".timeline li", ".couple-pair img", ".guest-candles",
-    ".calendar thead", ".full-date", ".wish-note img", ".guest-disclosure summary", ".countdown"
+    ".calendar thead", ".full-date", ".wish-note img", ".guest-disclosure summary", ".countdown", ".pickup-map"
   ].join(", "));
   for (const element of copy) {
     element.classList.add("text-waiting");

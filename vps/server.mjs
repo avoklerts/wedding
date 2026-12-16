@@ -2,6 +2,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { isDeepStrictEqual } from "node:util";
 import { createDeliveryQueue } from "./telegram-queue.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -10,6 +11,23 @@ const PORT = Number(process.env.PORT || 4314);
 const HOST = "127.0.0.1";
 const MAX = 16_384;
 const deliver = createDeliveryQueue(DATA);
+const answerFields = ["version", "name", "party", "companions", "drinks", "wineStyles", "lodging", "transfer"];
+
+function saveOnce(row) {
+  // The single RSVP process checks the journal and appends without yielding between them.
+  if (fs.existsSync(DATA)) {
+    for (const line of fs.readFileSync(DATA, "utf8").split("\n")) {
+      if (!line.trim()) continue;
+      const previous = JSON.parse(line);
+      if (previous.id === row.id) {
+        return answerFields.every(key => isDeepStrictEqual(previous[key], row[key]));
+      }
+    }
+  }
+  fs.mkdirSync(path.dirname(DATA), { recursive: true });
+  fs.appendFileSync(DATA, JSON.stringify(row) + "\n", { mode: 0o640 });
+  return true;
+}
 
 function send(res, code, body) {
   const raw = JSON.stringify(body);
@@ -61,8 +79,11 @@ const server = http.createServer(async (req, res) => {
       receivedAt: new Date().toISOString(),
       ip: req.headers["x-real-ip"] || req.socket.remoteAddress || "",
     };
-    fs.mkdirSync(path.dirname(DATA), { recursive: true });
-    fs.appendFileSync(DATA, JSON.stringify(row) + "\n", { mode: 0o640 });
+    try {
+      if (!saveOnce(row)) return send(res, 409, { saved: false });
+    } catch {
+      return send(res, 503, { saved: false });
+    }
     void deliver();
     return send(res, 200, { saved: true });
   } catch {

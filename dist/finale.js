@@ -126,11 +126,14 @@ form.addEventListener("submit", async event => {
   submitButton.disabled = true;
   for (const control of form.elements) control.disabled = true;
   statusMessage.textContent = "Отправляем ответ…";
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 20000);
   try {
     const response = await fetch(form.action, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...answers, id: pending.id })
+      body: JSON.stringify({ ...answers, id: pending.id }),
+      signal: controller.signal
     });
     const body = await response.json();
     if (!response.ok || body.saved !== true) throw new Error("RSVP failed");
@@ -149,5 +152,7 @@ form.addEventListener("submit", async event => {
     statusMessage.textContent = "Не удалось отправить ответ. Проверьте соединение и попробуйте ещё раз.";
     for (const control of form.elements) control.disabled = false;
     updateQuestions();
+  } finally {
+    clearTimeout(timeout);
   }
 });
